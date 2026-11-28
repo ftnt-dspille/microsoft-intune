@@ -1,0 +1,742 @@
+{
+  "description": "Microsoft Intune managed devices over Microsoft Graph (application permissions). Lists and reads managed devices, runs device actions (sync, scan, reboot, retire, wipe and others), and provides a read-only execute_api_request limited to /deviceManagement.",
+  "category": "Communication",
+  "name": "microsoft-intune-v2",
+  "label": "Microsoft Intune (v2)",
+  "version": "2.0.0",
+  "publisher": "Fortinet",
+  "cs_approved": false,
+  "cs_compatible": true,
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "help_online": "",
+  "configuration": {
+    "fields": [
+      {
+        "title": "Server URL",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "resource",
+        "value": "https://graph.microsoft.com",
+        "description": "The Microsoft Graph base URL. Must be https://graph.microsoft.com."
+      },
+      {
+        "title": "Tenant ID",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "tenant_id",
+        "description": "Directory (tenant) ID of the app registration."
+      },
+      {
+        "title": "Client ID",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "client_id",
+        "description": "Application (client) ID of the app registration."
+      },
+      {
+        "title": "Client Secret",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "password",
+        "name": "client_secret",
+        "description": "Client secret. Re-enter after rotation; the connector re-reads it on the next call."
+      },
+      {
+        "title": "Verify SSL",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "checkbox",
+        "name": "verify_ssl",
+        "value": true,
+        "description": "Verify the TLS certificate of Microsoft Graph."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "title": "Get Managed Devices List",
+      "operation": "list_managed_devices",
+      "description": "Retrieves a list of all managed devices from Microsoft Intune.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "list_managed_devices",
+      "parameters": [],
+      "output_schema": {
+        "value": [
+          {
+            "@odata.type": "",
+            "id": "",
+            "userId": "",
+            "deviceName": "",
+            "managedDeviceOwnerType": "",
+            "deviceActionResults": [
+              {
+                "@odata.type": "",
+                "actionName": "",
+                "actionState": "",
+                "startDateTime": "",
+                "lastUpdatedDateTime": ""
+              }
+            ],
+            "enrolledDateTime": "",
+            "lastSyncDateTime": "",
+            "operatingSystem": "",
+            "complianceState": "",
+            "jailBroken": "",
+            "managementAgent": "",
+            "osVersion": "",
+            "easActivated": "",
+            "easDeviceId": "",
+            "easActivationDateTime": "",
+            "azureADRegistered": "",
+            "deviceEnrollmentType": "",
+            "activationLockBypassCode": "",
+            "emailAddress": "",
+            "azureADDeviceId": "",
+            "deviceRegistrationState": "",
+            "deviceCategoryDisplayName": "",
+            "isSupervised": "",
+            "exchangeLastSuccessfulSyncDateTime": "",
+            "exchangeAccessState": "",
+            "exchangeAccessStateReason": "",
+            "remoteAssistanceSessionUrl": "",
+            "remoteAssistanceSessionErrorDetails": "",
+            "isEncrypted": "",
+            "userPrincipalName": "",
+            "model": "",
+            "manufacturer": "",
+            "imei": "",
+            "complianceGracePeriodExpirationDateTime": "",
+            "serialNumber": "",
+            "phoneNumber": "",
+            "androidSecurityPatchLevel": "",
+            "userDisplayName": "",
+            "configurationManagerClientEnabledFeatures": {
+              "@odata.type": "",
+              "inventory": "",
+              "modernApps": "",
+              "resourceAccess": "",
+              "deviceConfiguration": "",
+              "compliancePolicy": "",
+              "windowsUpdateForBusiness": ""
+            },
+            "wiFiMacAddress": "",
+            "deviceHealthAttestationState": {
+              "@odata.type": "",
+              "lastUpdateDateTime": "",
+              "contentNamespaceUrl": "",
+              "deviceHealthAttestationStatus": "",
+              "contentVersion": "",
+              "issuedDateTime": "",
+              "attestationIdentityKey": "",
+              "resetCount": "",
+              "restartCount": "",
+              "dataExcutionPolicy": "",
+              "bitLockerStatus": "",
+              "bootManagerVersion": "",
+              "codeIntegrityCheckVersion": "",
+              "secureBoot": "",
+              "bootDebugging": "",
+              "operatingSystemKernelDebugging": "",
+              "codeIntegrity": "",
+              "testSigning": "",
+              "safeMode": "",
+              "windowsPE": "",
+              "earlyLaunchAntiMalwareDriverProtection": "",
+              "virtualSecureMode": "",
+              "pcrHashAlgorithm": "",
+              "bootAppSecurityVersion": "",
+              "bootManagerSecurityVersion": "",
+              "tpmVersion": "",
+              "pcr0": "",
+              "secureBootConfigurationPolicyFingerPrint": "",
+              "codeIntegrityPolicy": "",
+              "bootRevisionListInfo": "",
+              "operatingSystemRevListInfo": "",
+              "healthStatusMismatchInfo": "",
+              "healthAttestationSupportedStatus": ""
+            },
+            "subscriberCarrier": "",
+            "meid": "",
+            "totalStorageSpaceInBytes": "",
+            "freeStorageSpaceInBytes": "",
+            "managedDeviceName": "",
+            "partnerReportedThreatState": "",
+            "requireUserEnrollmentApproval": "",
+            "managementCertificateExpirationDate": "",
+            "iccid": "",
+            "udid": "",
+            "notes": "",
+            "ethernetMacAddress": "",
+            "physicalMemoryInBytes": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Get Managed Device Details",
+      "operation": "get_managed_device_details",
+      "description": "Retrieves details for a specific managed device from Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "get_managed_device_details",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device for which you want to retrieve details from Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "value": {
+          "@odata.type": "",
+          "id": "",
+          "userId": "",
+          "deviceName": "",
+          "managedDeviceOwnerType": "",
+          "deviceActionResults": [
+            {
+              "@odata.type": "",
+              "actionName": "",
+              "actionState": "",
+              "startDateTime": "",
+              "lastUpdatedDateTime": ""
+            }
+          ],
+          "enrolledDateTime": "",
+          "lastSyncDateTime": "",
+          "operatingSystem": "",
+          "complianceState": "",
+          "jailBroken": "",
+          "managementAgent": "",
+          "osVersion": "",
+          "easActivated": "",
+          "easDeviceId": "",
+          "easActivationDateTime": "",
+          "azureADRegistered": "",
+          "deviceEnrollmentType": "",
+          "activationLockBypassCode": "",
+          "emailAddress": "",
+          "azureADDeviceId": "",
+          "deviceRegistrationState": "",
+          "deviceCategoryDisplayName": "",
+          "isSupervised": "",
+          "exchangeLastSuccessfulSyncDateTime": "",
+          "exchangeAccessState": "",
+          "exchangeAccessStateReason": "",
+          "remoteAssistanceSessionUrl": "",
+          "remoteAssistanceSessionErrorDetails": "",
+          "isEncrypted": "",
+          "userPrincipalName": "",
+          "model": "",
+          "manufacturer": "",
+          "imei": "",
+          "complianceGracePeriodExpirationDateTime": "",
+          "serialNumber": "",
+          "phoneNumber": "",
+          "androidSecurityPatchLevel": "",
+          "userDisplayName": "",
+          "configurationManagerClientEnabledFeatures": {
+            "@odata.type": "",
+            "inventory": "",
+            "modernApps": "",
+            "resourceAccess": "",
+            "deviceConfiguration": "",
+            "compliancePolicy": "",
+            "windowsUpdateForBusiness": ""
+          },
+          "wiFiMacAddress": "",
+          "deviceHealthAttestationState": {
+            "@odata.type": "",
+            "lastUpdateDateTime": "",
+            "contentNamespaceUrl": "",
+            "deviceHealthAttestationStatus": "",
+            "contentVersion": "",
+            "issuedDateTime": "",
+            "attestationIdentityKey": "",
+            "resetCount": "",
+            "restartCount": "",
+            "dataExcutionPolicy": "",
+            "bitLockerStatus": "",
+            "bootManagerVersion": "",
+            "codeIntegrityCheckVersion": "",
+            "secureBoot": "",
+            "bootDebugging": "",
+            "operatingSystemKernelDebugging": "",
+            "codeIntegrity": "",
+            "testSigning": "",
+            "safeMode": "",
+            "windowsPE": "",
+            "earlyLaunchAntiMalwareDriverProtection": "",
+            "virtualSecureMode": "",
+            "pcrHashAlgorithm": "",
+            "bootAppSecurityVersion": "",
+            "bootManagerSecurityVersion": "",
+            "tpmVersion": "",
+            "pcr0": "",
+            "secureBootConfigurationPolicyFingerPrint": "",
+            "codeIntegrityPolicy": "",
+            "bootRevisionListInfo": "",
+            "operatingSystemRevListInfo": "",
+            "healthStatusMismatchInfo": "",
+            "healthAttestationSupportedStatus": ""
+          },
+          "subscriberCarrier": "",
+          "meid": "",
+          "totalStorageSpaceInBytes": "",
+          "freeStorageSpaceInBytes": "",
+          "managedDeviceName": "",
+          "partnerReportedThreatState": "",
+          "requireUserEnrollmentApproval": "",
+          "managementCertificateExpirationDate": "",
+          "iccid": "",
+          "udid": "",
+          "notes": "",
+          "ethernetMacAddress": "",
+          "physicalMemoryInBytes": ""
+        }
+      }
+    },
+    {
+      "title": "Retire Device",
+      "operation": "retire_device",
+      "description": "Retires a specific device from Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "retire_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device whose managed app data (where applicable), settings, and email profiles (assigned using Intune) you want to remove (retire) from Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Wipe Device",
+      "operation": "wipe_device",
+      "description": "Wipes a specific device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "wipe_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device that you want to restore to its factory default settings (wipe) in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Reset Passcode Device",
+      "operation": "reset_passcode_of_device",
+      "description": "Resets the passcode for a specific device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "reset_passcode_of_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device whose passcode you want to reset in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Remote Lock Device",
+      "operation": "remote_lock_of_device",
+      "description": "Remotely Locks a specific device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "remote_lock_of_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device that you want to remotely lock in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Request Remote Assistance for Device",
+      "operation": "request_remote_assistance_of_device",
+      "description": "Requests remote assistance for a specific device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "request_remote_assistance_of_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device for which you want to request ID remote assistance in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Disable Lost Mode for Device",
+      "operation": "disable_lost_mode_of_device",
+      "description": "Disables the 'lost mode' for a specific device in Microsoft Intune based on the managed device ID that you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "disable_lost_mode_of_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device whose 'lost mode' you want to disable in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Locate a Device",
+      "operation": "locate_device",
+      "description": "Locates a specific device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "locate_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device that you want to locate in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Bypass Activation Lock for Device",
+      "operation": "bypass_activation_lock_of_device",
+      "description": "Bypasses the activation lock of a specific device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "bypass_activation_lock_of_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device whose activation lock you want to bypass in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Reboot Device",
+      "operation": "reboot_device",
+      "description": "Reboots a specific device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "reboot_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device that you want to reboot in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Shutdown Device",
+      "operation": "shutdown_device",
+      "description": "Shuts down a specific device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "shutdown_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device that you want to shut down in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Recover Passcode for Device",
+      "operation": "recover_passcode_of_device",
+      "description": "Recovers the passcode for a specific device from Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "recover_passcode_of_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device whose passcode you want to recover from Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Clean Windows Device",
+      "operation": "clean_windows_device",
+      "description": "Cleans, i.e., removes any apps that are installed on a device that runs on Windows in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "clean_windows_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device based on which you want to remove any apps (clean) that are installed on a device that runs on Windows.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Logout Apple Device for Active User",
+      "operation": "logout_shared_apple_device_active_user",
+      "description": "Logs out a shared Apple device for an active user in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "logout_shared_apple_device_active_user",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device from which you want to logout a shared Apple device for an active user in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Delete User from Apple Device",
+      "operation": "delete_user_from_shared_apple_device",
+      "description": "Deletes a user from a shared Apple device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "delete_user_from_shared_apple_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device based on which you want to delete a user from a shared Apple device in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Sync Device",
+      "operation": "sync_device",
+      "description": "Syncs a specific device using Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "sync_device",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device based on which you want to sync your device, i.e., force your device to connect with Intune to get the latest updates, requirements, and communications from your organization.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Windows Defender Scan",
+      "operation": "windows_defender_scan",
+      "description": "Scans a device using Windows Defender in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "windows_defender_scan",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device in Microsoft Intune based on which you want to scan a device using Windows Defender.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Update Signature for Windows Defender",
+      "operation": "windows_defender_update_signature",
+      "description": "Updates the signature for Windows Defender in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "windows_defender_update_signature",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device based on which you want to update the Windows Defender signature in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "title": "Update Account for Windows Device",
+      "operation": "update_windows_device_account",
+      "description": "Updates an account for a Windows device in Microsoft Intune based on the managed device ID you have specified.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "update_windows_device_account",
+      "parameters": [
+        {
+          "title": "Managed Device ID",
+          "description": "Specify the ID of the managed device based on which you want to update an account for a Windows device in Microsoft Intune.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "managedDeviceId"
+        }
+      ],
+      "output_schema": {
+        "message": ""
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "title": "Execute API Request",
+      "description": "Send a read-only GET to Microsoft Graph under /deviceManagement, using the connector's app token.",
+      "category": "investigation",
+      "annotation": "execute_api_request",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Endpoint path",
+          "name": "endpoint",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "type": "text",
+          "description": "Path under /v1.0, for example /deviceManagement/managedDevices. Must start with /deviceManagement/."
+        },
+        {
+          "title": "Query parameters",
+          "name": "query",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "type": "dict",
+          "description": "OData query string parameters, for example $top."
+        }
+      ],
+      "output_schema": {
+        "status_code": 0,
+        "body": {}
+      }
+    }
+  ]
+}

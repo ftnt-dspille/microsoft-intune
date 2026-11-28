@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "logout_shared_apple_device_active_user",
+  "params": {
+    "managedDeviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Not found (ResourceNotFound): An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 6ea5367c-8834-46ce-8b82-78cc70a69b8c - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('00000000-0000-4000-8000-0000000000"
+  }
+}

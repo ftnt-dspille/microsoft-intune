@@ -1,0 +1,140 @@
+# Microsoft Intune v2 use-case playbooks (lab).
+#
+# Two use cases. Live on the lab box: the branches reachable with no enrolled
+# device (empty inventory; device not found). The device-present and sync
+# branches are offline only (mock_result) because the lab tenant has no device
+# and Windows Server is not an Intune MDM target. Build with
+# `python playbooks/build.py`; do not hand-edit playbooks.json.
+#
+# Delivery: start steps declare module + inputVariables, so values arrive as
+# vars.input.params.<name> when run with top-level body keys (pyfsr
+# run_and_wait(env={...})). Every connector step carries mock_result shaped like
+# the operation's real output (tests/test_playbooks.py validates each one).
+#
+# connectors: microsoft-intune-v2 (config: default configuration)
+
+collection: SOC Use Cases - Microsoft Intune v2 (lab)
+description: >-
+  Use cases for the Microsoft Intune connector (2.0.0, Microsoft Graph,
+  application permissions): an inventory check that reports when no devices are
+  enrolled, and a device lookup that requests a sync only when the device exists.
+visible: true
+tags:
+  - microsoft-intune-v2
+  - Microsoft
+  - use-case
+playbooks:
+
+# ---------------------------------------------------------------------------
+# UC-1 Intune inventory check
+# ---------------------------------------------------------------------------
+- name: "Intune - Inventory check"
+  description: >-
+    List the managed devices in Intune and route on the count: report that no
+    devices are enrolled, or continue when devices are present.
+  is_active: true
+  parameters: {}
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Intune - Inventory check
+    inputVariables: []
+    next: List Devices
+
+  - name: List Devices
+    type: connector
+    connector: microsoft-intune-v2
+    operation: list_managed_devices
+    config: ''
+    params: {}
+    mock_result:
+      data:
+        value:
+          - id: "11111111-1111-4111-8111-111111111111"
+            deviceName: SYNTH-WIN-DEVICE-01
+            operatingSystem: Windows
+            complianceState: compliant
+        count: 1
+    next: Route
+
+  - name: Route
+    type: decision
+    conditions:
+      - display: no devices
+        when: "{{ vars.steps.List_Devices.data.count == 0 }}"
+        next: No Enrolled Devices
+    default: Devices Present
+
+  - name: No Enrolled Devices
+    type: end
+
+  - name: Devices Present
+    type: end
+
+# ---------------------------------------------------------------------------
+# UC-2 Device lookup and sync request
+# ---------------------------------------------------------------------------
+- name: "Intune - Device lookup and sync"
+  description: >-
+    Look up one managed device by ID. If it exists, request a sync so policy and
+    compliance refresh. Non-destructive: sync changes nothing on the device except
+    a check-in. A missing device ends the run without a device action.
+  is_active: true
+  parameters:
+    managedDeviceId: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Intune - Device lookup and sync
+    inputVariables:
+      - {name: managedDeviceId}
+    next: Get Device
+
+  - name: Get Device
+    type: connector
+    connector: microsoft-intune-v2
+    operation: get_managed_device_details
+    config: ''
+    ignore_errors: true
+    params:
+      managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+    mock_result:
+      data:
+        id: "11111111-1111-4111-8111-111111111111"
+        deviceName: SYNTH-WIN-DEVICE-01
+        operatingSystem: Windows
+        complianceState: compliant
+    next: Device Found
+
+  - name: Device Found
+    type: decision
+    conditions:
+      - display: found
+        when: "{{ vars.steps.Get_Device.data is defined and vars.steps.Get_Device.data.id is defined }}"
+        next: Request Sync
+    default: Device Not Found
+
+  - name: Request Sync
+    type: connector
+    connector: microsoft-intune-v2
+    operation: sync_device
+    config: ''
+    params:
+      managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+    mock_result:
+      data:
+        managedDeviceId: "11111111-1111-4111-8111-111111111111"
+        action: sync_device
+        http_status: 204
+        accepted: true
+    next: Sync Requested
+
+  - name: Sync Requested
+    type: end
+
+  - name: Device Not Found
+    type: end

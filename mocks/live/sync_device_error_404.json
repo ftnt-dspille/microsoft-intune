@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "sync_device",
+  "params": {
+    "managedDeviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Not found (ResourceNotFound): An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: c27ffd8e-b277-4b28-a91d-095344e1d59f - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('00000000-0000-4000-8000-0000000000"
+  }
+}

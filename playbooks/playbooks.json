@@ -1,0 +1,484 @@
+{
+  "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [
+    "Microsoft",
+    "microsoft-intune-v2",
+    "use-case"
+  ],
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "SOC Use Cases - Microsoft Intune v2 (lab)",
+      "description": "Use cases for the Microsoft Intune connector (2.0.0, Microsoft Graph, application permissions): an inventory check that reports when no devices are enrolled, and a device lookup that requests a sync only when the device exists.",
+      "visible": true,
+      "image": null,
+      "uuid": "8484bc37-50e8-5980-ba5e-a0dccd89b2c7",
+      "recordTags": [
+        "microsoft-intune-v2",
+        "Microsoft",
+        "use-case"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "name": "Intune - Inventory check",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "List the managed devices in Intune and route on the count: report that no devices are enrolled, or continue when devices are present.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1795885612,
+          "collection": "/api/3/workflow_collections/8484bc37-50e8-5980-ba5e-a0dccd89b2c7",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/84119e4b-79bb-52a4-ba0e-cad452cdc14f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [],
+                "title": "Intune - Inventory check",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "274a1267-f5e0-51d2-b566-6a3bc19fce47",
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "84119e4b-79bb-52a4-ba0e-cad452cdc14f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Devices",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-intune-v2",
+                "operation": "list_managed_devices",
+                "config": "8ea7ce56-40e8-45ad-b4f9-caee92bad18a",
+                "params": {},
+                "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"11111111-1111-4111-8111-111111111111\",\n        \"deviceName\": \"SYNTH-WIN-DEVICE-01\",\n        \"operatingSystem\": \"Windows\",\n        \"complianceState\": \"compliant\"\n      }\n    ],\n    \"count\": 1\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft Intune (v2)",
+                "operationTitle": "Get Managed Devices List",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a33b52c6-d17a-5b33-b9df-723468fc9b9e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Route",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "no devices",
+                    "condition": "{{ vars.steps.List_Devices.data.count == 0 }}",
+                    "step_iri": "/api/3/workflow_steps/53d124c7-c1b8-5795-b084-a331a8923b56",
+                    "step_name": "No Enrolled Devices"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/80a22a7c-713f-56aa-a418-cc78aff99996",
+                    "step_name": "Devices Present"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "e1febe55-a0bf-5477-b811-f6ed490f982d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "No Enrolled Devices",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "53d124c7-c1b8-5795-b084-a331a8923b56"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Devices Present",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "80a22a7c-713f-56aa-a418-cc78aff99996"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> List Devices",
+              "targetStep": "/api/3/workflow_steps/a33b52c6-d17a-5b33-b9df-723468fc9b9e",
+              "sourceStep": "/api/3/workflow_steps/84119e4b-79bb-52a4-ba0e-cad452cdc14f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b2a6d80a-f96c-56b8-9a3f-924f216eb2fb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Devices -> Route",
+              "targetStep": "/api/3/workflow_steps/e1febe55-a0bf-5477-b811-f6ed490f982d",
+              "sourceStep": "/api/3/workflow_steps/a33b52c6-d17a-5b33-b9df-723468fc9b9e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8412ef5c-6529-51e1-9f33-44dc1a33ea94"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> No Enrolled Devices",
+              "targetStep": "/api/3/workflow_steps/53d124c7-c1b8-5795-b084-a331a8923b56",
+              "sourceStep": "/api/3/workflow_steps/e1febe55-a0bf-5477-b811-f6ed490f982d",
+              "label": "no devices",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fa995527-3359-59c9-9628-219a9d897481"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Devices Present",
+              "targetStep": "/api/3/workflow_steps/80a22a7c-713f-56aa-a418-cc78aff99996",
+              "sourceStep": "/api/3/workflow_steps/e1febe55-a0bf-5477-b811-f6ed490f982d",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "935f47cb-5aaa-5f30-bbcf-7aeb4e5f98d5"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "9a2bcf7b-401e-59c4-addd-6896a209dc92",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Intune - Device lookup and sync",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Look up one managed device by ID. If it exists, request a sync so policy and compliance refresh. Non-destructive: sync changes nothing on the device except a check-in. A missing device ends the run without a device action.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "managedDeviceId"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795885612,
+          "collection": "/api/3/workflow_collections/8484bc37-50e8-5980-ba5e-a0dccd89b2c7",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8b8b36b4-6eb1-51ee-9d6a-50b70aed3208",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "managedDeviceId"
+                  }
+                ],
+                "title": "Intune - Device lookup and sync",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "4a1d9ff8-7fc5-5451-a268-f46862b14f84",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "managedDeviceId": "{{vars.request.data[\"managedDeviceId\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8b8b36b4-6eb1-51ee-9d6a-50b70aed3208"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Device",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-intune-v2",
+                "operation": "get_managed_device_details",
+                "config": "8ea7ce56-40e8-45ad-b4f9-caee92bad18a",
+                "ignore_errors": true,
+                "params": {
+                  "managedDeviceId": "{{ vars.input.params.managedDeviceId }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"11111111-1111-4111-8111-111111111111\",\n    \"deviceName\": \"SYNTH-WIN-DEVICE-01\",\n    \"operatingSystem\": \"Windows\",\n    \"complianceState\": \"compliant\"\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft Intune (v2)",
+                "operationTitle": "Get Managed Device Details",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "329b2724-f044-5fc0-a148-9621e19c53e0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Device Found",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "found",
+                    "condition": "{{ vars.steps.Get_Device.data is defined and vars.steps.Get_Device.data.id is defined }}",
+                    "step_iri": "/api/3/workflow_steps/ac39f942-ecb8-5603-95bc-2844ac812495",
+                    "step_name": "Request Sync"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/7503bcba-1a60-5905-b7dd-bf0ac1af27b9",
+                    "step_name": "Device Not Found"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "05034262-4ca9-56bd-8ebb-9f362fc3b50d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Request Sync",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-intune-v2",
+                "operation": "sync_device",
+                "config": "8ea7ce56-40e8-45ad-b4f9-caee92bad18a",
+                "params": {
+                  "managedDeviceId": "{{ vars.input.params.managedDeviceId }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"managedDeviceId\": \"11111111-1111-4111-8111-111111111111\",\n    \"action\": \"sync_device\",\n    \"http_status\": 204,\n    \"accepted\": true\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft Intune (v2)",
+                "operationTitle": "Sync Device",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ac39f942-ecb8-5603-95bc-2844ac812495"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Sync Requested",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "6656cb2a-dea7-571e-9656-19586e5a335a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Device Not Found",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7503bcba-1a60-5905-b7dd-bf0ac1af27b9"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Device",
+              "targetStep": "/api/3/workflow_steps/329b2724-f044-5fc0-a148-9621e19c53e0",
+              "sourceStep": "/api/3/workflow_steps/8b8b36b4-6eb1-51ee-9d6a-50b70aed3208",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "689d6487-06d1-5c02-b9b0-d382ced1388a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Device -> Device Found",
+              "targetStep": "/api/3/workflow_steps/05034262-4ca9-56bd-8ebb-9f362fc3b50d",
+              "sourceStep": "/api/3/workflow_steps/329b2724-f044-5fc0-a148-9621e19c53e0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0a75fe4f-2290-58f9-b2d3-23362567776e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Device Found -> Request Sync",
+              "targetStep": "/api/3/workflow_steps/ac39f942-ecb8-5603-95bc-2844ac812495",
+              "sourceStep": "/api/3/workflow_steps/05034262-4ca9-56bd-8ebb-9f362fc3b50d",
+              "label": "found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b516eaeb-b49e-53bf-85ed-ed98ef2e9f93"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Device Found -> Device Not Found",
+              "targetStep": "/api/3/workflow_steps/7503bcba-1a60-5905-b7dd-bf0ac1af27b9",
+              "sourceStep": "/api/3/workflow_steps/05034262-4ca9-56bd-8ebb-9f362fc3b50d",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "57650302-614a-5181-acfd-de544fedcbc7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Request Sync -> Sync Requested",
+              "targetStep": "/api/3/workflow_steps/6656cb2a-dea7-571e-9656-19586e5a335a",
+              "sourceStep": "/api/3/workflow_steps/ac39f942-ecb8-5603-95bc-2844ac812495",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ddb3ce82-6202-5197-8d42-d8b83a6ae15c"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "1e040224-46fd-5548-acae-32f4195d99e5",
+          "owners": [],
+          "isPrivate": false
+        }
+      ]
+    }
+  ]
+}

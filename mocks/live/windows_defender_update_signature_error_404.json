@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "windows_defender_update_signature",
+  "params": {
+    "managedDeviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Not found (ResourceNotFound): An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 814c8912-6db0-43ac-83c1-af429dff2e1f - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('00000000-0000-4000-8000-0000000000"
+  }
+}

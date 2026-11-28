@@ -1,0 +1,17 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "execute_api_request",
+  "params": {
+    "endpoint": "/deviceManagement/managedDevices/00000000-0000-4000-8000-000000000001"
+  },
+  "result": {
+    "status_code": 404,
+    "body": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 4d2241a3-ab3f-41fa-9391-aad8bd66af9f - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('00000000-0000-4000-8000-0000000000"
+      }
+    }
+  }
+}

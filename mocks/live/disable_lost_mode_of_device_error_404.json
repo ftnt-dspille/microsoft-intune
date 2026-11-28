@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "disable_lost_mode_of_device",
+  "params": {
+    "managedDeviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Not found (ResourceNotFound): An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: e675d0f0-a299-4e5a-ba69-bf1fd7db6dbf - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('00000000-0000-4000-8000-0000000000"
+  }
+}

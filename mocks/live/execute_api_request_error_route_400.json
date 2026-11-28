@@ -1,0 +1,17 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "execute_api_request",
+  "params": {
+    "endpoint": "/deviceManagement/nosuchthing"
+  },
+  "result": {
+    "status_code": 400,
+    "body": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Resource not found for the segment 'nosuchthing'."
+      }
+    }
+  }
+}

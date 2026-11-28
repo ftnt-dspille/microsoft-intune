@@ -1,0 +1,11 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.0.0",
+  "operation": "list_managed_devices",
+  "basis": "Lab app holds the Intune roles, so Graph does not return 403 for it; shape is the Graph error envelope.",
+  "error": {
+    "kind": "http",
+    "status": 403,
+    "code": "Forbidden"
+  }
+}

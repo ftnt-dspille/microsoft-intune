@@ -1,0 +1,13 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.0.0",
+  "operation": "bypass_activation_lock_of_device",
+  "params": {
+    "managedDeviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "basis": "Destructive action: not run live (offline-only). 404 shape copied from the live 404 captured for sibling device actions.",
+  "error": {
+    "kind": "connector",
+    "message": "Not found (ResourceNotFound): device not found"
+  }
+}

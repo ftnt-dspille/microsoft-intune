@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.0.0",
+  "operation": "get_endpoint_security_policy_status",
+  "basis": "Device-present state: the lab tenant has no Entra device object for the MDE-attached guest yet (devices list is empty in live captures). Shape and status codes follow Microsoft Graph (members/$ref returns 204; the report schema is the live non-compliance report).",
+  "result": {
+    "policyId": "33333333-3333-4333-8333-333333333333",
+    "deviceName": "SYNTH-WIN-DEVICE-01",
+    "count": 1,
+    "rows": [
+      {
+        "DeviceName": "SYNTH-WIN-DEVICE-01",
+        "PolicyStatus": 3,
+        "PolicyStatusLabel": "error"
+      }
+    ],
+    "reported": true,
+    "note": "synthetic row: a device with an error state"
+  }
+}

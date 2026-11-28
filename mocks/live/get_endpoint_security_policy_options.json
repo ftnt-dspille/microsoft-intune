@@ -1,0 +1,11 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "get_endpoint_security_policy_options",
+  "params": {},
+  "result": [
+    "Firewall Windows default policy [c74f34d0-e06e-43f6-a7e3-167809b7729e]",
+    "NGP Windows default policy [850344aa-f8d7-46cb-8c90-989f77bd7c1d]",
+    "SOC Scratch Defender AV hardened [a350c9fd-92ea-4c06-91a5-1c9ae2a66ff7]"
+  ]
+}

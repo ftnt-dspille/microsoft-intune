@@ -51,6 +51,7 @@ def graph():
     old = (constant.GRAPH_BASE, constant.LOGIN_BASE)
     constant.GRAPH_BASE = base
     constant.LOGIN_BASE = base
+    constant.FORBIDDEN_RETRY_SECONDS = 0
     yield server
     constant.GRAPH_BASE, constant.LOGIN_BASE = old
     server.shutdown()

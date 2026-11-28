@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "list_endpoint_security_policies",
+  "params": {
+    "top": 999
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Invalid input: top: Input should be less than or equal to 200"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "create_scratch_group",
+  "params": {
+    "displayName": "SOC Scratch Block IP"
+  },
+  "result": {
+    "id": "3b96f23e-0e6b-4561-9638-93d0848e88d4",
+    "displayName": "SOC Scratch Block IP"
+  }
+}

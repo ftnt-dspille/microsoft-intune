@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "get_endpoint_security_policy",
+  "params": {
+    "policyId": "00000000-0000-4000-8000-000000000001"
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Microsoft Graph returned 400 (ResourceNotFound): An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: b6547ff0-adfa-47f9-815f-6f48a3dd30e1 - Url: https://proxy.msua08.manage.microsoft.com/DeviceConfigV2/DCV2GraphService/de147310-ffff-5853-1128-112816102321/deviceManagement/configurationPo"
+  }
+}

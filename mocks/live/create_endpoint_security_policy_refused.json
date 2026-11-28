@@ -1,0 +1,14 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "create_endpoint_security_policy",
+  "params": {
+    "name": "Bob Defender AV",
+    "templateId": "804339ad-1553-4478-a742-138fb5807418_1",
+    "settingsJson": "[{}]"
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Refused: policy \"Bob Defender AV\" is not a \"SOC Scratch\" object. Writes are limited to scratch objects."
+  }
+}

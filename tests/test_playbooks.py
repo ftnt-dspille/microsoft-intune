@@ -30,7 +30,7 @@ def _connector_steps():
 
 
 def test_connector_steps_present():
-    assert len(list(_connector_steps())) == 3
+    assert len(list(_connector_steps())) == 9
 
 
 @pytest.mark.parametrize("pb,step", list(_connector_steps()), ids=lambda x: x["name"] if isinstance(x, dict) else x)
@@ -89,3 +89,42 @@ def test_compiled_json_present_and_in_sync():
     text = json.dumps(doc)
     for pb in _pbs():
         assert pb["name"] in text, f"{pb['name']} missing from playbooks.json; rebuild with playbooks/build.py"
+
+
+# --- UC-3 Harden endpoint on incident, UC-4 Block IP on endpoint firewall ----------------
+
+def test_harden_device_not_found_branch_live():
+    # Live: resolve_entra_device returns found false (no Entra device in the lab tenant).
+    live = json.loads((REPO / "mocks/live/resolve_entra_device.json").read_text())["result"]
+    assert live["found"] is False
+    expr = _when("Harden endpoint on incident", "found")
+    assert _render(expr, {"Find_Device": {"data": live}}) == "False"
+
+
+def test_harden_device_found_branch_offline():
+    steps = {"Find_Device": {"data": {"found": True, "deviceId": "11111111-1111-4111-8111-111111111111"}}}
+    assert _render(_when("Harden endpoint on incident", "found"), steps) == "True"
+
+
+def test_harden_policy_problem_branch_offline():
+    expr = _when("Harden endpoint on incident", "problem")
+    clean = json.loads((REPO / "mocks/live/get_endpoint_security_policy_status.json").read_text())["result"]
+    assert _render(expr, {"Read_Policy_Status": {"data": {"count": 0}}}) == "False"
+    rows = json.loads((REPO / "mocks/synthetic/get_endpoint_security_policy_status_rows.json").read_text())["result"]
+    assert _render(expr, {"Read_Policy_Status": {"data": {"count": rows["count"]}}}) == "True"
+    assert clean["count"] == 0
+
+
+def test_block_ip_status_branch_live_and_offline():
+    expr = _when("Block IP on endpoint firewall", "problem")
+    live = json.loads((REPO / "mocks/live/get_endpoint_security_policy_status.json").read_text())["result"]
+    assert _render(expr, {"Read_Status": {"data": live}}) == "False"
+
+
+def test_block_ip_settings_json_is_valid_after_render():
+    pb = next(p for p in _pbs() if p["name"] == "Block IP on endpoint firewall")
+    step = next(s for s in pb["steps"] if s["name"] == "Create Rule Policy")
+    raw = step["params"]["settingsJson"]
+    rendered = env.from_string(raw).render(vars={"input": {"params": {"remoteIp": "203.0.113.10"}}})
+    settings = json.loads(rendered)
+    assert "203.0.113.10" in rendered and isinstance(settings, list)

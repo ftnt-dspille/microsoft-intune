@@ -101,3 +101,8 @@ operations = {'list_managed_devices': list_managed_devices,
 for _name in constant.ACTIONS:
     operations[_name] = _action(_name)
 operations['get_managed_device_options'] = get_managed_device_options
+
+# Endpoint-security policies, scratch groups and device membership (policies.py).
+from . import policies as _policies  # noqa: E402
+
+operations.update(_policies.OPERATIONS)

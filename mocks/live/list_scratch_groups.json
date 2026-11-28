@@ -1,0 +1,33 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "list_scratch_groups",
+  "params": {
+    "top": 50
+  },
+  "result": {
+    "value": [
+      {
+        "id": "2c2306fe-0593-42ed-8e29-ef824be845b3",
+        "displayName": "SOC Scratch Sample b59d",
+        "securityEnabled": false
+      },
+      {
+        "id": "85f38443-c546-4fde-b63d-debfb320abaf",
+        "displayName": "SOC Scratch Sample 111d",
+        "securityEnabled": true
+      },
+      {
+        "id": "457cf68b-7e8c-456a-a66c-c748a5c0b261",
+        "displayName": "SOC Scratch Hardened",
+        "securityEnabled": true
+      },
+      {
+        "id": "0010b98e-be07-40ad-bc1e-fc9c66003e8d",
+        "displayName": "SOC Scratch Sample 6dbd",
+        "securityEnabled": false
+      }
+    ],
+    "count": 4
+  }
+}

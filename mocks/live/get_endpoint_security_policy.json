@@ -1,0 +1,42 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "get_endpoint_security_policy",
+  "params": {
+    "policyId": "a350c9fd-92ea-4c06-91a5-1c9ae2a66ff7"
+  },
+  "result": {
+    "id": "a350c9fd-92ea-4c06-91a5-1c9ae2a66ff7",
+    "name": "SOC Scratch Defender AV hardened",
+    "description": "Scratch test policy (SOC Scratch prefix)",
+    "platforms": "windows10",
+    "technologies": "mdm,microsoftSense",
+    "settingCount": 1,
+    "templateDisplayName": "Microsoft Defender Antivirus",
+    "templateFamily": "endpointSecurityAntivirus",
+    "settings": [
+      {
+        "id": "0",
+        "settingInstance": {
+          "@odata.type": "#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance",
+          "settingDefinitionId": "device_vendor_msft_policy_config_defender_allowarchivescanning",
+          "auditRuleInformation": null,
+          "settingInstanceTemplateReference": {
+            "settingInstanceTemplateId": "7c5c9cde-f74d-4d11-904f-de4c27f72d89"
+          },
+          "choiceSettingValue": {
+            "value": "device_vendor_msft_policy_config_defender_allowarchivescanning_0",
+            "settingValueTemplateReference": {
+              "settingValueTemplateId": "9ead75d4-6f30-4bc5-8cc5-ab0f999d79f0",
+              "useTemplateDefault": false
+            },
+            "children": []
+          }
+        }
+      }
+    ],
+    "assignedGroupIds": [
+      "457cf68b-7e8c-456a-a66c-c748a5c0b261"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.0.0",
+  "operation": "list_group_members",
+  "basis": "Device-present state: the lab tenant has no Entra device object for the MDE-attached guest yet (devices list is empty in live captures). Shape and status codes follow Microsoft Graph (members/$ref returns 204; the report schema is the live non-compliance report).",
+  "result": {
+    "value": [
+      {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "displayName": "SYNTH-WIN-DEVICE-01"
+      }
+    ],
+    "count": 1
+  }
+}

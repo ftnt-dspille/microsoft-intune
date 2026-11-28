@@ -3,7 +3,7 @@
   "category": "Communication",
   "name": "microsoft-intune-v2",
   "label": "Microsoft Intune (v2)",
-  "version": "2.0.1",
+  "version": "2.1.1",
   "publisher": "Fortinet",
   "cs_approved": false,
   "cs_compatible": true,
@@ -810,6 +810,565 @@
           "type": "string"
         }
       }
+    },
+    {
+      "title": "List Endpoint Security Policies",
+      "operation": "list_endpoint_security_policies",
+      "description": "Lists Intune settings-catalog (endpoint security) policies, including the tenant defaults. Read-only.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "list_endpoint_security_policies",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Maximum items",
+          "description": "How many items to return (1 to 200).",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "integer",
+          "name": "top",
+          "value": 50
+        }
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "name": "",
+            "platforms": "",
+            "technologies": "",
+            "templateDisplayName": ""
+          }
+        ],
+        "count": 0
+      }
+    },
+    {
+      "title": "Get Endpoint Security Policy",
+      "operation": "get_endpoint_security_policy",
+      "description": "Gets one endpoint-security policy with its settings and the groups it is assigned to. Read-only.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "get_endpoint_security_policy",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Policy",
+          "description": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID). Writes are refused unless the policy name starts with SOC Scratch.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "policyId",
+          "apiOperation": "get_endpoint_security_policy_options",
+          "tooltip": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "name": "",
+        "settings": [],
+        "assignedGroupIds": []
+      }
+    },
+    {
+      "title": "List Endpoint Security Templates",
+      "operation": "list_endpoint_security_templates",
+      "description": "Lists the Windows 10 endpoint-security templates (Defender Antivirus, Windows Firewall Rules, ASR and others) that a new policy can be created from. Read-only.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "list_endpoint_security_templates",
+      "visible": true,
+      "parameters": [],
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "displayName": "",
+            "templateFamily": "",
+            "platforms": "",
+            "technologies": ""
+          }
+        ],
+        "count": 0
+      }
+    },
+    {
+      "title": "Create Endpoint Security Policy",
+      "operation": "create_endpoint_security_policy",
+      "description": "Creates a settings-catalog policy from a template. The name must start with SOC Scratch. settingsJson is the JSON array of Graph settingInstance objects (see the README for the Defender AV and firewall-rule examples).",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "create_endpoint_security_policy",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Policy name",
+          "description": "Must start with SOC Scratch.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "name",
+          "placeholder": "SOC Scratch ..."
+        },
+        {
+          "title": "Description",
+          "description": "Optional description.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "description"
+        },
+        {
+          "title": "Template",
+          "description": "Pick the template (from the list) or enter its template ID.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "templateId",
+          "apiOperation": "get_endpoint_security_template_options",
+          "tooltip": "Pick the template (from the list) or enter its template ID.",
+          "placeholder": "Pick from the list or enter the GUID"
+        },
+        {
+          "title": "Platforms",
+          "description": "Graph platforms value.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "platforms",
+          "value": "windows10"
+        },
+        {
+          "title": "Technologies",
+          "description": "Graph technologies value, e.g. mdm,microsoftSense.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "technologies",
+          "value": "mdm,microsoftSense"
+        },
+        {
+          "title": "Settings (JSON)",
+          "description": "JSON array of settingInstance objects for the policy.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "settingsJson"
+        }
+      ],
+      "output_schema": {
+        "policyId": "",
+        "name": "",
+        "action": "create",
+        "accepted": true,
+        "assignedGroupIds": []
+      }
+    },
+    {
+      "title": "Delete Endpoint Security Policy",
+      "operation": "delete_endpoint_security_policy",
+      "description": "Deletes an endpoint-security policy. Only a policy whose name starts with SOC Scratch can be deleted.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "delete_endpoint_security_policy",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Policy",
+          "description": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID). Writes are refused unless the policy name starts with SOC Scratch.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "policyId",
+          "apiOperation": "get_endpoint_security_policy_options",
+          "tooltip": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        }
+      ],
+      "output_schema": {
+        "policyId": "",
+        "name": "",
+        "action": "delete",
+        "accepted": true
+      }
+    },
+    {
+      "title": "Assign Endpoint Security Policy To Group",
+      "operation": "assign_endpoint_security_policy",
+      "description": "Assigns a SOC Scratch policy to a SOC Scratch Entra group. Keeps the policy's other group assignments.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "assign_endpoint_security_policy",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Policy",
+          "description": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID). Writes are refused unless the policy name starts with SOC Scratch.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "policyId",
+          "apiOperation": "get_endpoint_security_policy_options",
+          "tooltip": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        },
+        {
+          "title": "Group",
+          "description": "Pick a SOC Scratch Entra group, or enter its group ID (GUID). Membership and assignment writes are refused for any other group.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "groupId",
+          "apiOperation": "get_scratch_group_options",
+          "tooltip": "Pick a SOC Scratch Entra group, or enter its group ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        }
+      ],
+      "output_schema": {
+        "policyId": "",
+        "name": "",
+        "action": "",
+        "accepted": true,
+        "assignedGroupIds": []
+      }
+    },
+    {
+      "title": "Unassign Endpoint Security Policy From Group",
+      "operation": "unassign_endpoint_security_policy",
+      "description": "Removes a SOC Scratch group from a SOC Scratch policy's assignments. The other assignments are kept.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "unassign_endpoint_security_policy",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Policy",
+          "description": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID). Writes are refused unless the policy name starts with SOC Scratch.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "policyId",
+          "apiOperation": "get_endpoint_security_policy_options",
+          "tooltip": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        },
+        {
+          "title": "Group",
+          "description": "Pick a SOC Scratch Entra group, or enter its group ID (GUID). Membership and assignment writes are refused for any other group.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "groupId",
+          "apiOperation": "get_scratch_group_options",
+          "tooltip": "Pick a SOC Scratch Entra group, or enter its group ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        }
+      ],
+      "output_schema": {
+        "policyId": "",
+        "name": "",
+        "action": "unassign",
+        "accepted": true,
+        "assignedGroupIds": []
+      }
+    },
+    {
+      "title": "Get Endpoint Security Policy Status",
+      "operation": "get_endpoint_security_policy_status",
+      "description": "Reads per-device status for a policy from Intune: one row per device with a non-succeeded state, with the status label. An empty result with reported true means no device reports a problem. Read-only.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "get_endpoint_security_policy_status",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Policy",
+          "description": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID). Writes are refused unless the policy name starts with SOC Scratch.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "policyId",
+          "apiOperation": "get_endpoint_security_policy_options",
+          "tooltip": "Pick a scratch or tenant endpoint-security policy from the list, or enter its policy ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        },
+        {
+          "title": "Device name",
+          "description": "Optional: only report this device (exact name, case-insensitive).",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "deviceName"
+        }
+      ],
+      "output_schema": {
+        "policyId": "",
+        "count": 0,
+        "rows": [
+          {
+            "DeviceName": "",
+            "PolicyStatus": 0,
+            "PolicyStatusLabel": ""
+          }
+        ],
+        "reported": true
+      }
+    },
+    {
+      "title": "List SOC Scratch Groups",
+      "operation": "list_scratch_groups",
+      "description": "Lists Entra groups whose name starts with SOC Scratch. Read-only.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "list_scratch_groups",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Maximum items",
+          "description": "How many items to return (1 to 200).",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "integer",
+          "name": "top",
+          "value": 50
+        }
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "displayName": "",
+            "securityEnabled": true
+          }
+        ],
+        "count": 0
+      }
+    },
+    {
+      "title": "Create SOC Scratch Group",
+      "operation": "create_scratch_group",
+      "description": "Creates a security group. The name must start with SOC Scratch.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "create_scratch_group",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Group name",
+          "description": "Must start with SOC Scratch.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "displayName",
+          "placeholder": "SOC Scratch ..."
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "displayName": ""
+      }
+    },
+    {
+      "title": "List Group Members",
+      "operation": "list_group_members",
+      "description": "Lists the members (devices, users, groups) of an Entra group. Read-only.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "list_group_members",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Group",
+          "description": "Pick a SOC Scratch Entra group, or enter its group ID (GUID). Membership and assignment writes are refused for any other group.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "groupId",
+          "apiOperation": "get_scratch_group_options",
+          "tooltip": "Pick a SOC Scratch Entra group, or enter its group ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        }
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "displayName": ""
+          }
+        ],
+        "count": 0
+      }
+    },
+    {
+      "title": "Add Device To SOC Scratch Group",
+      "operation": "add_device_to_group",
+      "description": "Adds an Entra device to a SOC Scratch group. A policy assigned to the group then reaches the device. Refused for any other group.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "add_device_to_group",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Group",
+          "description": "Pick a SOC Scratch Entra group, or enter its group ID (GUID). Membership and assignment writes are refused for any other group.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "groupId",
+          "apiOperation": "get_scratch_group_options",
+          "tooltip": "Pick a SOC Scratch Entra group, or enter its group ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        },
+        {
+          "title": "Device",
+          "description": "Pick an Entra device from the list, or enter its device object ID (GUID).",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "deviceId",
+          "apiOperation": "get_entra_device_options",
+          "tooltip": "Pick an Entra device from the list, or enter its device object ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        }
+      ],
+      "output_schema": {
+        "groupId": "",
+        "deviceId": "",
+        "action": "add",
+        "accepted": true
+      }
+    },
+    {
+      "title": "Remove Device From SOC Scratch Group",
+      "operation": "remove_device_from_group",
+      "description": "Removes an Entra device from a SOC Scratch group. Refused for any other group.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "remove_device_from_group",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Group",
+          "description": "Pick a SOC Scratch Entra group, or enter its group ID (GUID). Membership and assignment writes are refused for any other group.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "groupId",
+          "apiOperation": "get_scratch_group_options",
+          "tooltip": "Pick a SOC Scratch Entra group, or enter its group ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        },
+        {
+          "title": "Device",
+          "description": "Pick an Entra device from the list, or enter its device object ID (GUID).",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "deviceId",
+          "apiOperation": "get_entra_device_options",
+          "tooltip": "Pick an Entra device from the list, or enter its device object ID (GUID).",
+          "placeholder": "Pick from the list or enter the GUID"
+        }
+      ],
+      "output_schema": {
+        "groupId": "",
+        "deviceId": "",
+        "action": "remove",
+        "accepted": true
+      }
+    },
+    {
+      "title": "Find Entra Device By Name",
+      "operation": "resolve_entra_device",
+      "description": "Looks up an Entra device by its exact display name. Returns found false (not an error) when no device has that name. Read-only.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "resolve_entra_device",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Device name",
+          "description": "Exact Entra display name of the device.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "deviceName"
+        }
+      ],
+      "output_schema": {
+        "found": false,
+        "deviceId": "",
+        "displayName": "",
+        "operatingSystem": ""
+      }
+    },
+    {
+      "title": "Get Endpoint Security Policy Options",
+      "operation": "get_endpoint_security_policy_options",
+      "description": "Dropdown source: policy names with IDs.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "get_endpoint_security_policy_options",
+      "parameters": [],
+      "output_schema": {},
+      "visible": false
+    },
+    {
+      "title": "Get Endpoint Security Template Options",
+      "operation": "get_endpoint_security_template_options",
+      "description": "Dropdown source: Windows 10 template names with IDs.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "get_endpoint_security_template_options",
+      "parameters": [],
+      "output_schema": {},
+      "visible": false
+    },
+    {
+      "title": "Get SOC Scratch Group Options",
+      "operation": "get_scratch_group_options",
+      "description": "Dropdown source: SOC Scratch group names with IDs.",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "get_scratch_group_options",
+      "parameters": [],
+      "output_schema": {},
+      "visible": false
+    },
+    {
+      "title": "Get Entra Device Options",
+      "operation": "get_entra_device_options",
+      "description": "Dropdown source: Entra device names with object IDs (up to 200).",
+      "category": "Endpoint Management",
+      "enabled": true,
+      "annotation": "get_entra_device_options",
+      "parameters": [],
+      "output_schema": {},
+      "visible": false
     }
   ]
 }

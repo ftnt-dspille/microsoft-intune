@@ -1,0 +1,17 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "get_endpoint_security_policy_status",
+  "params": {
+    "policyId": "a350c9fd-92ea-4c06-91a5-1c9ae2a66ff7",
+    "deviceName": "SOC-SCRATCH-NO-SUCH-DEVICE"
+  },
+  "result": {
+    "policyId": "a350c9fd-92ea-4c06-91a5-1c9ae2a66ff7",
+    "deviceName": "SOC-SCRATCH-NO-SUCH-DEVICE",
+    "count": 0,
+    "rows": [],
+    "reported": true,
+    "note": "Intune reports a row per device with a non-succeeded policy state. A device with no row has no reported problem; check the device record for a succeeded state."
+  }
+}

@@ -132,3 +132,8 @@ OPERATION_MODELS = {
 }
 for _op, _in in ACTION_INPUTS.items():
     OPERATION_MODELS[_op] = (_in, ActionResult)
+
+# Endpoint-security policies, scratch groups and membership (policy_models.py).
+from .policy_models import OPERATION_MODELS as _POLICY_OPERATION_MODELS  # noqa: E402
+
+OPERATION_MODELS.update(_POLICY_OPERATION_MODELS)

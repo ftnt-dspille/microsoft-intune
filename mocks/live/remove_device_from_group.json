@@ -1,0 +1,13 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "remove_device_from_group",
+  "params": {
+    "groupId": "457cf68b-7e8c-456a-a66c-c748a5c0b261",
+    "deviceId": "11111111-1111-4111-8111-111111111111"
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Not found (Request_ResourceNotFound): Resource '457cf68b-7e8c-456a-a66c-c748a5c0b261' does not exist or one of its queried reference-property objects are not present."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "list_group_members",
+  "params": {
+    "groupId": "457cf68b-7e8c-456a-a66c-c748a5c0b261"
+  },
+  "result": {
+    "value": [],
+    "count": 0
+  }
+}

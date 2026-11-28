@@ -39,16 +39,18 @@ def _error_of(resp):
     return code, message
 
 
-def request(config, method, path, params=None, json_body=None, raise_for_status=True):
-    """Call Graph /v1.0<path>. Returns (status_code, parsed_body or None).
+def request(config, method, path, params=None, json_body=None, raise_for_status=True, beta=False):
+    """Call Graph /v1.0<path> (or /beta<path> with beta=True). Returns (status_code, parsed_body or None).
 
     With raise_for_status=False an error status is returned as data: (status, {"error": {...}}).
     """
     check_resource(config)
-    url = constant.GRAPH_BASE + '/' + constant.API_VERSION + path
+    version = constant.BETA_VERSION if beta else constant.API_VERSION
+    url = constant.GRAPH_BASE + '/' + version + path
     verify = bool(config.get('verify_ssl', True))
     refreshed = False
     attempts_429 = 0
+    attempts_403 = 0
     while True:
         token = get_token(config)
         headers = {'Authorization': 'Bearer ' + token, 'Accept': 'application/json'}
@@ -68,6 +70,13 @@ def request(config, method, path, params=None, json_body=None, raise_for_status=
             drop_token(config)
             get_token(config, force=True)
             refreshed = True
+            continue
+        if resp.status_code == 403 and attempts_403 < constant.MAX_403_RETRIES:
+            # Right after an app permission grant, Intune and Graph can answer 403 on some
+            # tokens for a few minutes. A fresh token after a short wait clears it.
+            attempts_403 += 1
+            drop_token(config)
+            time.sleep(constant.FORBIDDEN_RETRY_SECONDS)
             continue
         if resp.status_code == 429 and attempts_429 < constant.MAX_429_RETRIES:
             attempts_429 += 1

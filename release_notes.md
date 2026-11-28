@@ -1,5 +1,14 @@
 # Microsoft Intune v2 release notes
 
+## 2.1.1
+
+- Endpoint security (Intune settings-catalog policies over Graph beta): list, get, create from a Windows 10 template, delete, assign and unassign to a group, and per-device policy status (non-compliance report). Writes are refused unless the policy or group name starts with "SOC Scratch".
+- Scratch groups and Entra device membership: list and create SOC Scratch groups, list members, add and remove a device, and look up an Entra device by name (found false, not an error, when absent).
+- Dropdowns (hidden operations): policy, template, scratch group and Entra device pickers as "name [id]".
+- Graph helper: beta endpoints; retry on 403 for a few minutes after an app permission grant (fresh token, bounded).
+- Two use-case playbooks: Harden endpoint on incident (add device to a scratch group, read policy status) and Block IP on endpoint firewall (firewall-rule policy with an outbound rule to one IP, assigned to a scratch group). Live on the lab: the device-not-found branch and the Block IP run to Rule Assigned.
+- Known gap: the firewall rule's allow/block action field is not yet identified in the catalog; the rule is outbound to the address and is not verified as a block until confirmed on a device. Per-device status shows only non-succeeded states.
+
 ## 2.0.1
 
 - Managed Device ID is a dropdown on every device operation. The list comes from the hidden Get Managed Device Options operation: up to 200 devices as "name [id]", one page. A bare managed device ID still works, so existing playbooks are unchanged.

@@ -256,6 +256,14 @@ ALL_OPERATIONS = (
     "bypass_activation_lock_of_device", "reboot_device", "shutdown_device", "recover_passcode_of_device",
     "clean_windows_device", "logout_shared_apple_device_active_user", "delete_user_from_shared_apple_device",
     "sync_device", "windows_defender_scan", "windows_defender_update_signature", "update_windows_device_account",
+    "get_managed_device_options",
+    # endpoint-security policies, scratch groups, membership (policies.py; see test_policies.py)
+    "list_endpoint_security_policies", "get_endpoint_security_policy", "list_endpoint_security_templates",
+    "create_endpoint_security_policy", "delete_endpoint_security_policy", "assign_endpoint_security_policy",
+    "unassign_endpoint_security_policy", "get_endpoint_security_policy_status", "list_scratch_groups",
+    "create_scratch_group", "list_group_members", "add_device_to_group", "remove_device_from_group",
+    "resolve_entra_device", "get_endpoint_security_policy_options", "get_endpoint_security_template_options",
+    "get_scratch_group_options", "get_entra_device_options",
 )
 
 

@@ -1,0 +1,12 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "delete_endpoint_security_policy",
+  "params": {
+    "policyId": "c74f34d0-e06e-43f6-a7e3-167809b7729e"
+  },
+  "error": {
+    "kind": "connector",
+    "message": "Refused: policy \"Firewall Windows default policy\" is not a \"SOC Scratch\" object. Writes are limited to scratch objects."
+  }
+}

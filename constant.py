@@ -4,10 +4,14 @@
 GRAPH_BASE = "https://graph.microsoft.com"
 LOGIN_BASE = "https://login.microsoftonline.com"
 API_VERSION = "v1.0"
+BETA_VERSION = "beta"
 SCOPE = "https://graph.microsoft.com/.default"
 
 REQUEST_TIMEOUT = 60
 MAX_429_RETRIES = 3
+# 403 retries (post-grant propagation window): fresh token after a short wait.
+MAX_403_RETRIES = 3
+FORBIDDEN_RETRY_SECONDS = 5
 
 # Only this path prefix is reachable through execute_api_request.
 ALLOWED_PREFIX = "/deviceManagement/"

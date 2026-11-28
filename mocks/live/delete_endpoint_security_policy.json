@@ -1,0 +1,15 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "delete_endpoint_security_policy",
+  "params": {
+    "policyId": "a6c82b2d-fa8b-4554-b3c8-841b12121205"
+  },
+  "result": {
+    "policyId": "a6c82b2d-fa8b-4554-b3c8-841b12121205",
+    "name": "SOC Scratch Block IP firewall",
+    "action": "delete",
+    "accepted": true,
+    "assignedGroupIds": []
+  }
+}

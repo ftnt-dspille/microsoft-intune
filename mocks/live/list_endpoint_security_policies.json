@@ -1,0 +1,43 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "list_endpoint_security_policies",
+  "params": {
+    "top": 10
+  },
+  "result": {
+    "value": [
+      {
+        "id": "c74f34d0-e06e-43f6-a7e3-167809b7729e",
+        "name": "Firewall Windows default policy",
+        "description": "Default policy sets settings for all endpoints that are not governed by any other policy, ensuring that all your clients are managed as soon as MDE is deployed. The default policy is based on a set of pre-configured recommended settings and can be adjusted by user with admin priviledges.",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense",
+        "settingCount": 3,
+        "templateDisplayName": "Windows Firewall",
+        "templateFamily": "endpointSecurityFirewall"
+      },
+      {
+        "id": "850344aa-f8d7-46cb-8c90-989f77bd7c1d",
+        "name": "NGP Windows default policy",
+        "description": "Default policy sets settings for all endpoints that are not governed by any other policy, ensuring that all your clients are managed as soon as MDE is deployed. The default policy is based on a set of pre-configured recommended settings and can be adjusted by user with admin priviledges.",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense",
+        "settingCount": 27,
+        "templateDisplayName": "Microsoft Defender Antivirus",
+        "templateFamily": "endpointSecurityAntivirus"
+      },
+      {
+        "id": "a350c9fd-92ea-4c06-91a5-1c9ae2a66ff7",
+        "name": "SOC Scratch Defender AV hardened",
+        "description": "Scratch test policy (SOC Scratch prefix)",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense",
+        "settingCount": 1,
+        "templateDisplayName": "Microsoft Defender Antivirus",
+        "templateFamily": "endpointSecurityAntivirus"
+      }
+    ],
+    "count": 3
+  }
+}

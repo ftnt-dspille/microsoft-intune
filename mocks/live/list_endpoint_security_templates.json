@@ -1,0 +1,403 @@
+{
+  "provenance": "live",
+  "connector_version": "2.0.0",
+  "operation": "list_endpoint_security_templates",
+  "params": {},
+  "result": {
+    "value": [
+      {
+        "id": "fcef01f2-439d-4c3f-9184-823fd6e97646_1",
+        "displayName": "Account Protection",
+        "templateFamily": "endpointSecurityAccountProtection",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "9d0f07ef-5eef-4fd3-b95d-f9efbba07d23_1",
+        "displayName": "Advanced Security Baseline for HoloLens 2",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "e373ebb7-c1c5-4ffb-9ce0-698f1834fd9d_1",
+        "displayName": "App and Browser Isolation(ConfigMgr)",
+        "templateFamily": "endpointSecurityAttackSurfaceReduction",
+        "platforms": "windows10",
+        "technologies": "configManager"
+      },
+      {
+        "id": "9f667e40-8f3c-4f88-80d8-457f16906315_1",
+        "displayName": "App and Browser Isolation",
+        "templateFamily": "endpointSecurityAttackSurfaceReduction",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "4321b946-b76b-4450-8afd-769c08b16ffc_1",
+        "displayName": "App Control for Business",
+        "templateFamily": "endpointSecurityApplicationControl",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "d3849ba8-bf95-467c-9640-aa2334eae9e3_1",
+        "displayName": "App Control for Business",
+        "templateFamily": "endpointSecurityApplicationControl",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "5dd36540-eb22-4e7e-b19c-2a07772ba627_1",
+        "displayName": "Attack Surface Reduction Rules (ConfigMgr)",
+        "templateFamily": "endpointSecurityAttackSurfaceReduction",
+        "platforms": "windows10",
+        "technologies": "configManager"
+      },
+      {
+        "id": "e8c053d6-9f95-42b1-a7f1-ebfd71c67a4b_1",
+        "displayName": "Attack Surface Reduction Rules",
+        "templateFamily": "endpointSecurityAttackSurfaceReduction",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "46ddfc50-d10f-4867-b852-9434254b3bff_1",
+        "displayName": "BitLocker",
+        "templateFamily": "endpointSecurityDiskEncryption",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "e3f74c5a-a6de-411d-aef6-eb15628f3a0a_1",
+        "displayName": "Defender Update controls",
+        "templateFamily": "endpointSecurityAntivirus",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "132f1027-0325-45e0-854a-6955cd3c68c0_1",
+        "displayName": "Delivery Optimization",
+        "templateFamily": "deviceConfigurationPolicies",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "0f2034c6-3cd6-4ee1-bd37-f3c0693e9548_1",
+        "displayName": "Device Control",
+        "templateFamily": "endpointSecurityAttackSurfaceReduction",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "70d256b3-6120-4f88-9e00-0972ec64fc83_1",
+        "displayName": "Device Preparation",
+        "templateFamily": "enrollmentConfiguration",
+        "platforms": "windows10",
+        "technologies": "enrollment"
+      },
+      {
+        "id": "80d33118-b7b4-40d8-b15f-81be745e053f_1",
+        "displayName": "Device Preparation",
+        "templateFamily": "enrollmentConfiguration",
+        "platforms": "windows10",
+        "technologies": "enrollment"
+      },
+      {
+        "id": "cff02aad-51b1-498d-83ad-81161a393f56_1",
+        "displayName": "Elevation rules policy",
+        "templateFamily": "endpointSecurityEndpointPrivilegeManagement",
+        "platforms": "windows10",
+        "technologies": "endpointPrivilegeManagement"
+      },
+      {
+        "id": "e7dcaba4-959b-46ed-88f0-16ba39b14fd8_1",
+        "displayName": "Elevation settings policy",
+        "templateFamily": "endpointSecurityEndpointPrivilegeManagement",
+        "platforms": "windows10",
+        "technologies": "mdm,endpointPrivilegeManagement"
+      },
+      {
+        "id": "598096f6-4121-4088-859f-b11ebfbd09bc_1",
+        "displayName": "Elevation system settings policy",
+        "templateFamily": "endpointSecurityEndpointPrivilegeManagement",
+        "platforms": "windows10",
+        "technologies": "endpointPrivilegeManagement"
+      },
+      {
+        "id": "0385b795-0f2f-44ac-8602-9f65bf6adede_1",
+        "displayName": "Endpoint detection and response",
+        "templateFamily": "endpointSecurityEndpointDetectionAndResponse",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "d02f2162-fcac-48db-9b7b-b0a3f160d2c2_1",
+        "displayName": "Exploit Protection",
+        "templateFamily": "endpointSecurityAttackSurfaceReduction",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "adc46e5a-f4aa-4ff6-aeff-4f27bc525796_1",
+        "displayName": "Local admin password solution (Windows LAPS)",
+        "templateFamily": "endpointSecurityAccountProtection",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "22968f54-45fa-486c-848e-f8224aa69772_1",
+        "displayName": "Local user group membership",
+        "templateFamily": "endpointSecurityAccountProtection",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "376dba80-ed56-46a7-9975-a655e95ff24c_1",
+        "displayName": "Maintenance windows",
+        "templateFamily": "maintenanceWindows",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "e9ba1278-2d10-42d6-8004-1e3f6dcef811_1",
+        "displayName": "Microsoft Defender AI agent runtime protection",
+        "templateFamily": "endpointSecurityAntivirus",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "45fea5e9-280d-4da1-9792-fb5736da0ca9_1",
+        "displayName": "Microsoft Defender Antivirus exclusions",
+        "templateFamily": "endpointSecurityAntivirus",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "804339ad-1553-4478-a742-138fb5807418_1",
+        "displayName": "Microsoft Defender Antivirus",
+        "templateFamily": "endpointSecurityAntivirus",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "c2791bb6-ad62-412d-99dc-cb179ef72dee_1",
+        "displayName": "Windows Firewall Profile (ConfigMgr) (preview)",
+        "templateFamily": "endpointSecurityFirewall",
+        "platforms": "windows10",
+        "technologies": "configManager"
+      },
+      {
+        "id": "48da42ed-5df7-485e-8b9d-4844ed5a92bd_1",
+        "displayName": "Windows Firewall Rules (ConfigMgr)",
+        "templateFamily": "endpointSecurityFirewall",
+        "platforms": "windows10",
+        "technologies": "configManager"
+      },
+      {
+        "id": "19c8aa67-f286-4861-9aa0-f23541d31680_1",
+        "displayName": "Windows Firewall Rules",
+        "templateFamily": "endpointSecurityFirewall",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "6078910e-d808-4a9f-a51d-1b8a7bacb7c0_1",
+        "displayName": "Windows Firewall",
+        "templateFamily": "endpointSecurityFirewall",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "a5481c22-7a2a-4f59-a33e-6eee30d02f94_1",
+        "displayName": "Windows Hyper-V Firewall Rules",
+        "templateFamily": "endpointSecurityFirewall",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "0b5708d9-9bc2-49a9-b4f7-ec463fcc41e0_1",
+        "displayName": "Personal Data Encryption",
+        "templateFamily": "endpointSecurityDiskEncryption",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "5d030c29-ea8d-4751-ba0d-5e3de7a84cd3_1",
+        "displayName": "Standard Security Baseline for HoloLens 2",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "a6157a7f-aa00-42d9-ac82-7d2479f545db_1",
+        "displayName": "Win365 Device Preparation",
+        "templateFamily": "enrollmentConfiguration",
+        "platforms": "windows10",
+        "technologies": "enrollment"
+      },
+      {
+        "id": "a2eff039-fa89-4aee-99a7-bd151d6da9ff_1",
+        "displayName": "Windows operating system recovery",
+        "templateFamily": "windowsOsRecoveryPolicies",
+        "platforms": "windows10",
+        "technologies": "windowsOsRecovery"
+      },
+      {
+        "id": "d948ff9b-99cb-4ee0-8012-1fbc09685377_1",
+        "displayName": "Windows Security Experience",
+        "templateFamily": "endpointSecurityAntivirus",
+        "platforms": "windows10",
+        "technologies": "mdm,microsoftSense"
+      },
+      {
+        "id": "79261cb4-188b-41b9-86a5-d0d7f02bb287_1",
+        "displayName": "CIS Microsoft Intune for Windows 11 Benchmark (Audit Only) (Preview)",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "extensibility"
+      },
+      {
+        "id": "c64bf257-bce5-4c4d-8ad8-03222f13d84c_1",
+        "displayName": "Microsoft Windows 11 Security Technical Implementation Guide (Audit Only)",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "extensibility"
+      },
+      {
+        "id": "c64bf257-bce5-4c4d-8ad8-03222f13d84c_3",
+        "displayName": "Microsoft Windows 11 Security Technical Implementation Guide (Audit Only)",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "extensibility"
+      },
+      {
+        "id": "90316f12-246d-44c6-a767-f87692e86083_1",
+        "displayName": "Microsoft 365 Apps for Enterprise Security Baseline",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "90316f12-246d-44c6-a767-f87692e86083_2",
+        "displayName": "Microsoft 365 Apps for Enterprise Security Baseline",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "90316f12-246d-44c6-a767-f87692e86083_3",
+        "displayName": "Microsoft 365 Apps for Enterprise Security Baseline",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "49b8320f-e179-472e-8e2c-2fde00289ca2_1",
+        "displayName": "Microsoft Defender for Endpoint Security Baseline",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "49b8320f-e179-472e-8e2c-2fde00289ca2_3",
+        "displayName": "Microsoft Defender for Endpoint Security Baseline",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "c66347b7-8325-4954-a235-3bf2233dfbfd_1",
+        "displayName": "Security Baseline for Microsoft Edge",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "c66347b7-8325-4954-a235-3bf2233dfbfd_2",
+        "displayName": "Security Baseline for Microsoft Edge",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "c66347b7-8325-4954-a235-3bf2233dfbfd_3",
+        "displayName": "Security Baseline for Microsoft Edge",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "c66347b7-8325-4954-a235-3bf2233dfbfd_4",
+        "displayName": "Security Baseline for Microsoft Edge",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "b00e1a0f-19dd-41de-8243-e6733ca7b4ae_1",
+        "displayName": "Windows 365 Security Baseline",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "b00e1a0f-19dd-41de-8243-e6733ca7b4ae_3",
+        "displayName": "Windows 365 Security Baseline",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "71e50109-7880-44df-bfc0-ebd3e36c4c85_1",
+        "displayName": "Local AI Agent Baseline - OpenClaw",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "66df8dce-0166-4b82-92f7-1f74e3ca17a3_1",
+        "displayName": "Security Baseline for Windows 10 and later",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "66df8dce-0166-4b82-92f7-1f74e3ca17a3_3",
+        "displayName": "Security Baseline for Windows 10 and later",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "66df8dce-0166-4b82-92f7-1f74e3ca17a3_4",
+        "displayName": "Security Baseline for Windows 10 and later",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "66df8dce-0166-4b82-92f7-1f74e3ca17a3_5",
+        "displayName": "Security Baseline for Windows 10 and later",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "66df8dce-0166-4b82-92f7-1f74e3ca17a3_6",
+        "displayName": "Security Baseline for Windows 10 and later",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      },
+      {
+        "id": "63404a39-a0ac-468c-84f8-6a6461ada7f3_1",
+        "displayName": "Windows 365 for Agents Security Baseline",
+        "templateFamily": "baseline",
+        "platforms": "windows10",
+        "technologies": "mdm"
+      }
+    ],
+    "count": 56
+  }
+}

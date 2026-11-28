@@ -1,0 +1,12 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.1.1",
+  "operation": "create_endpoint_security_policy",
+  "params": {},
+  "basis": "Synthetic. Graph answers an absent object or route with 404 ResourceNotFound. Not captured for this op on the lab tenant; shape is the Graph error envelope the connector's request layer handles.",
+  "error": {
+    "kind": "http",
+    "status": 404,
+    "code": "ResourceNotFound"
+  }
+}

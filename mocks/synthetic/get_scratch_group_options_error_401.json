@@ -1,0 +1,12 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.1.1",
+  "operation": "get_scratch_group_options",
+  "params": {},
+  "basis": "Synthetic. Graph answers an unusable app token with 401 InvalidAuthenticationToken. The lab tenant does not return it for this op (the app holds the roles); shape is the Graph error envelope the connector's request layer handles.",
+  "error": {
+    "kind": "http",
+    "status": 401,
+    "code": "InvalidAuthenticationToken"
+  }
+}

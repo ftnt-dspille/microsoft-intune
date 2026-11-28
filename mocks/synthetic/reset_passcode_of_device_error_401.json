@@ -1,0 +1,14 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.1.1",
+  "operation": "reset_passcode_of_device",
+  "params": {
+    "managedDeviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "basis": "Synthetic. Graph answers an unusable app token with 401 InvalidAuthenticationToken. The lab tenant does not return it for this op (the app holds the roles); shape is the Graph error envelope the connector's request layer handles.",
+  "error": {
+    "kind": "http",
+    "status": 401,
+    "code": "InvalidAuthenticationToken"
+  }
+}

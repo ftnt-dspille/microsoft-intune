@@ -1,0 +1,14 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.1.1",
+  "operation": "clean_windows_device",
+  "params": {
+    "managedDeviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "basis": "Synthetic. Graph throttles with 429 TooManyRequests. The lab tenant does not return it for this op; shape is the Graph error envelope the connector's request layer handles.",
+  "error": {
+    "kind": "http",
+    "status": 429,
+    "code": "TooManyRequests"
+  }
+}

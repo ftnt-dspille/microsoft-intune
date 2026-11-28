@@ -1,0 +1,14 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.1.1",
+  "operation": "remote_lock_of_device",
+  "params": {
+    "managedDeviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "basis": "Synthetic. Graph answers a missing app role with 403 Forbidden. The lab tenant does not return it for this op (the app holds the roles); shape is the Graph error envelope the connector's request layer handles.",
+  "error": {
+    "kind": "http",
+    "status": 403,
+    "code": "Forbidden"
+  }
+}

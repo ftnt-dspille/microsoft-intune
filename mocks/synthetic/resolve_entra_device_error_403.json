@@ -1,0 +1,12 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.1.1",
+  "operation": "resolve_entra_device",
+  "params": {},
+  "basis": "Synthetic. Graph answers a missing app role with 403 Forbidden. The lab tenant does not return it for this op (the app holds the roles); shape is the Graph error envelope the connector's request layer handles.",
+  "error": {
+    "kind": "http",
+    "status": 403,
+    "code": "Forbidden"
+  }
+}

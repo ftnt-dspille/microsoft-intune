@@ -279,6 +279,27 @@ def test_operation_coverage():
     assert set(ACTION_INPUTS) == set(ACTIONS)
 
 
+def test_every_operation_has_error_mocks_for_401_403_404_429():
+    """Each op has an error mock per status: a status-coded error, or (404) a Not found message,
+    or (execute_api_request) a passed-through status_code in the result."""
+    docs = [json.loads(p.read_text()) for p in (REPO / "mocks").glob("*/*.json")]
+
+    def covered(op, code):
+        for d in docs:
+            if d.get("operation") != op:
+                continue
+            err = d.get("error") or {}
+            result = d.get("result") if isinstance(d.get("result"), dict) else {}
+            if err.get("status") == code or result.get("status_code") == code:
+                return True
+            if code == 404 and "Not found" in (err.get("message") or ""):
+                return True
+        return False
+
+    gaps = [(op, code) for op in ALL_OPERATIONS for code in (401, 403, 404, 429) if not covered(op, code)]
+    assert not gaps, f"operations without an error mock for a status: {gaps}"
+
+
 # --- device dropdown: the option list and the "Name [id]" choice ---------------------
 
 def test_device_options_are_name_and_id_strings(cfg):

@@ -57,6 +57,16 @@ def get_managed_device_details(config, params, **kwargs):
     return M.ManagedDevice.model_validate(body or {}).model_dump()
 
 
+def get_managed_device_options(config, params, **kwargs):
+    """Device names for the Managed Device ID dropdowns: "name [id]", one page, at most 200 devices."""
+    p = _validate(M.PickerIn, params)
+    _, body = request(config, 'GET', '/deviceManagement/managedDevices',
+                      params={'$select': 'id,deviceName', '$top': p.top})
+    rows = (body or {}).get('value', [])
+    return ['{0} [{1}]'.format(str(r.get('deviceName') or '').strip() or r['id'], r['id'])
+            for r in rows if r.get('id')]
+
+
 def _action(name):
     segment, body_field = constant.ACTIONS[name]
 
@@ -90,3 +100,4 @@ operations = {'list_managed_devices': list_managed_devices,
               'execute_api_request': execute_api_request}
 for _name in constant.ACTIONS:
     operations[_name] = _action(_name)
+operations['get_managed_device_options'] = get_managed_device_options

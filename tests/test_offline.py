@@ -250,7 +250,7 @@ def test_every_live_and_synthetic_mock_is_labelled():
 
 # Every operation the connector registers. Adding an op without listing it here fails the coverage gate.
 ALL_OPERATIONS = (
-    "list_managed_devices", "get_managed_device_details", "execute_api_request",
+    "list_managed_devices", "get_managed_device_details", "execute_api_request", "get_managed_device_options",
     "retire_device", "wipe_device", "reset_passcode_of_device", "remote_lock_of_device",
     "request_remote_assistance_of_device", "disable_lost_mode_of_device", "locate_device",
     "bypass_activation_lock_of_device", "reboot_device", "shutdown_device", "recover_passcode_of_device",
@@ -269,3 +269,22 @@ def test_operation_coverage():
     for status in (401, 403, 429):
         assert (REPO / f"mocks/synthetic/graph_error_{status}.json").exists()
     assert set(ACTION_INPUTS) == set(ACTIONS)
+
+
+# --- device dropdown: the option list and the "Name [id]" choice ---------------------
+
+def test_device_options_are_name_and_id_strings(cfg):
+    add_device()
+    out = operations.operations["get_managed_device_options"](cfg, {"top": 5})
+    assert out == ["SYNTH-WIN-DEVICE-01 [" + DEV + "]"]
+
+
+def test_device_options_are_capped_at_200(cfg):
+    with pytest.raises(ConnectorError):
+        operations.operations["get_managed_device_options"](cfg, {"top": 500})
+
+
+def test_a_picked_device_is_sent_as_its_bare_id(cfg):
+    add_device()
+    out = operations.operations["get_managed_device_details"](cfg, {"managedDeviceId": "SYNTH-WIN-DEVICE-01 [" + DEV + "]"})
+    assert out["id"] == DEV

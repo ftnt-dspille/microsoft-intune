@@ -1,0 +1,9 @@
+{
+  "provenance": "synthetic",
+  "connector_version": "2.0.1",
+  "operation": "get_managed_device_options",
+  "basis": "Lab tenant has no enrolled device, so the live list is empty; shape follows the device list: name [id] strings.",
+  "result": [
+    "SYNTH-WIN-DEVICE-01 [11111111-1111-4111-8111-111111111111]"
+  ]
+}

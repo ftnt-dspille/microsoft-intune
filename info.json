@@ -3,7 +3,7 @@
   "category": "Communication",
   "name": "microsoft-intune-v2",
   "label": "Microsoft Intune (v2)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publisher": "Fortinet",
   "cs_approved": false,
   "cs_compatible": true,
@@ -192,12 +192,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device for which you want to retrieve details from Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -320,12 +323,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device whose managed app data (where applicable), settings, and email profiles (assigned using Intune) you want to remove (retire) from Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -342,12 +348,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device that you want to restore to its factory default settings (wipe) in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -364,12 +373,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device whose passcode you want to reset in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -386,12 +398,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device that you want to remotely lock in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -408,12 +423,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device for which you want to request ID remote assistance in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -430,12 +448,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device whose 'lost mode' you want to disable in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -452,12 +473,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device that you want to locate in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -474,12 +498,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device whose activation lock you want to bypass in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -496,12 +523,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device that you want to reboot in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -518,12 +548,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device that you want to shut down in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -540,12 +573,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device whose passcode you want to recover from Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -562,12 +598,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device based on which you want to remove any apps (clean) that are installed on a device that runs on Windows.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -584,12 +623,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device from which you want to logout a shared Apple device for an active user in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -606,12 +648,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device based on which you want to delete a user from a shared Apple device in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -628,12 +673,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device based on which you want to sync your device, i.e., force your device to connect with Intune to get the latest updates, requirements, and communications from your organization.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -650,12 +698,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device in Microsoft Intune based on which you want to scan a device using Windows Defender.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -672,12 +723,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device based on which you want to update the Windows Defender signature in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -694,12 +748,15 @@
       "parameters": [
         {
           "title": "Managed Device ID",
-          "description": "Specify the ID of the managed device based on which you want to update an account for a Windows device in Microsoft Intune.",
+          "description": "Pick a managed device from the list or enter its managed device ID (GUID). The list shows up to 200 devices, one page.",
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
-          "name": "managedDeviceId"
+          "type": "select",
+          "name": "managedDeviceId",
+          "apiOperation": "get_managed_device_options",
+          "tooltip": "Pick a device or enter its managed device ID (GUID).",
+          "placeholder": "Device name or GUID"
         }
       ],
       "output_schema": {
@@ -736,6 +793,22 @@
       "output_schema": {
         "status_code": 0,
         "body": {}
+      }
+    },
+    {
+      "title": "Get Managed Device Options",
+      "operation": "get_managed_device_options",
+      "description": "Populates the Managed Device ID dropdowns with up to 200 devices as \"name [id]\" choices. Hidden from the palette.",
+      "enabled": true,
+      "annotation": "get_managed_device_options",
+      "category": "Endpoint Management",
+      "visible": false,
+      "parameters": [],
+      "output_schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
       }
     }
   ]

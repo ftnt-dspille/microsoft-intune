@@ -6,9 +6,10 @@ field added later does not break playbooks.
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, RootModel, field_validator
 
 
 class _In(BaseModel):
@@ -23,8 +24,31 @@ class EmptyIn(_In):
     pass
 
 
+_PICKED = re.compile(r"\[([^\[\]]+)\]\s*$")
+
+
 class ManagedDeviceIn(_In):
     managedDeviceId: str = Field(min_length=36, max_length=36)
+
+    @field_validator("managedDeviceId", mode="before")
+    @classmethod
+    def _picked_id(cls, value: Any) -> Any:
+        """A dropdown choice is "Name [id]"; the id is the bracketed part. A bare id passes unchanged."""
+        if isinstance(value, str):
+            match = _PICKED.search(value.strip())
+            if match:
+                return match.group(1).strip()
+        return value
+
+
+class PickerIn(_In):
+    """Options for the device dropdown: how many devices to offer (one page, at most 200)."""
+
+    top: Optional[int] = Field(100, ge=1, le=200)
+
+
+class OptionList(RootModel[list[str]]):
+    """Picker operation: "Name [id]" strings for a dropdown."""
 
 
 class CleanWindowsIn(ManagedDeviceIn):
@@ -101,6 +125,7 @@ ACTION_INPUTS = {
 }
 
 OPERATION_MODELS = {
+    "get_managed_device_options": (PickerIn, OptionList),
     "list_managed_devices": (EmptyIn, ManagedDeviceList),
     "get_managed_device_details": (ManagedDeviceIn, ManagedDevice),
     "execute_api_request": (ExecuteApiRequestIn, ExecuteApiRequestOut),

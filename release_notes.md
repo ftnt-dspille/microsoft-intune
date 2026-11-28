@@ -1,4 +1,11 @@
-# Microsoft Intune v2 (2.0.0)
+# Microsoft Intune v2 release notes
+
+## 2.0.1
+
+- Managed Device ID is a dropdown on every device operation. The list comes from the hidden Get Managed Device Options operation: up to 200 devices as "name [id]", one page. A bare managed device ID still works, so existing playbooks are unchanged.
+- Every parameter has a tooltip.
+
+## 2.0.0
 
 Rebuild of the 1.0.0 stock connector to the v2 quality bar. Application permissions only (client credentials); the delegated sign-in of 1.0.0 is removed.
 

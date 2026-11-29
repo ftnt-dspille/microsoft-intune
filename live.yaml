@@ -74,6 +74,8 @@ branches:
     expect_step: "Rule Assigned"
     expect_outcome: rule_assigned
     timeout: 600
+  # groupId and policyId are read only after a device is found, so this run does not confirm them
+  # from the step trace (unconfirmed). Device name is confirmed: Find Device resolves it (found=false).
   - name: harden_device_not_found
     playbook: "Harden endpoint on incident"
     collection: "SOC Use Cases - Microsoft Intune v2 (lab)"

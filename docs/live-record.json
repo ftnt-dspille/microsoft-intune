@@ -1,311 +1,186 @@
 {
   "connector": "microsoft-intune-v2",
   "version": "2.1.1",
+  "ops_total": 17,
   "ops": [
     {
       "op": "list_managed_devices",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:1"
     },
     {
       "op": "get_managed_device_options",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:2"
     },
     {
       "op": "list_endpoint_security_policies",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:3"
     },
     {
       "op": "list_endpoint_security_templates",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:4"
     },
     {
       "op": "get_endpoint_security_policy_options",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:5"
     },
     {
       "op": "get_endpoint_security_template_options",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:6"
     },
     {
       "op": "list_scratch_groups",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:7"
     },
     {
       "op": "get_scratch_group_options",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:8"
     },
     {
       "op": "get_entra_device_options",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": null,
+      "ref": "op:9"
     },
     {
       "op": "resolve_entra_device",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
-    },
-    {
-      "op": "create_scratch_group",
-      "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
-    },
-    {
-      "op": "list_group_members",
-      "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
-    },
-    {
-      "op": "create_endpoint_security_policy",
-      "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
-    },
-    {
-      "op": "get_endpoint_security_policy",
-      "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
-    },
-    {
-      "op": "get_endpoint_security_policy_status",
-      "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
-    },
-    {
-      "op": "assign_endpoint_security_policy",
-      "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
-    },
-    {
-      "op": "unassign_endpoint_security_policy",
-      "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
-    },
-    {
-      "op": "delete_endpoint_security_policy",
-      "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": "not-found path: a name that is not an Entra device",
+      "ref": "op:10"
     },
     {
       "op": "execute_api_request",
       "version": "2.1.1",
-      "status": "pass",
-      "reason": ""
+      "status": "ok",
+      "note": "read-only route under /deviceManagement",
+      "ref": "op:11"
     },
     {
-      "op": "shutdown_device",
+      "op": "list_group_members",
       "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
+      "status": "ok",
+      "note": "group created by seed; Graph may lag a moment after the seed",
+      "ref": "op:12"
     },
     {
-      "op": "recover_passcode_of_device",
+      "op": "get_endpoint_security_policy",
       "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
+      "status": "ok",
+      "note": null,
+      "ref": "op:13"
     },
     {
-      "op": "clean_windows_device",
+      "op": "get_endpoint_security_policy_status",
       "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
+      "status": "ok",
+      "note": null,
+      "ref": "op:14"
     },
     {
-      "op": "logout_shared_apple_device_active_user",
+      "op": "assign_endpoint_security_policy",
       "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
+      "status": "ok",
+      "note": "scratch group only; nothing reaches a device",
+      "ref": "op:15"
     },
     {
-      "op": "reboot_device",
+      "op": "unassign_endpoint_security_policy",
       "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
+      "status": "ok",
+      "note": "restores the seeded policy to unassigned",
+      "ref": "op:16"
     },
     {
       "op": "get_managed_device_details",
       "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant; not-found path raised APIError"
-    },
-    {
-      "op": "retire_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "wipe_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "reset_passcode_of_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "remote_lock_of_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "request_remote_assistance_of_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "disable_lost_mode_of_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "locate_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "bypass_activation_lock_of_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "delete_user_from_shared_apple_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "sync_device",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "windows_defender_scan",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "windows_defender_update_signature",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "update_windows_device_account",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "add_device_to_group",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
-    },
-    {
-      "op": "remove_device_from_group",
-      "version": "2.1.1",
-      "status": "blocked",
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant"
+      "status": "expected-error",
+      "note": "404 for a device that does not exist is an expected refusal",
+      "ref": "op:17"
     }
   ],
   "branches": [
     {
-      "playbook": "Intune - Inventory check",
-      "branch": "No Enrolled Devices",
-      "status": "pass",
-      "run_pk": "499966",
-      "reason": ""
+      "branch": "inventory_no_devices",
+      "version": "2.1.1",
+      "status": "finished",
+      "expected_outcome": "no_enrolled_devices",
+      "result": "live",
+      "ref": "run:1"
     },
     {
-      "playbook": "Intune - Inventory check",
-      "branch": "Devices Present",
-      "status": "blocked",
-      "run_pk": null,
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant; branch needs at least one device in the inventory"
+      "branch": "device_lookup_not_found",
+      "version": "2.1.1",
+      "status": "finished with error",
+      "expected_outcome": "device_not_found",
+      "result": "live",
+      "ref": "run:2"
     },
     {
-      "playbook": "Intune - Device lookup and sync",
-      "branch": "Device Not Found",
-      "status": "pass",
-      "run_pk": "499967",
-      "reason": "Get Device returned its not-found error (ignore_errors)"
+      "branch": "block_ip_rule_assigned",
+      "version": "2.1.1",
+      "status": "finished",
+      "expected_outcome": "rule_assigned",
+      "result": "live",
+      "ref": "run:3"
     },
     {
-      "playbook": "Intune - Device lookup and sync",
-      "branch": "Sync Requested",
-      "status": "blocked",
-      "run_pk": null,
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant; branch needs a found device to sync"
+      "branch": "harden_device_not_found",
+      "version": "2.1.1",
+      "status": "finished",
+      "expected_outcome": "device_not_found",
+      "result": "live",
+      "ref": "run:4"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "device operations: shutdown, reboot, sync, retire, wipe, remote lock, clean Windows device, reset passcode, recover passcode, locate, request remote assistance, disable lost mode, bypass activation lock, delete user from shared Apple device, logout shared Apple device, Windows Defender scan and signature update, update Windows device account, add device to group, remove device from group, get managed device details for a real device",
+      "reason": "no Intune-managed device on the lab tenant (blocked-on-attach). A Windows Server guest cannot enrol in Intune directly; it is managed through Defender for Endpoint security settings, and the guest had not attached when this was recorded. The destructive ones (wipe, retire, clean, remote lock, bypass, update account) are covered offline with synthetic mocks only (tests/). Do not run them on a device that cannot be wiped"
     },
     {
-      "playbook": "Harden endpoint on incident",
-      "branch": "Device Not Found",
-      "status": "pass",
-      "run_pk": "499970",
-      "reason": ""
+      "item": "Intune - Inventory check, Devices Present branch",
+      "reason": "needs at least one device in the inventory (blocked-on-attach)"
     },
     {
-      "playbook": "Harden endpoint on incident",
-      "branch": "Policy Clean",
-      "status": "blocked",
-      "run_pk": null,
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant; branch needs an Entra device in the group and a policy status read"
+      "item": "Intune - Device lookup and sync, Sync Requested branch",
+      "reason": "needs a found device to sync (blocked-on-attach)"
     },
     {
-      "playbook": "Harden endpoint on incident",
-      "branch": "Policy Reported Problem",
-      "status": "blocked",
-      "run_pk": null,
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant; branch needs a non-compliance row for a device"
+      "item": "Harden endpoint on incident, Device Found, Policy Clean and Policy Reported Problem branches",
+      "reason": "needs an Entra device in the group and a policy status row for it (blocked-on-attach)"
     },
     {
-      "playbook": "Block IP on endpoint firewall",
-      "branch": "Rule Assigned",
-      "status": "pass",
-      "run_pk": "499968",
-      "reason": ""
+      "item": "Block IP on endpoint firewall, Policy Reported Problem branch",
+      "reason": "needs a non-compliance row for a device (blocked-on-attach)"
     },
     {
-      "playbook": "Block IP on endpoint firewall",
-      "branch": "Policy Reported Problem",
-      "status": "blocked",
-      "run_pk": null,
-      "reason": "blocked-on-attach: no enrolled device on the lab tenant; branch needs a non-compliance row for a device"
+      "item": "create and delete of a scratch group and a scratch policy, per run",
+      "reason": "the objects are created per run and their IDs are chained into later calls, which the harness does not do. tools/live_lifecycle.py runs create, assign, unassign, read and delete on its own objects (make live-lifecycle)"
     }
   ]
 }

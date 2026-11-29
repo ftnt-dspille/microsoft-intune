@@ -50,12 +50,25 @@ Check these before you install the connector. Most "empty list" and 404 results 
    then `uv pip install --python .venv/bin/python <framework-checkout>/packaging/fsr_playbooks` (the playbook checks import it),
    then `.venv/bin/python -m pytest -q tests`. The suite uses a loopback Graph fake and runs the playbook and Jinja
    branch checks without a tenant.
-7. Live runs: `tools/live_sweep.py` runs every operation; `tools/live_playbooks.py` runs the playbook
-   branches on the box. `tools/build_mocks.py` and `tools/build_policy_mocks.py` turn captured responses
-   into the mocks. Sanitise captures before they are committed.
+7. Live runs: see "Make targets" below. `tools/build_mocks.py` and `tools/build_policy_mocks.py` turn captured
+   responses into the mocks. Sanitise captures before they are committed.
 8. Known limits. With no enrolled device, `list_managed_devices` returns an empty list. Device operations
    were run only against an id that does not exist, which returns 404 or ResourceNotFound. The device-present
    branches (for example the sync branch) therefore have no live run, and the destructive operations
    (retire, wipe, clean Windows device, remote lock, activation-lock bypass, update Windows device account,
    delete user from a shared Apple device) are tested offline with synthetic mocks only. Do not run them on
    a device you cannot afford to wipe.
+
+## Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant call.
+- `make seed INSTANCE=<alias> INTUNE_PARAMS=<local json>` (with `LIVE_ENV=<envrun file>` for the app
+  credentials): creates or finds one scratch group and one scratch firewall policy and writes
+  `scratch/seed.json` (gitignored). The parameter file holds the lab values (template id, test IP, placeholder
+  device id and name, name prefix) and never goes into the repo.
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` through the shared harness
+  (`python -m pyfsr.connector_live`): the read operations, the seeded group and policy operations, the expected
+  not-found refusal, and the four playbook branches that need no device. Writes `docs/live-record.json`.
+- `make live-lifecycle INSTANCE=<alias> INTUNE_PARAMS=<local json> LIVE_ENV=<envrun file>`: create, assign,
+  unassign, read and delete of a per-run scratch policy (`tools/live_lifecycle.py`). The harness cannot chain
+  those IDs, so `live.yaml` lists them as not live-testable.

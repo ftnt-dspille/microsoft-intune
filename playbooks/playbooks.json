@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "SOC Use Cases - Microsoft Intune v2 (lab)",
+      "name": "SOC Use Cases - Microsoft Intune v2",
       "description": "Use cases for the Microsoft Intune connector (2.0.0, Microsoft Graph, application permissions): an inventory check that reports when no devices are enrolled, and a device lookup that requests a sync only when the device exists.",
       "visible": true,
       "image": null,
-      "uuid": "8484bc37-50e8-5980-ba5e-a0dccd89b2c7",
+      "uuid": "01608904-683d-5202-8f18-3bf99b904d4f",
       "recordTags": [
         "microsoft-intune-v2",
         "Microsoft",
@@ -33,10 +33,10 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1795887335,
-          "collection": "/api/3/workflow_collections/8484bc37-50e8-5980-ba5e-a0dccd89b2c7",
+          "lastModifyDate": 1795961315,
+          "collection": "/api/3/workflow_collections/01608904-683d-5202-8f18-3bf99b904d4f",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/84119e4b-79bb-52a4-ba0e-cad452cdc14f",
+          "triggerStep": "/api/3/workflow_steps/9e64fa1d-4b99-5369-93b3-e4f87258a593",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -79,7 +79,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "84119e4b-79bb-52a4-ba0e-cad452cdc14f"
+              "uuid": "9e64fa1d-4b99-5369-93b3-e4f87258a593"
             },
             {
               "@type": "WorkflowStep",
@@ -102,7 +102,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "a33b52c6-d17a-5b33-b9df-723468fc9b9e"
+              "uuid": "94c35e64-285a-5d11-909a-aa20f623bdb7"
             },
             {
               "@type": "WorkflowStep",
@@ -113,13 +113,13 @@
                   {
                     "option": "no devices",
                     "condition": "{{ vars.steps.List_Devices.data.count == 0 }}",
-                    "step_iri": "/api/3/workflow_steps/53d124c7-c1b8-5795-b084-a331a8923b56",
+                    "step_iri": "/api/3/workflow_steps/b6c07205-52ff-51b0-8b25-e84c8df755a8",
                     "step_name": "No Enrolled Devices"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/80a22a7c-713f-56aa-a418-cc78aff99996",
+                    "step_iri": "/api/3/workflow_steps/4b5397ac-e059-5bef-8468-a967fd7b5ce2",
                     "step_name": "Devices Present"
                   }
                 ]
@@ -129,7 +129,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "e1febe55-a0bf-5477-b811-f6ed490f982d"
+              "uuid": "0e2645cd-fd08-5475-8a29-396c181fc08d"
             },
             {
               "@type": "WorkflowStep",
@@ -151,7 +151,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "53d124c7-c1b8-5795-b084-a331a8923b56"
+              "uuid": "b6c07205-52ff-51b0-8b25-e84c8df755a8"
             },
             {
               "@type": "WorkflowStep",
@@ -173,56 +173,56 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "80a22a7c-713f-56aa-a418-cc78aff99996"
+              "uuid": "4b5397ac-e059-5bef-8468-a967fd7b5ce2"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> List Devices",
-              "targetStep": "/api/3/workflow_steps/a33b52c6-d17a-5b33-b9df-723468fc9b9e",
-              "sourceStep": "/api/3/workflow_steps/84119e4b-79bb-52a4-ba0e-cad452cdc14f",
+              "targetStep": "/api/3/workflow_steps/94c35e64-285a-5d11-909a-aa20f623bdb7",
+              "sourceStep": "/api/3/workflow_steps/9e64fa1d-4b99-5369-93b3-e4f87258a593",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "b2a6d80a-f96c-56b8-9a3f-924f216eb2fb"
+              "uuid": "d051e05e-ae4b-5a99-b751-94b200facf49"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List Devices -> Route",
-              "targetStep": "/api/3/workflow_steps/e1febe55-a0bf-5477-b811-f6ed490f982d",
-              "sourceStep": "/api/3/workflow_steps/a33b52c6-d17a-5b33-b9df-723468fc9b9e",
+              "targetStep": "/api/3/workflow_steps/0e2645cd-fd08-5475-8a29-396c181fc08d",
+              "sourceStep": "/api/3/workflow_steps/94c35e64-285a-5d11-909a-aa20f623bdb7",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "8412ef5c-6529-51e1-9f33-44dc1a33ea94"
+              "uuid": "352bd860-2bc2-5a82-8428-d7d937fe6ab6"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Route -> No Enrolled Devices",
-              "targetStep": "/api/3/workflow_steps/53d124c7-c1b8-5795-b084-a331a8923b56",
-              "sourceStep": "/api/3/workflow_steps/e1febe55-a0bf-5477-b811-f6ed490f982d",
+              "targetStep": "/api/3/workflow_steps/b6c07205-52ff-51b0-8b25-e84c8df755a8",
+              "sourceStep": "/api/3/workflow_steps/0e2645cd-fd08-5475-8a29-396c181fc08d",
               "label": "no devices",
               "isExecuted": false,
               "group": null,
-              "uuid": "fa995527-3359-59c9-9628-219a9d897481"
+              "uuid": "489630f2-dc2c-54eb-a92c-7cb7fe5a907c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Route -> Devices Present",
-              "targetStep": "/api/3/workflow_steps/80a22a7c-713f-56aa-a418-cc78aff99996",
-              "sourceStep": "/api/3/workflow_steps/e1febe55-a0bf-5477-b811-f6ed490f982d",
+              "targetStep": "/api/3/workflow_steps/4b5397ac-e059-5bef-8468-a967fd7b5ce2",
+              "sourceStep": "/api/3/workflow_steps/0e2645cd-fd08-5475-8a29-396c181fc08d",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "935f47cb-5aaa-5f30-bbcf-7aeb4e5f98d5"
+              "uuid": "b0cb2771-d145-5d3b-b609-ef35f3d84fed"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "9a2bcf7b-401e-59c4-addd-6896a209dc92",
+          "uuid": "c391c3b7-4823-56a4-866a-c0717fafe6f0",
           "owners": [],
           "isPrivate": false
         },
@@ -241,10 +241,10 @@
             "managedDeviceId"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795887335,
-          "collection": "/api/3/workflow_collections/8484bc37-50e8-5980-ba5e-a0dccd89b2c7",
+          "lastModifyDate": 1795961315,
+          "collection": "/api/3/workflow_collections/01608904-683d-5202-8f18-3bf99b904d4f",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/8b8b36b4-6eb1-51ee-9d6a-50b70aed3208",
+          "triggerStep": "/api/3/workflow_steps/b4784714-c243-5428-9ba4-c84ac30c50ae",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -293,7 +293,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "8b8b36b4-6eb1-51ee-9d6a-50b70aed3208"
+              "uuid": "b4784714-c243-5428-9ba4-c84ac30c50ae"
             },
             {
               "@type": "WorkflowStep",
@@ -319,7 +319,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "329b2724-f044-5fc0-a148-9621e19c53e0"
+              "uuid": "d1ffaa6c-80b0-5fca-aa38-f2a1c79798ad"
             },
             {
               "@type": "WorkflowStep",
@@ -330,13 +330,13 @@
                   {
                     "option": "found",
                     "condition": "{{ vars.steps.Get_Device.data is defined and vars.steps.Get_Device.data.id is defined }}",
-                    "step_iri": "/api/3/workflow_steps/ac39f942-ecb8-5603-95bc-2844ac812495",
+                    "step_iri": "/api/3/workflow_steps/c3c4c777-0ff6-5e65-a821-025bd56b5489",
                     "step_name": "Request Sync"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/7503bcba-1a60-5905-b7dd-bf0ac1af27b9",
+                    "step_iri": "/api/3/workflow_steps/92654b7c-4c4f-546d-b801-0719e2bf63f8",
                     "step_name": "Device Not Found"
                   }
                 ]
@@ -346,7 +346,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "05034262-4ca9-56bd-8ebb-9f362fc3b50d"
+              "uuid": "9100c9f9-29a9-510e-8849-cff40ac437c6"
             },
             {
               "@type": "WorkflowStep",
@@ -371,7 +371,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "ac39f942-ecb8-5603-95bc-2844ac812495"
+              "uuid": "c3c4c777-0ff6-5e65-a821-025bd56b5489"
             },
             {
               "@type": "WorkflowStep",
@@ -393,7 +393,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "6656cb2a-dea7-571e-9656-19586e5a335a"
+              "uuid": "1abb1fc3-026c-5a5f-a09e-1a24133ca8a4"
             },
             {
               "@type": "WorkflowStep",
@@ -415,66 +415,66 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "7503bcba-1a60-5905-b7dd-bf0ac1af27b9"
+              "uuid": "92654b7c-4c4f-546d-b801-0719e2bf63f8"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Get Device",
-              "targetStep": "/api/3/workflow_steps/329b2724-f044-5fc0-a148-9621e19c53e0",
-              "sourceStep": "/api/3/workflow_steps/8b8b36b4-6eb1-51ee-9d6a-50b70aed3208",
+              "targetStep": "/api/3/workflow_steps/d1ffaa6c-80b0-5fca-aa38-f2a1c79798ad",
+              "sourceStep": "/api/3/workflow_steps/b4784714-c243-5428-9ba4-c84ac30c50ae",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "689d6487-06d1-5c02-b9b0-d382ced1388a"
+              "uuid": "5258a99e-650a-5988-b1f7-39462eae180d"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Get Device -> Device Found",
-              "targetStep": "/api/3/workflow_steps/05034262-4ca9-56bd-8ebb-9f362fc3b50d",
-              "sourceStep": "/api/3/workflow_steps/329b2724-f044-5fc0-a148-9621e19c53e0",
+              "targetStep": "/api/3/workflow_steps/9100c9f9-29a9-510e-8849-cff40ac437c6",
+              "sourceStep": "/api/3/workflow_steps/d1ffaa6c-80b0-5fca-aa38-f2a1c79798ad",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "0a75fe4f-2290-58f9-b2d3-23362567776e"
+              "uuid": "7e1c90ac-5c1f-5156-9650-d528806ab227"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Device Found -> Request Sync",
-              "targetStep": "/api/3/workflow_steps/ac39f942-ecb8-5603-95bc-2844ac812495",
-              "sourceStep": "/api/3/workflow_steps/05034262-4ca9-56bd-8ebb-9f362fc3b50d",
+              "targetStep": "/api/3/workflow_steps/c3c4c777-0ff6-5e65-a821-025bd56b5489",
+              "sourceStep": "/api/3/workflow_steps/9100c9f9-29a9-510e-8849-cff40ac437c6",
               "label": "found",
               "isExecuted": false,
               "group": null,
-              "uuid": "b516eaeb-b49e-53bf-85ed-ed98ef2e9f93"
+              "uuid": "7984d1b6-a615-5ff2-bcbc-237988c0d6ac"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Device Found -> Device Not Found",
-              "targetStep": "/api/3/workflow_steps/7503bcba-1a60-5905-b7dd-bf0ac1af27b9",
-              "sourceStep": "/api/3/workflow_steps/05034262-4ca9-56bd-8ebb-9f362fc3b50d",
+              "targetStep": "/api/3/workflow_steps/92654b7c-4c4f-546d-b801-0719e2bf63f8",
+              "sourceStep": "/api/3/workflow_steps/9100c9f9-29a9-510e-8849-cff40ac437c6",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "57650302-614a-5181-acfd-de544fedcbc7"
+              "uuid": "55b57a0b-4eea-55d9-b30b-a8f51610a2fa"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Request Sync -> Sync Requested",
-              "targetStep": "/api/3/workflow_steps/6656cb2a-dea7-571e-9656-19586e5a335a",
-              "sourceStep": "/api/3/workflow_steps/ac39f942-ecb8-5603-95bc-2844ac812495",
+              "targetStep": "/api/3/workflow_steps/1abb1fc3-026c-5a5f-a09e-1a24133ca8a4",
+              "sourceStep": "/api/3/workflow_steps/c3c4c777-0ff6-5e65-a821-025bd56b5489",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "ddb3ce82-6202-5197-8d42-d8b83a6ae15c"
+              "uuid": "a78644a8-8221-59da-be34-5edcbf8dd1fc"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "1e040224-46fd-5548-acae-32f4195d99e5",
+          "uuid": "7ec76061-a1c3-58c8-a5a4-84880049a95f",
           "owners": [],
           "isPrivate": false
         },
@@ -495,10 +495,10 @@
             "policyId"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795887335,
-          "collection": "/api/3/workflow_collections/8484bc37-50e8-5980-ba5e-a0dccd89b2c7",
+          "lastModifyDate": 1795961315,
+          "collection": "/api/3/workflow_collections/01608904-683d-5202-8f18-3bf99b904d4f",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/90268530-0ebb-58fd-a0a7-e40f544fb2dd",
+          "triggerStep": "/api/3/workflow_steps/1b328cd3-5974-53f5-a34f-c69762743b92",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -555,7 +555,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "90268530-0ebb-58fd-a0a7-e40f544fb2dd"
+              "uuid": "1b328cd3-5974-53f5-a34f-c69762743b92"
             },
             {
               "@type": "WorkflowStep",
@@ -580,7 +580,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "aeeb269c-977c-5154-badc-fca47f2221a3"
+              "uuid": "a6c9fb4c-f86d-5e1b-94a9-38b113cc1d6c"
             },
             {
               "@type": "WorkflowStep",
@@ -591,13 +591,13 @@
                   {
                     "option": "found",
                     "condition": "{{ vars.steps.Find_Device.data.found == true }}",
-                    "step_iri": "/api/3/workflow_steps/5c4f2d46-95f5-59b4-b7e4-b954eda5a15d",
+                    "step_iri": "/api/3/workflow_steps/a227149d-2e22-59f6-a56c-4cff9857958f",
                     "step_name": "Add To Group"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/b062bd32-2160-500e-a4c1-20676293ab94",
+                    "step_iri": "/api/3/workflow_steps/6cfbc2b3-147b-5bf4-9387-85363970cf29",
                     "step_name": "Device Not Found"
                   }
                 ]
@@ -607,7 +607,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "348cd977-b84c-5b67-9e47-12ec12db5ffd"
+              "uuid": "d62dcd2a-ccae-5988-8266-32f653fee526"
             },
             {
               "@type": "WorkflowStep",
@@ -633,7 +633,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "5c4f2d46-95f5-59b4-b7e4-b954eda5a15d"
+              "uuid": "a227149d-2e22-59f6-a56c-4cff9857958f"
             },
             {
               "@type": "WorkflowStep",
@@ -659,7 +659,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "e5bc3bc1-93f6-5c18-8e7c-32beb2e835d2"
+              "uuid": "5ca740d8-2322-598b-ba96-556f07e10d5f"
             },
             {
               "@type": "WorkflowStep",
@@ -670,13 +670,13 @@
                   {
                     "option": "problem",
                     "condition": "{{ vars.steps.Read_Policy_Status.data.count > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/c368464e-254c-5e6d-a017-6d6b4cddc1d3",
+                    "step_iri": "/api/3/workflow_steps/137a416a-f338-5c88-86b6-d99b54240a52",
                     "step_name": "Policy Reported Problem"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/3bc4907a-7a5e-57b9-920d-512114fda840",
+                    "step_iri": "/api/3/workflow_steps/ed42b729-573d-526d-b0e6-a8bb01171c61",
                     "step_name": "Policy Clean"
                   }
                 ]
@@ -686,7 +686,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "8b0df0c6-c8a6-5930-b3ca-c3f976daa39c"
+              "uuid": "c5f7b8cf-4257-5705-b5f2-157c43063394"
             },
             {
               "@type": "WorkflowStep",
@@ -708,7 +708,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "3bc4907a-7a5e-57b9-920d-512114fda840"
+              "uuid": "ed42b729-573d-526d-b0e6-a8bb01171c61"
             },
             {
               "@type": "WorkflowStep",
@@ -730,7 +730,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "c368464e-254c-5e6d-a017-6d6b4cddc1d3"
+              "uuid": "137a416a-f338-5c88-86b6-d99b54240a52"
             },
             {
               "@type": "WorkflowStep",
@@ -752,96 +752,96 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "b062bd32-2160-500e-a4c1-20676293ab94"
+              "uuid": "6cfbc2b3-147b-5bf4-9387-85363970cf29"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Find Device",
-              "targetStep": "/api/3/workflow_steps/aeeb269c-977c-5154-badc-fca47f2221a3",
-              "sourceStep": "/api/3/workflow_steps/90268530-0ebb-58fd-a0a7-e40f544fb2dd",
+              "targetStep": "/api/3/workflow_steps/a6c9fb4c-f86d-5e1b-94a9-38b113cc1d6c",
+              "sourceStep": "/api/3/workflow_steps/1b328cd3-5974-53f5-a34f-c69762743b92",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c8b0d15b-2e94-5f3a-a904-039571a1c228"
+              "uuid": "2a1f9cc8-3979-5686-a388-6a609d6ed862"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Find Device -> Device Found",
-              "targetStep": "/api/3/workflow_steps/348cd977-b84c-5b67-9e47-12ec12db5ffd",
-              "sourceStep": "/api/3/workflow_steps/aeeb269c-977c-5154-badc-fca47f2221a3",
+              "targetStep": "/api/3/workflow_steps/d62dcd2a-ccae-5988-8266-32f653fee526",
+              "sourceStep": "/api/3/workflow_steps/a6c9fb4c-f86d-5e1b-94a9-38b113cc1d6c",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "8131f54b-b284-56a1-aba0-d305d6e4f5e7"
+              "uuid": "5bf3a8e9-f832-5135-baa9-9e2a0e2d1469"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Device Found -> Add To Group",
-              "targetStep": "/api/3/workflow_steps/5c4f2d46-95f5-59b4-b7e4-b954eda5a15d",
-              "sourceStep": "/api/3/workflow_steps/348cd977-b84c-5b67-9e47-12ec12db5ffd",
+              "targetStep": "/api/3/workflow_steps/a227149d-2e22-59f6-a56c-4cff9857958f",
+              "sourceStep": "/api/3/workflow_steps/d62dcd2a-ccae-5988-8266-32f653fee526",
               "label": "found",
               "isExecuted": false,
               "group": null,
-              "uuid": "f3481707-a151-51c0-9673-a2ae1739f64b"
+              "uuid": "939cccbb-1ec3-5790-966f-fa65d456480b"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Device Found -> Device Not Found",
-              "targetStep": "/api/3/workflow_steps/b062bd32-2160-500e-a4c1-20676293ab94",
-              "sourceStep": "/api/3/workflow_steps/348cd977-b84c-5b67-9e47-12ec12db5ffd",
+              "targetStep": "/api/3/workflow_steps/6cfbc2b3-147b-5bf4-9387-85363970cf29",
+              "sourceStep": "/api/3/workflow_steps/d62dcd2a-ccae-5988-8266-32f653fee526",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "13150b05-02b7-5e9c-9743-44817e84e1ed"
+              "uuid": "4dbb04b2-16a2-5d36-9e70-c476a909f67b"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Add To Group -> Read Policy Status",
-              "targetStep": "/api/3/workflow_steps/e5bc3bc1-93f6-5c18-8e7c-32beb2e835d2",
-              "sourceStep": "/api/3/workflow_steps/5c4f2d46-95f5-59b4-b7e4-b954eda5a15d",
+              "targetStep": "/api/3/workflow_steps/5ca740d8-2322-598b-ba96-556f07e10d5f",
+              "sourceStep": "/api/3/workflow_steps/a227149d-2e22-59f6-a56c-4cff9857958f",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "f3a6f065-bb08-5d27-b29e-b206c5847d62"
+              "uuid": "bdf3f9c6-508b-50c7-855e-f54f47eadbad"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Read Policy Status -> Policy Problem Check",
-              "targetStep": "/api/3/workflow_steps/8b0df0c6-c8a6-5930-b3ca-c3f976daa39c",
-              "sourceStep": "/api/3/workflow_steps/e5bc3bc1-93f6-5c18-8e7c-32beb2e835d2",
+              "targetStep": "/api/3/workflow_steps/c5f7b8cf-4257-5705-b5f2-157c43063394",
+              "sourceStep": "/api/3/workflow_steps/5ca740d8-2322-598b-ba96-556f07e10d5f",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "72a86ae9-ca3f-56bd-b3eb-1781238216d7"
+              "uuid": "c1487ca9-5577-584f-93ff-54a0d3b1d570"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Policy Problem Check -> Policy Reported Problem",
-              "targetStep": "/api/3/workflow_steps/c368464e-254c-5e6d-a017-6d6b4cddc1d3",
-              "sourceStep": "/api/3/workflow_steps/8b0df0c6-c8a6-5930-b3ca-c3f976daa39c",
+              "targetStep": "/api/3/workflow_steps/137a416a-f338-5c88-86b6-d99b54240a52",
+              "sourceStep": "/api/3/workflow_steps/c5f7b8cf-4257-5705-b5f2-157c43063394",
               "label": "problem",
               "isExecuted": false,
               "group": null,
-              "uuid": "aace24c5-4ef5-573f-b3c5-14b22e34b6f2"
+              "uuid": "b407860f-e662-5a17-bd68-67d4a69e0be2"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Policy Problem Check -> Policy Clean",
-              "targetStep": "/api/3/workflow_steps/3bc4907a-7a5e-57b9-920d-512114fda840",
-              "sourceStep": "/api/3/workflow_steps/8b0df0c6-c8a6-5930-b3ca-c3f976daa39c",
+              "targetStep": "/api/3/workflow_steps/ed42b729-573d-526d-b0e6-a8bb01171c61",
+              "sourceStep": "/api/3/workflow_steps/c5f7b8cf-4257-5705-b5f2-157c43063394",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "20c21715-7943-5cff-885d-c265c803c286"
+              "uuid": "681001ca-4da4-5584-8c05-ee372897a49f"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "56058352-a10f-59fb-8304-7810767db5c9",
+          "uuid": "60a862c9-7655-5b69-b0fb-e64e7f98131d",
           "owners": [],
           "isPrivate": false
         },
@@ -861,10 +861,10 @@
             "groupId"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795887335,
-          "collection": "/api/3/workflow_collections/8484bc37-50e8-5980-ba5e-a0dccd89b2c7",
+          "lastModifyDate": 1795961315,
+          "collection": "/api/3/workflow_collections/01608904-683d-5202-8f18-3bf99b904d4f",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/b9ddcf64-fbc1-5110-b14a-91f722445f5c",
+          "triggerStep": "/api/3/workflow_steps/88e35aae-473f-57aa-bdca-b43a62324f77",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -917,7 +917,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "b9ddcf64-fbc1-5110-b14a-91f722445f5c"
+              "uuid": "88e35aae-473f-57aa-bdca-b43a62324f77"
             },
             {
               "@type": "WorkflowStep",
@@ -947,7 +947,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "5be6c752-c681-5a91-86f2-e7bfcb5e38a7"
+              "uuid": "4d906746-4cfa-5657-bd68-08290a8a9e35"
             },
             {
               "@type": "WorkflowStep",
@@ -973,7 +973,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "4b94605a-c9d9-5233-ae06-951190a00d5b"
+              "uuid": "44c1332c-18fb-517a-844e-9032fe87f365"
             },
             {
               "@type": "WorkflowStep",
@@ -998,7 +998,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "0fbc9e23-f383-573d-b660-64639fb5c723"
+              "uuid": "5d3561af-c767-5329-affe-d4419012a3a6"
             },
             {
               "@type": "WorkflowStep",
@@ -1009,13 +1009,13 @@
                   {
                     "option": "problem",
                     "condition": "{{ vars.steps.Read_Status.data.count > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/a70c8782-e9ff-5d34-b03c-385f578d09ca",
+                    "step_iri": "/api/3/workflow_steps/99d02fe3-ab46-5c62-b226-bcccbf8e68b7",
                     "step_name": "Policy Reported Problem"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/2e11cd69-695b-52fa-9e33-bb1e88613fe4",
+                    "step_iri": "/api/3/workflow_steps/41212d38-9d10-5cbb-8437-4b168cf23af1",
                     "step_name": "Rule Assigned"
                   }
                 ]
@@ -1025,7 +1025,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "18fab3bc-ae62-5d86-a5ec-e8b655b45dc7"
+              "uuid": "ea97f440-b133-58d5-9f5d-bfd9b933ead0"
             },
             {
               "@type": "WorkflowStep",
@@ -1047,7 +1047,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "2e11cd69-695b-52fa-9e33-bb1e88613fe4"
+              "uuid": "41212d38-9d10-5cbb-8437-4b168cf23af1"
             },
             {
               "@type": "WorkflowStep",
@@ -1069,76 +1069,76 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "a70c8782-e9ff-5d34-b03c-385f578d09ca"
+              "uuid": "99d02fe3-ab46-5c62-b226-bcccbf8e68b7"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Create Rule Policy",
-              "targetStep": "/api/3/workflow_steps/5be6c752-c681-5a91-86f2-e7bfcb5e38a7",
-              "sourceStep": "/api/3/workflow_steps/b9ddcf64-fbc1-5110-b14a-91f722445f5c",
+              "targetStep": "/api/3/workflow_steps/4d906746-4cfa-5657-bd68-08290a8a9e35",
+              "sourceStep": "/api/3/workflow_steps/88e35aae-473f-57aa-bdca-b43a62324f77",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "f9ea8108-9a78-5c9e-8f89-4940d74be2a9"
+              "uuid": "945b1d8b-2173-56b1-b004-60c6bc8a143d"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Create Rule Policy -> Assign To Group",
-              "targetStep": "/api/3/workflow_steps/4b94605a-c9d9-5233-ae06-951190a00d5b",
-              "sourceStep": "/api/3/workflow_steps/5be6c752-c681-5a91-86f2-e7bfcb5e38a7",
+              "targetStep": "/api/3/workflow_steps/44c1332c-18fb-517a-844e-9032fe87f365",
+              "sourceStep": "/api/3/workflow_steps/4d906746-4cfa-5657-bd68-08290a8a9e35",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "97c7c726-d958-5707-ba7f-bf61fe08d3f9"
+              "uuid": "83c87a6d-5ef9-5d5c-99ec-81283753d727"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Assign To Group -> Read Status",
-              "targetStep": "/api/3/workflow_steps/0fbc9e23-f383-573d-b660-64639fb5c723",
-              "sourceStep": "/api/3/workflow_steps/4b94605a-c9d9-5233-ae06-951190a00d5b",
+              "targetStep": "/api/3/workflow_steps/5d3561af-c767-5329-affe-d4419012a3a6",
+              "sourceStep": "/api/3/workflow_steps/44c1332c-18fb-517a-844e-9032fe87f365",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "b94e2d3e-c793-5482-9336-4506d0d614f8"
+              "uuid": "4eddb936-846c-5887-801b-854b1d3e4ed1"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Read Status -> Status Check",
-              "targetStep": "/api/3/workflow_steps/18fab3bc-ae62-5d86-a5ec-e8b655b45dc7",
-              "sourceStep": "/api/3/workflow_steps/0fbc9e23-f383-573d-b660-64639fb5c723",
+              "targetStep": "/api/3/workflow_steps/ea97f440-b133-58d5-9f5d-bfd9b933ead0",
+              "sourceStep": "/api/3/workflow_steps/5d3561af-c767-5329-affe-d4419012a3a6",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "e4592a0f-28a6-5d5a-939d-a065ad4084f0"
+              "uuid": "57a71b92-2adf-5d4b-99e0-a535939b2771"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Status Check -> Policy Reported Problem",
-              "targetStep": "/api/3/workflow_steps/a70c8782-e9ff-5d34-b03c-385f578d09ca",
-              "sourceStep": "/api/3/workflow_steps/18fab3bc-ae62-5d86-a5ec-e8b655b45dc7",
+              "targetStep": "/api/3/workflow_steps/99d02fe3-ab46-5c62-b226-bcccbf8e68b7",
+              "sourceStep": "/api/3/workflow_steps/ea97f440-b133-58d5-9f5d-bfd9b933ead0",
               "label": "problem",
               "isExecuted": false,
               "group": null,
-              "uuid": "4a7dc964-31de-5f92-9bf2-9b7dcc62aaa9"
+              "uuid": "ce182cb7-ee77-5a45-bda2-326ced41d32c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Status Check -> Rule Assigned",
-              "targetStep": "/api/3/workflow_steps/2e11cd69-695b-52fa-9e33-bb1e88613fe4",
-              "sourceStep": "/api/3/workflow_steps/18fab3bc-ae62-5d86-a5ec-e8b655b45dc7",
+              "targetStep": "/api/3/workflow_steps/41212d38-9d10-5cbb-8437-4b168cf23af1",
+              "sourceStep": "/api/3/workflow_steps/ea97f440-b133-58d5-9f5d-bfd9b933ead0",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "c4b29baf-0036-5e0d-b6e2-fdd12dc79b0b"
+              "uuid": "eecb974a-8f39-5203-afe0-005a62fd8ba2"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "ca975b63-e9bd-5211-bd9d-e969cbcd9834",
+          "uuid": "507ab557-f69e-5dd9-9b0e-b12933d8c5c1",
           "owners": [],
           "isPrivate": false
         }

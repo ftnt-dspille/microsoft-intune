@@ -1,4 +1,4 @@
-# Microsoft Intune v2 use-case playbooks (lab).
+# Microsoft Intune v2 use-case playbooks.
 #
 # Two use cases. Live on the lab box: the branches reachable with no enrolled
 # device (empty inventory; device not found). The device-present and sync
@@ -13,7 +13,7 @@
 #
 # connectors: microsoft-intune-v2 (config: default configuration)
 
-collection: SOC Use Cases - Microsoft Intune v2 (lab)
+collection: SOC Use Cases - Microsoft Intune v2
 description: >-
   Use cases for the Microsoft Intune connector (2.0.0, Microsoft Graph,
   application permissions): an inventory check that reports when no devices are

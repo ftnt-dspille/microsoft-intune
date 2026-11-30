@@ -8,6 +8,7 @@ PYFSR_INSTANCE=159). Validates first; refuses to write the JSON on any error.
 Usage: python3 playbooks/build.py [--db PATH]
 """
 import shutil
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -35,6 +36,12 @@ def main(argv):
         sys.stderr.write(check.stdout + check.stderr)
         sys.exit("validate failed; playbooks.json not written")
     subprocess.run(base + ["compile", str(YAML), "-o", str(JSON)], check=True)
+    # The catalog decides the pinned version and may hold a box config UUID; info.json decides instead.
+    from pyfsr.connector_live import pin_own_connector
+    info = json.loads((ROOT / "info.json").read_text())
+    data = json.loads(JSON.read_text())
+    pin_own_connector(data, info["name"], info["version"])
+    JSON.write_text(json.dumps(data, indent=2) + "\n")
     print("wrote", JSON)
 
 

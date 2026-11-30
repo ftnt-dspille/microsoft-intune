@@ -1,123 +1,123 @@
 {
   "connector": "microsoft-intune-v2",
-  "version": "2.1.1",
+  "version": "2.1.3",
   "ops_total": 17,
   "ops": [
     {
       "op": "list_managed_devices",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:1"
     },
     {
       "op": "get_managed_device_options",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:2"
     },
     {
       "op": "list_endpoint_security_policies",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:3"
     },
     {
       "op": "list_endpoint_security_templates",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:4"
     },
     {
       "op": "get_endpoint_security_policy_options",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:5"
     },
     {
       "op": "get_endpoint_security_template_options",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:6"
     },
     {
       "op": "list_scratch_groups",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:7"
     },
     {
       "op": "get_scratch_group_options",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:8"
     },
     {
       "op": "get_entra_device_options",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:9"
     },
     {
       "op": "resolve_entra_device",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": "not-found path: a name that is not an Entra device",
       "ref": "op:10"
     },
     {
       "op": "execute_api_request",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": "read-only route under /deviceManagement",
       "ref": "op:11"
     },
     {
       "op": "list_group_members",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": "group created by seed; Graph may lag a moment after the seed",
       "ref": "op:12"
     },
     {
       "op": "get_endpoint_security_policy",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:13"
     },
     {
       "op": "get_endpoint_security_policy_status",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": null,
       "ref": "op:14"
     },
     {
       "op": "assign_endpoint_security_policy",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": "scratch group only; nothing reaches a device",
       "ref": "op:15"
     },
     {
       "op": "unassign_endpoint_security_policy",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "ok",
       "note": "restores the seeded policy to unassigned",
       "ref": "op:16"
     },
     {
       "op": "get_managed_device_details",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "expected-error",
       "note": "404 for a device that does not exist is an expected refusal",
       "ref": "op:17"
@@ -125,16 +125,16 @@
   ],
   "branches": [
     {
-      "branch": "inventory_no_devices",
-      "version": "2.1.1",
+      "branch": "inventory_devices_present",
+      "version": "2.1.3",
       "status": "finished",
-      "expected_outcome": "no_enrolled_devices",
+      "expected_outcome": "devices_present",
       "result": "live",
       "ref": "run:1"
     },
     {
       "branch": "device_lookup_not_found",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "finished with error",
       "expected_outcome": "device_not_found",
       "result": "live",
@@ -142,7 +142,7 @@
     },
     {
       "branch": "block_ip_rule_assigned",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "finished",
       "expected_outcome": "rule_assigned",
       "result": "live",
@@ -150,11 +150,19 @@
     },
     {
       "branch": "harden_device_not_found",
-      "version": "2.1.1",
+      "version": "2.1.3",
       "status": "finished",
       "expected_outcome": "device_not_found",
       "result": "live",
       "ref": "run:4"
+    },
+    {
+      "branch": "harden_device_found_policy_clean",
+      "version": "2.1.3",
+      "status": "finished",
+      "expected_outcome": "policy_clean",
+      "result": "live",
+      "ref": "run:5"
     }
   ],
   "not_live_testable": [
@@ -163,16 +171,16 @@
       "reason": "no Intune-managed device on the lab tenant (blocked-on-attach). A Windows Server guest cannot enrol in Intune directly; it is managed through Defender for Endpoint security settings, and the guest had not attached when this was recorded. The destructive ones (wipe, retire, clean, remote lock, bypass, update account) are covered offline with synthetic mocks only (tests/). Do not run them on a device that cannot be wiped"
     },
     {
-      "item": "Intune - Inventory check, Devices Present branch",
-      "reason": "needs at least one device in the inventory (blocked-on-attach)"
+      "item": "Intune - Inventory check, No Enrolled Devices branch",
+      "reason": "the lab tenant now has a managed device, so the empty-inventory branch cannot be reached without removing it; it ran live before the device enrolled"
     },
     {
       "item": "Intune - Device lookup and sync, Sync Requested branch",
-      "reason": "needs a found device to sync (blocked-on-attach)"
+      "reason": "the lab device is a Windows Server managed by Defender for Endpoint (managementAgent msSense); Intune remote actions, sync included, need an MDM-enrolled device"
     },
     {
-      "item": "Harden endpoint on incident, Device Found, Policy Clean and Policy Reported Problem branches",
-      "reason": "needs an Entra device in the group and a policy status row for it (blocked-on-attach)"
+      "item": "Harden endpoint on incident, Policy Reported Problem branch",
+      "reason": "needs a policy status row with a non-succeeded state for the device; the lab device reports none"
     },
     {
       "item": "Block IP on endpoint firewall, Policy Reported Problem branch",

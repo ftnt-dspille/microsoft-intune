@@ -3,7 +3,7 @@
   "category": "Communication",
   "name": "microsoft-intune-v2",
   "label": "Microsoft Intune (v2)",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "publisher": "Fortinet",
   "cs_approved": false,
   "cs_compatible": true,
@@ -1256,7 +1256,8 @@
         "groupId": "",
         "deviceId": "",
         "action": "add",
-        "accepted": true
+        "accepted": true,
+        "alreadyMember": false
       }
     },
     {
@@ -1297,7 +1298,8 @@
         "groupId": "",
         "deviceId": "",
         "action": "remove",
-        "accepted": true
+        "accepted": true,
+        "alreadyMember": false
       }
     },
     {

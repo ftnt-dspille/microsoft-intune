@@ -252,7 +252,15 @@ def _member_check(config, params):
 def add_device_to_group(config, params, **kwargs):
     gid, did = _member_check(config, params)
     body = {'@odata.id': 'https://graph.microsoft.com/v1.0/directoryObjects/' + did}
-    status, _ = request(config, 'POST', '/groups/%s/members/$ref' % gid, json_body=body)
+    try:
+        status, _ = request(config, 'POST', '/groups/%s/members/$ref' % gid, json_body=body)
+    except ConnectorError as err:
+        # Graph answers 400 "added object references already exist" for a device that is already a
+        # member. The group already holds the device, so the add has the effect it asked for.
+        if 'already exist' not in str(err):
+            raise
+        return P.GroupChange(groupId=gid, deviceId=did, action='add', accepted=True,
+                             alreadyMember=True).model_dump()
     return P.GroupChange(groupId=gid, deviceId=did, action='add', accepted=status in (200, 204)).model_dump()
 
 

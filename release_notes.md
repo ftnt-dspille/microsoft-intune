@@ -1,5 +1,10 @@
 # Microsoft Intune v2 release notes
 
+## 2.1.3
+
+- Add Device To Group accepts a device that is already a member (Graph answers 400 "already exist"): the result is accepted, with alreadyMember true. A second Harden endpoint run on the same device failed before.
+- Harden endpoint on incident ran live to Policy Clean on a Defender-managed Windows Server, and Intune - Inventory check to Devices Present.
+
 ## 2.1.2
 
 - Block IP on endpoint firewall now creates a Block rule. The playbook never set the rule's Action setting (`action_type`), and Windows created the rule as Allow. Verified on a Defender-managed Windows Server: before the fix the rule arrived as Allow.

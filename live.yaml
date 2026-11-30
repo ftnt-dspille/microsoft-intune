@@ -54,22 +54,22 @@ ops:
     expect: error
     note: "404 for a device that does not exist is an expected refusal"
 branches:
-  - name: inventory_no_devices
+  - name: inventory_devices_present
     playbook: "Intune - Inventory check"
-    collection: "SOC Use Cases - Microsoft Intune v2 (lab)"
+    collection: "SOC Use Cases - Microsoft Intune v2"
     env: {}
-    expect_step: "No Enrolled Devices"
-    expect_outcome: no_enrolled_devices
+    expect_step: "Devices Present"
+    expect_outcome: devices_present
   - name: device_lookup_not_found
     playbook: "Intune - Device lookup and sync"
-    collection: "SOC Use Cases - Microsoft Intune v2 (lab)"
+    collection: "SOC Use Cases - Microsoft Intune v2"
     env: {managedDeviceId: "${seed:bogus_device_id}"}
     expect_status: "finished with error"   # Get Device is ignore_errors: its not-found error is the branch condition
     expect_step: "Device Not Found"
     expect_outcome: device_not_found
   - name: block_ip_rule_assigned
     playbook: "Block IP on endpoint firewall"
-    collection: "SOC Use Cases - Microsoft Intune v2 (lab)"
+    collection: "SOC Use Cases - Microsoft Intune v2"
     env: {remoteIp: "${seed:remote_ip}", groupId: "${seed:scratch_group_id}"}
     expect_step: "Rule Assigned"
     expect_outcome: rule_assigned
@@ -78,19 +78,26 @@ branches:
   # from the step trace (unconfirmed). Device name is confirmed: Find Device resolves it (found=false).
   - name: harden_device_not_found
     playbook: "Harden endpoint on incident"
-    collection: "SOC Use Cases - Microsoft Intune v2 (lab)"
+    collection: "SOC Use Cases - Microsoft Intune v2"
     env: {deviceName: "${seed:bogus_device_name}", groupId: "${seed:scratch_group_id}", policyId: "${seed:scratch_policy_id}"}
     expect_step: "Device Not Found"
     expect_outcome: device_not_found
+  # Needs the lab's Defender-managed device: device_name in the local params file (make seed).
+  - name: harden_device_found_policy_clean
+    playbook: "Harden endpoint on incident"
+    collection: "SOC Use Cases - Microsoft Intune v2"
+    env: {deviceName: "${seed:device_name}", groupId: "${seed:scratch_group_id}", policyId: "${seed:scratch_policy_id}"}
+    expect_step: "Policy Clean"
+    expect_outcome: policy_clean
 not_live_testable:
   - item: "device operations: shutdown, reboot, sync, retire, wipe, remote lock, clean Windows device, reset passcode, recover passcode, locate, request remote assistance, disable lost mode, bypass activation lock, delete user from shared Apple device, logout shared Apple device, Windows Defender scan and signature update, update Windows device account, add device to group, remove device from group, get managed device details for a real device"
     reason: "no Intune-managed device on the lab tenant (blocked-on-attach). A Windows Server guest cannot enrol in Intune directly; it is managed through Defender for Endpoint security settings, and the guest had not attached when this was recorded. The destructive ones (wipe, retire, clean, remote lock, bypass, update account) are covered offline with synthetic mocks only (tests/). Do not run them on a device that cannot be wiped"
-  - item: "Intune - Inventory check, Devices Present branch"
-    reason: "needs at least one device in the inventory (blocked-on-attach)"
+  - item: "Intune - Inventory check, No Enrolled Devices branch"
+    reason: "the lab tenant now has a managed device, so the empty-inventory branch cannot be reached without removing it; it ran live before the device enrolled"
   - item: "Intune - Device lookup and sync, Sync Requested branch"
-    reason: "needs a found device to sync (blocked-on-attach)"
-  - item: "Harden endpoint on incident, Device Found, Policy Clean and Policy Reported Problem branches"
-    reason: "needs an Entra device in the group and a policy status row for it (blocked-on-attach)"
+    reason: "the lab device is a Windows Server managed by Defender for Endpoint (managementAgent msSense); Intune remote actions, sync included, need an MDM-enrolled device"
+  - item: "Harden endpoint on incident, Policy Reported Problem branch"
+    reason: "needs a policy status row with a non-succeeded state for the device; the lab device reports none"
   - item: "Block IP on endpoint firewall, Policy Reported Problem branch"
     reason: "needs a non-compliance row for a device (blocked-on-attach)"
   - item: "create and delete of a scratch group and a scratch policy, per run"

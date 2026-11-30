@@ -127,6 +127,7 @@ class GroupChange(_Out):
     deviceId: str
     action: str
     accepted: bool
+    alreadyMember: bool = False
 
 
 class DeviceFound(_Out):

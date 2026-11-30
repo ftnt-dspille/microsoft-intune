@@ -280,3 +280,13 @@ def test_settings_accepted_as_parsed_list(cfg):
     out = ops()["create_endpoint_security_policy"](cfg, {"name": "SOC Scratch Parsed list", "templateId": TEMPLATE_AV,
                                                           "settingsJson": json.loads(SETTINGS)})
     assert out["accepted"] and out["policyId"]
+
+
+def test_add_device_already_member_is_accepted(cfg):
+    # Live: a second Harden run on the same device got Graph 400 "already exist" and failed the run.
+    fake_graph.POLICY_STATE["device_ok"] = True
+    first = ops()["add_device_to_group"](cfg, {"groupId": GROUP, "deviceId": DEV})
+    again = ops()["add_device_to_group"](cfg, {"groupId": GROUP, "deviceId": DEV})
+    assert first["accepted"] and not first["alreadyMember"]
+    assert again["accepted"] and again["alreadyMember"]
+    assert ops()["list_group_members"](cfg, {"groupId": GROUP})["count"] == 1

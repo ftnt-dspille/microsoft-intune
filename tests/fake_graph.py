@@ -107,6 +107,8 @@ def policy_route(repo, method, path, query, body):
             did = body["@odata.id"].rsplit("/", 1)[1]
             if did == "11111111-1111-4111-8111-111111111111" and not st["device_ok"]:
                 return 404, {"error": {"code": "Request_ResourceNotFound", "message": "Resource '%s' does not exist or one of its queried reference-property objects are not present." % did}}
+            if did in st["members"].get(gid, []):  # live Graph text for a second add of the same member
+                return 400, {"error": {"code": "Request_BadRequest", "message": "One or more added object references already exist for the following modified properties: 'members'."}}
             st["members"].setdefault(gid, []).append(did)
             return 204, None
         if len(rest) == 4 and rest[1] == "members" and rest[3] == "$ref" and method == "DELETE":

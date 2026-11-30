@@ -33,7 +33,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796004273,
+          "lastModifyDate": 1796043959,
           "collection": "/api/3/workflow_collections/01608904-683d-5202-8f18-3bf99b904d4f",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/9e64fa1d-4b99-5369-93b3-e4f87258a593",
@@ -88,10 +88,10 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "list_managed_devices",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "params": {},
                 "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"11111111-1111-4111-8111-111111111111\",\n        \"deviceName\": \"SYNTH-WIN-DEVICE-01\",\n        \"operatingSystem\": \"Windows\",\n        \"complianceState\": \"compliant\"\n      }\n    ],\n    \"count\": 1\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Get Managed Devices List",
                 "step_variables": [],
@@ -241,7 +241,7 @@
             "managedDeviceId"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796004273,
+          "lastModifyDate": 1796043959,
           "collection": "/api/3/workflow_collections/01608904-683d-5202-8f18-3bf99b904d4f",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/b4784714-c243-5428-9ba4-c84ac30c50ae",
@@ -302,13 +302,13 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "get_managed_device_details",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "ignore_errors": true,
                 "params": {
                   "managedDeviceId": "{{ vars.input.params.managedDeviceId }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"11111111-1111-4111-8111-111111111111\",\n    \"deviceName\": \"SYNTH-WIN-DEVICE-01\",\n    \"operatingSystem\": \"Windows\",\n    \"complianceState\": \"compliant\"\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Get Managed Device Details",
                 "step_variables": [],
@@ -355,12 +355,12 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "sync_device",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "params": {
                   "managedDeviceId": "{{ vars.input.params.managedDeviceId }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"managedDeviceId\": \"11111111-1111-4111-8111-111111111111\",\n    \"action\": \"sync_device\",\n    \"http_status\": 204,\n    \"accepted\": true\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Sync Device",
                 "step_variables": [],
@@ -495,7 +495,7 @@
             "policyId"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796004273,
+          "lastModifyDate": 1796043959,
           "collection": "/api/3/workflow_collections/01608904-683d-5202-8f18-3bf99b904d4f",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1b328cd3-5974-53f5-a34f-c69762743b92",
@@ -564,12 +564,12 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "resolve_entra_device",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "params": {
                   "deviceName": "{{ vars.input.params.deviceName }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"found\": true,\n    \"deviceId\": \"11111111-1111-4111-8111-111111111111\",\n    \"displayName\": \"SYNTH-WIN-DEVICE-01\",\n    \"operatingSystem\": \"Windows\"\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Find Entra Device By Name",
                 "step_variables": [],
@@ -616,13 +616,13 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "add_device_to_group",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "params": {
                   "groupId": "{{ vars.input.params.groupId }}",
                   "deviceId": "{{ vars.steps.Find_Device.data.deviceId }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"groupId\": \"22222222-2222-4222-8222-222222222222\",\n    \"deviceId\": \"11111111-1111-4111-8111-111111111111\",\n    \"action\": \"add\",\n    \"accepted\": true\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Add Device To SOC Scratch Group",
                 "step_variables": [],
@@ -642,13 +642,13 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "get_endpoint_security_policy_status",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "params": {
                   "policyId": "{{ vars.input.params.policyId }}",
                   "deviceName": "{{ vars.input.params.deviceName }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"policyId\": \"33333333-3333-4333-8333-333333333333\",\n    \"deviceName\": \"SYNTH-WIN-DEVICE-01\",\n    \"count\": 0,\n    \"rows\": [],\n    \"reported\": true,\n    \"note\": \"No row means no reported problem.\"\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Get Endpoint Security Policy Status",
                 "step_variables": [],
@@ -861,7 +861,7 @@
             "groupId"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796004273,
+          "lastModifyDate": 1796043959,
           "collection": "/api/3/workflow_collections/01608904-683d-5202-8f18-3bf99b904d4f",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/88e35aae-473f-57aa-bdca-b43a62324f77",
@@ -926,7 +926,7 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "create_endpoint_security_policy",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "params": {
                   "name": "SOC Scratch Block {{ vars.input.params.remoteIp }}",
                   "description": "Scratch firewall rule (playbook)",
@@ -936,7 +936,7 @@
                   "settingsJson": "[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSetting\",\"settingInstance\":{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationGroupSettingCollectionInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"76c7a8be-67d2-44bf-81a5-38c94926b1a1\"},\"groupSettingCollectionValue\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationGroupSettingValue\",\"children\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSimpleSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_name\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"116a696a-3270-493e-9938-c336cf05ea98\"},\"simpleSettingValue\":{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationStringSettingValue\",\"value\":\"SOC Scratch block {{ vars.input.params.remoteIp }}\"}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_direction\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"2114ad3d-157c-47d3-b646-60fcf50949c7\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_direction_out\",\"children\":[]}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_action_type\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"0565cfd1-21c2-4965-b87f-6bde2b8d2cbd\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_action_type_0\",\"children\":[]}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSimpleSettingCollectionInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_remoteaddressranges\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"bf9855fc-f2c0-4241-94cf-94cf823f1c1c\"},\"simpleSettingCollectionValue\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationStringSettingValue\",\"value\":\"{{ vars.input.params.remoteIp }}\"}]},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_enabled\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"4e150e1a-6a10-49b2-a20c-911bf44ea767\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_enabled_1\",\"children\":[]}}]}]}}]"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"policyId\": \"33333333-3333-4333-8333-333333333333\",\n    \"name\": \"SOC Scratch Block 203.0.113.10\",\n    \"action\": \"create\",\n    \"accepted\": true,\n    \"assignedGroupIds\": []\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Create Endpoint Security Policy",
                 "step_variables": [],
@@ -956,13 +956,13 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "assign_endpoint_security_policy",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "params": {
                   "policyId": "{{ vars.steps.Create_Rule_Policy.data.policyId }}",
                   "groupId": "{{ vars.input.params.groupId }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"policyId\": \"33333333-3333-4333-8333-333333333333\",\n    \"name\": \"SOC Scratch Block 203.0.113.10\",\n    \"action\": \"assign:SOC Scratch Block IP\",\n    \"accepted\": true,\n    \"assignedGroupIds\": [\n      \"22222222-2222-4222-8222-222222222222\"\n    ]\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Assign Endpoint Security Policy To Group",
                 "step_variables": [],
@@ -982,12 +982,12 @@
               "arguments": {
                 "connector": "microsoft-intune-v2",
                 "operation": "get_endpoint_security_policy_status",
-                "config": "ee7301fa-14f1-44d7-88cd-3072c592145d",
+                "config": "",
                 "params": {
                   "policyId": "{{ vars.steps.Create_Rule_Policy.data.policyId }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"policyId\": \"33333333-3333-4333-8333-333333333333\",\n    \"count\": 0,\n    \"rows\": [],\n    \"reported\": true,\n    \"note\": \"No row means no reported problem.\"\n  }\n}",
-                "version": "2.1.2",
+                "version": "2.1.3",
                 "name": "Microsoft Intune (v2)",
                 "operationTitle": "Get Endpoint Security Policy Status",
                 "step_variables": [],

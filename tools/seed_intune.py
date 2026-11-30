@@ -33,7 +33,7 @@ REPO = Path(__file__).resolve().parents[1]
 SEED = REPO / "scratch" / "seed.json"
 PLAYBOOKS = REPO / "playbooks" / "playbooks.yaml"
 CONN = "microsoft-intune-v2"
-VERSION = "2.1.2"
+VERSION = "2.1.3"
 GROUP_SUFFIX = " Seed Group"
 POLICY_SUFFIX = " Seed Firewall"
 
@@ -111,6 +111,10 @@ def main(argv: list[str] | None = None) -> int:
         "scratch_group_id": group_id,
         "scratch_policy_id": policy_id,
     }
+    # Optional: a real managed device (lab-only values, kept in the local params file).
+    for key in ("device_name", "managed_device_id"):
+        if params.get(key):
+            seed[key] = params[key]
     SEED.parent.mkdir(parents=True, exist_ok=True)
     SEED.write_text(json.dumps(seed, indent=2) + "\n", encoding="utf-8")
     print("seeded %s (scratch group, scratch policy)" % SEED)

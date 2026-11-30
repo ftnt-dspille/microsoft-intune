@@ -33,7 +33,7 @@ REPO = Path(__file__).resolve().parents[1]
 SEED = REPO / "scratch" / "seed.json"
 PLAYBOOKS = REPO / "playbooks" / "playbooks.yaml"
 CONN = "microsoft-intune-v2"
-VERSION = "2.1.1"
+VERSION = "2.1.2"
 GROUP_SUFFIX = " Seed Group"
 POLICY_SUFFIX = " Seed Firewall"
 

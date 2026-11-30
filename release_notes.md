@@ -1,5 +1,10 @@
 # Microsoft Intune v2 release notes
 
+## 2.1.2
+
+- Block IP on endpoint firewall now creates a Block rule. The playbook never set the rule's Action setting (`action_type`), and Windows created the rule as Allow. Verified on a Defender-managed Windows Server: before the fix the rule arrived as Allow.
+- Harden endpoint on incident and Block IP on endpoint firewall run live against a Defender-managed device: Device Found, Policy Clean and Rule Assigned branches.
+
 ## 2.1.1
 
 - Endpoint security (Intune settings-catalog policies over Graph beta): list, get, create from a Windows 10 template, delete, assign and unassign to a group, and per-device policy status (non-compliance report). Writes are refused unless the policy or group name starts with "SOC Scratch".
@@ -7,7 +12,7 @@
 - Dropdowns (hidden operations): policy, template, scratch group and Entra device pickers as "name [id]".
 - Graph helper: beta endpoints; retry on 403 for a few minutes after an app permission grant (fresh token, bounded).
 - Two use-case playbooks: Harden endpoint on incident (add device to a scratch group, read policy status) and Block IP on endpoint firewall (firewall-rule policy with an outbound rule to one IP, assigned to a scratch group). Live on the lab: the device-not-found branch and the Block IP run to Rule Assigned.
-- Known gap: the firewall rule's allow/block action field is not yet identified in the catalog; the rule is outbound to the address and is not verified as a block until confirmed on a device. Per-device status shows only non-succeeded states.
+- Per-device status shows only non-succeeded states. (The firewall rule action gap noted here at release is fixed in 2.1.2.)
 
 ## 2.0.1
 

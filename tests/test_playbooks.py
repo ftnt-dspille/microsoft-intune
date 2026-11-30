@@ -128,3 +128,14 @@ def test_block_ip_settings_json_is_valid_after_render():
     rendered = env.from_string(raw).render(vars={"input": {"params": {"remoteIp": "203.0.113.10"}}})
     settings = json.loads(rendered)
     assert "203.0.113.10" in rendered and isinstance(settings, list)
+
+
+def test_block_ip_rule_action_is_block():
+    # Without the action_type choice Windows creates the rule as Allow (seen on a live device).
+    pb = next(p for p in _pbs() if p["name"] == "Block IP on endpoint firewall")
+    step = next(s for s in pb["steps"] if s["name"] == "Create Rule Policy")
+    settings = json.loads(step["params"]["settingsJson"].replace("{{ vars.input.params.remoteIp }}", "203.0.113.10"))
+    children = settings[0]["settingInstance"]["groupSettingCollectionValue"][0]["children"]
+    action = [c for c in children if c["settingDefinitionId"].endswith("_action_type")]
+    assert len(action) == 1
+    assert action[0]["choiceSettingValue"]["value"].endswith("_action_type_0")  # 0 = Block, 1 = Allow

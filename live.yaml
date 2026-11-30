@@ -53,6 +53,13 @@ ops:
     params: {managedDeviceId: "${seed:bogus_device_id}"}
     expect: error
     note: "404 for a device that does not exist is an expected refusal"
+  - op: list_managed_devices
+    id: list_managed_devices_bad_secret
+    config: "Microsoft Intune (v2) Bad Secret (lab)"
+    params: {}
+    expect: error
+    expect_error: {status: 400, contains: "AADSTS7000215"}
+    note: "non-default configuration with a wrong client secret: the token request is refused before any Graph call"
 branches:
   - name: inventory_devices_present
     playbook: "Intune - Inventory check"
@@ -91,7 +98,7 @@ branches:
     expect_outcome: policy_clean
 not_live_testable:
   - item: "device operations: shutdown, reboot, sync, retire, wipe, remote lock, clean Windows device, reset passcode, recover passcode, locate, request remote assistance, disable lost mode, bypass activation lock, delete user from shared Apple device, logout shared Apple device, Windows Defender scan and signature update, update Windows device account, add device to group, remove device from group, get managed device details for a real device"
-    reason: "no Intune-managed device on the lab tenant (blocked-on-attach). A Windows Server guest cannot enrol in Intune directly; it is managed through Defender for Endpoint security settings, and the guest had not attached when this was recorded. The destructive ones (wipe, retire, clean, remote lock, bypass, update account) are covered offline with synthetic mocks only (tests/). Do not run them on a device that cannot be wiped"
+    reason: "the lab tenant's one managed device is a Windows Server attached through Defender for Endpoint (managementAgent msSense), not MDM-enrolled, so Intune device actions refuse it; a Windows Server guest cannot enrol in Intune directly. The destructive ones (wipe, retire, clean, remote lock, bypass, update account) are covered offline with synthetic mocks only (tests/). Do not run them on a device that cannot be wiped"
   - item: "Intune - Inventory check, No Enrolled Devices branch"
     reason: "the lab tenant now has a managed device, so the empty-inventory branch cannot be reached without removing it; it ran live before the device enrolled"
   - item: "Intune - Device lookup and sync, Sync Requested branch"

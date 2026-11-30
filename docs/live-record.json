@@ -1,7 +1,7 @@
 {
   "connector": "microsoft-intune-v2",
   "version": "2.1.3",
-  "ops_total": 17,
+  "ops_total": 18,
   "ops": [
     {
       "op": "list_managed_devices",
@@ -121,6 +121,16 @@
       "status": "expected-error",
       "note": "404 for a device that does not exist is an expected refusal",
       "ref": "op:17"
+    },
+    {
+      "op": "list_managed_devices",
+      "version": "2.1.3",
+      "status": "expected-error",
+      "note": "non-default configuration with a wrong client secret: the token request is refused before any Graph call",
+      "ref": "op:1",
+      "id": "list_managed_devices_bad_secret",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Token request failed: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to a..."
     }
   ],
   "branches": [
@@ -168,7 +178,7 @@
   "not_live_testable": [
     {
       "item": "device operations: shutdown, reboot, sync, retire, wipe, remote lock, clean Windows device, reset passcode, recover passcode, locate, request remote assistance, disable lost mode, bypass activation lock, delete user from shared Apple device, logout shared Apple device, Windows Defender scan and signature update, update Windows device account, add device to group, remove device from group, get managed device details for a real device",
-      "reason": "no Intune-managed device on the lab tenant (blocked-on-attach). A Windows Server guest cannot enrol in Intune directly; it is managed through Defender for Endpoint security settings, and the guest had not attached when this was recorded. The destructive ones (wipe, retire, clean, remote lock, bypass, update account) are covered offline with synthetic mocks only (tests/). Do not run them on a device that cannot be wiped"
+      "reason": "the lab tenant's one managed device is a Windows Server attached through Defender for Endpoint (managementAgent msSense), not MDM-enrolled, so Intune device actions refuse it; a Windows Server guest cannot enrol in Intune directly. The destructive ones (wipe, retire, clean, remote lock, bypass, update account) are covered offline with synthetic mocks only (tests/). Do not run them on a device that cannot be wiped"
     },
     {
       "item": "Intune - Inventory check, No Enrolled Devices branch",

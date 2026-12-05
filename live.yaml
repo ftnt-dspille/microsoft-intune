@@ -8,7 +8,7 @@ playbooks:
   source: playbooks/playbooks.yaml
   fsrpb_db: .cache/fsr_reference.db
 ops:
-  # Reads on the tenant. The device list is empty on the lab tenant (no Intune-managed device yet).
+  # Reads on the tenant.
   - op: list_managed_devices
     params: {}
   - op: get_managed_device_options
@@ -53,6 +53,11 @@ ops:
     params: {managedDeviceId: "${seed:bogus_device_id}"}
     expect: error
     note: "404 for a device that does not exist is an expected refusal"
+  # The success path on a real device: the lab's MDM-enrolled Windows client (local seed carries its id).
+  - op: get_managed_device_details
+    id: get_managed_device_details_real
+    params: {managedDeviceId: "${seed:mdm_device_id}"}
+    note: "details of the lab's MDM-enrolled Windows client"
   - op: list_managed_devices
     id: list_managed_devices_bad_secret
     config: "Microsoft Intune (v2) Bad Secret (lab)"
@@ -74,6 +79,14 @@ branches:
     expect_status: "finished with error"   # Get Device is ignore_errors: its not-found error is the branch condition
     expect_step: "Device Not Found"
     expect_outcome: device_not_found
+  # Needs the lab's MDM-enrolled Windows client: mdm_device_id in the local seed (make seed).
+  # The Server 2022 lab device is Defender-managed (msSense) and refuses the sync action.
+  - name: device_lookup_sync_requested
+    playbook: "Intune - Device lookup and sync"
+    collection: "SOC Use Cases - Microsoft Intune v2"
+    env: {managedDeviceId: "${seed:mdm_device_id}"}
+    expect_step: "Sync Requested"
+    expect_outcome: sync_requested
   - name: block_ip_rule_assigned
     playbook: "Block IP on endpoint firewall"
     collection: "SOC Use Cases - Microsoft Intune v2"
@@ -97,12 +110,10 @@ branches:
     expect_step: "Policy Clean"
     expect_outcome: policy_clean
 not_live_testable:
-  - item: "device operations: shutdown, reboot, sync, retire, wipe, remote lock, clean Windows device, reset passcode, recover passcode, locate, request remote assistance, disable lost mode, bypass activation lock, delete user from shared Apple device, logout shared Apple device, Windows Defender scan and signature update, update Windows device account, add device to group, remove device from group, get managed device details for a real device"
-    reason: "the lab tenant's one managed device is a Windows Server attached through Defender for Endpoint (managementAgent msSense), not MDM-enrolled, so Intune device actions refuse it; a Windows Server guest cannot enrol in Intune directly. The destructive ones (wipe, retire, clean, remote lock, bypass, update account) are covered offline with synthetic mocks only (tests/). Do not run them on a device that cannot be wiped"
+  - item: "device operations: shutdown, reboot, retire, wipe, remote lock, clean Windows device, reset passcode, recover passcode, locate, request remote assistance, disable lost mode, bypass activation lock, delete user from shared Apple device, logout shared Apple device, Windows Defender scan and signature update, update Windows device account, add device to group, remove device from group"
+    reason: "the lab's Windows Server is Defender-managed (managementAgent msSense) and refuses Intune device actions; the harmless ones run live on the lab's MDM-enrolled Windows client instead (get details as an op row, sync as the device_lookup_sync_requested branch). The rest (wipe, retire, clean, remote lock, bypass, update account and the other disruptive actions) are covered offline with synthetic mocks only (tests/) and are not run on any live device"
   - item: "Intune - Inventory check, No Enrolled Devices branch"
     reason: "the lab tenant now has a managed device, so the empty-inventory branch cannot be reached without removing it; it ran live before the device enrolled"
-  - item: "Intune - Device lookup and sync, Sync Requested branch"
-    reason: "the lab device is a Windows Server managed by Defender for Endpoint (managementAgent msSense); Intune remote actions, sync included, need an MDM-enrolled device"
   - item: "Harden endpoint on incident, Policy Reported Problem branch"
     reason: "needs a policy status row with a non-succeeded state for the device; the lab device reports none"
   - item: "Block IP on endpoint firewall, Policy Reported Problem branch"

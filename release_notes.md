@@ -1,5 +1,9 @@
 # Microsoft Intune v2 release notes
 
+## 2.1.4
+
+- Data Ingestion: Intune managed devices become FortiSOAR alerts, one per device. The wizard collection (Init Macros, Fetch, Ingest) fetches devices whose MDM sync re-entered the window (lastSyncDateTime since the watermark) through the connector's read-only execute_api_request; Create Record upserts on intune- plus the device id with state and status create-only, and severity maps the device complianceState (compliant Low, noncompliant High, unknown/error/conflict Medium, notApplicable Low). The exact $select projection is live-verified against the tenant (enrollmentType is NOT a managedDevice property; one stale member 400s the fetch).
+
 ## 2.1.3
 
 - Add Device To Group accepts a device that is already a member (Graph answers 400 "already exist"): the result is accepted, with alreadyMember true. A second Harden endpoint run on the same device failed before.

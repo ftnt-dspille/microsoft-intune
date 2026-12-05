@@ -111,8 +111,9 @@ def main(argv: list[str] | None = None) -> int:
         "scratch_group_id": group_id,
         "scratch_policy_id": policy_id,
     }
-    # Optional: a real managed device (lab-only values, kept in the local params file).
-    for key in ("device_name", "managed_device_id"):
+    # Optional: real managed devices (lab-only values, kept in the local params file).
+    # device_name/managed_device_id: the Defender-managed lab Server; mdm_device_id: the MDM-enrolled lab client.
+    for key in ("device_name", "managed_device_id", "mdm_device_id"):
         if params.get(key):
             seed[key] = params[key]
     SEED.parent.mkdir(parents=True, exist_ok=True)

@@ -29,9 +29,12 @@ Check these before you install the connector. Most "empty list" and 404 results 
 
 1. Tenant and licences. Intune is included in Microsoft 365 Business Premium and E3/E5. The lab used a
    Microsoft 365 E5 trial tenant.
-2. Get a device to manage. The lab did not do this, so device-present coverage is incomplete (see
-   step 8). Enrol a Windows 10 or 11 device, joined to Entra ID and enrolled in Intune, or a supported mobile
-   device. A Windows Server guest cannot enrol in Intune directly. It only gets endpoint security policies through Defender for Endpoint security settings management (Prerequisites, item 4).
+2. Get a device to manage. Enrol a Windows 10 or 11 device, joined to Entra ID and enrolled in Intune, or a supported mobile
+   device. A Windows Server guest cannot enrol in Intune directly. It only gets endpoint security policies
+   through Defender for Endpoint security settings management (Prerequisites, item 4). The lab tenant has
+   both: a Windows 11 client enrolled in Intune through MDM (account added in Settings, then "Enroll only
+   in device management"), and a Windows Server 2022 managed by Defender for Endpoint. The client carries
+   the device-present live runs (details, sync); the Server covers the Defender-managed paths.
 3. Entra ID > App registrations > New registration (single tenant). Certificates & secrets > New client
    secret.
 4. API permissions > Microsoft Graph > Application permissions, then Grant admin consent:
@@ -52,12 +55,29 @@ Check these before you install the connector. Most "empty list" and 404 results 
    branch checks without a tenant.
 7. Live runs: see "Make targets" below. `tools/build_mocks.py` and `tools/build_policy_mocks.py` turn captured
    responses into the mocks. Sanitise captures before they are committed.
-8. Known limits. With no enrolled device, `list_managed_devices` returns an empty list. Device operations
-   were run only against an id that does not exist, which returns 404 or ResourceNotFound. The device-present
-   branches (for example the sync branch) therefore have no live run, and the destructive operations
-   (retire, wipe, clean Windows device, remote lock, activation-lock bypass, update Windows device account,
-   delete user from a shared Apple device) are tested offline with synthetic mocks only. Do not run them on
-   a device you cannot afford to wipe.
+8. Known limits. The lab's Windows Server is Defender-managed (no MDM), so it refuses Intune device
+   actions; the device-present runs use the MDM-enrolled Windows client instead (details read, sync
+   requested). The empty-inventory branch and the not-found paths ran live before the client enrolled
+   and remain covered by those runs. The destructive operations (retire, wipe, clean Windows device,
+   remote lock, activation-lock bypass, update Windows device account, delete user from a shared Apple
+   device) are tested offline with synthetic mocks only. Do not run them on a device you cannot
+   afford to wipe.
+
+## Data Ingestion
+
+Intune managed devices become FortiSOAR alerts, through the standard Data Ingestion Wizard collection
+(`Init Macros`, `Fetch`, `Ingest` -- see `playbooks/ingestion_spec.py`, whose generated output
+`playbooks/ingestion.yaml` is what ships):
+
+- The Fetch playbook reads devices whose MDM sync re-entered the window (`lastSyncDateTime` since the
+  watermark) with the connector's read-only `execute_api_request`, so it needs no extra Graph role beyond
+  the read permission.
+- Create Record upserts on `intune-` plus the device id, so a device that syncs again refreshes the same
+  alert in place: the record id, the analyst's own alert status and the workflow state are preserved.
+- Severity maps the device compliance state (compliant Low, noncompliant High, unknown/error/conflict
+  Medium, notApplicable Low).
+
+The wizard is installed with its schedule disabled; `make ingestion` never enables it.
 
 ## Make targets
 
@@ -65,10 +85,24 @@ Check these before you install the connector. Most "empty list" and 404 results 
 - `make seed INSTANCE=<alias> INTUNE_PARAMS=<local json>` (with `LIVE_ENV=<envrun file>` for the app
   credentials): creates or finds one scratch group and one scratch firewall policy and writes
   `scratch/seed.json` (gitignored). The parameter file holds the lab values (template id, test IP, placeholder
-  device id and name, name prefix) and never goes into the repo.
+  device id and name, name prefix, and the real managed-device ids for the device-present rows) and never
+  goes into the repo.
 - `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` through the shared harness
   (`python -m pyfsr.connector_live`): the read operations, the seeded group and policy operations, the expected
-  not-found refusal, and the four playbook branches that need no device. Writes `docs/live-record.json`.
+  not-found refusal, the device-present rows on the MDM-enrolled client, and the playbook branches that need
+  no removable state. Writes `docs/live-record.json`.
 - `make live-lifecycle INSTANCE=<alias> INTUNE_PARAMS=<local json> LIVE_ENV=<envrun file>`: create, assign,
   unassign, read and delete of a per-run scratch policy (`tools/live_lifecycle.py`). The harness cannot chain
   those IDs, so `live.yaml` lists them as not live-testable.
+- `make ingestion-spec FSR_FW_SRC=<fsr-playbook-framework checkout> PYFSR_SRC=<pyfsr src>`: regenerates
+  `playbooks/ingestion.yaml` from `playbooks/ingestion_spec.py` (never edit the generated file by hand).
+- `make ingestion-setup INSTANCE=<alias>`: installs the Data Ingestion wizard collection on the box,
+  idempotent, schedule disabled (`tools/ingestion_setup.py`).
+- `make ingestion INSTANCE=<alias>`: the live ingestion proof, C1 to C4 (`tools/live_ingestion.py`):
+  first pull creates one alert per managed device in the window; a re-pull with nothing new creates no
+  record and no duplicate; a sync action on an MDM-enrolled device moves its lastSyncDateTime, the
+  re-pull refreshes the SAME alert (record id, analyst status and state kept) and the description's sync
+  stamp advances; the data-mapping preview returns a sample, writes no alert and does not move the
+  watermark. Needs an MDM-enrolled device that accepts the sync action (the Server refuses it). C1 to C4
+  must all pass; the evidence JSON is written under `scratch/` (gitignored).
+

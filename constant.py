@@ -16,8 +16,10 @@ FORBIDDEN_RETRY_SECONDS = 5
 # Only this path prefix is reachable through execute_api_request.
 ALLOWED_PREFIX = "/deviceManagement/"
 
-# Device-changing operations that are never run against a live device by the
-# lab suite (offline tests only). See the release notes.
+# Device-changing operations kept out of the recurring live suite: they consume or
+# disturb the lab client. Each was live-tested once on a disposable lab client
+# (see the release notes); the offline synthetic mocks remain the automated
+# coverage, and live.yaml's not_live_testable records the exclusions.
 DESTRUCTIVE = {
     "retire_device", "wipe_device", "clean_windows_device",
     "delete_user_from_shared_apple_device", "remote_lock_of_device",

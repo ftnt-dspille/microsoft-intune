@@ -1,5 +1,29 @@
 # Microsoft Intune v2 release notes
 
+## 2.1.5
+
+- Destructive operations live-tested on the lab's disposable MDM-enrolled Windows client; the offline
+  synthetic-mock coverage of every one of them is unchanged. Live results, from one campaign (the
+  recurring rows are in docs/live-record.json; the one-time device-operation results are summarised
+  here rather than tracked, because each run consumes the enrollment):
+  retire_device, wipe_device and clean_windows_device were accepted (204). Retire ended the
+  enrollment: the tenant device record was removed and the client's management state dropped. Clean
+  Windows device was accepted against an already-wiped device's id (queued with no target). Wipe
+  processed end to end: record removed, the in-guest reset churned the disk and the client returned
+  to setup, and a robotic re-enrollment brought a fresh compliant record back. Wipe and retire were
+  each followed by a full re-enrollment so the lab device ends the campaign enrolled and compliant.
+  bypass_activation_lock_of_device was accepted (204) on the Windows client. remote_lock_of_device,
+  delete_user_from_shared_apple_device and update_windows_device_account reach Graph with valid
+  request bodies and are refused by the device service with 400 (expected platform refusals on a
+  BYOD-enrolled Windows client); a parameterless call of either parameter-requiring operation fails
+  the connector's input validation before any request. request_remote_assistance returns 403 even
+  with the DeviceManagementManagedDevices.PrivilegedOperations.All grant the accepted actions use.
+  reboot_device queued, delivered on the next check-in (uptime reset verified, enrollment intact),
+  and sync_device nudged the queued actions (204). The defender pair and the group add/remove cycle
+  ran with membership verified; adding an existing member is graceful (alreadyMember), removing a
+  non-member is a Request_ResourceNotFound error. The recurring live suite still excludes the
+  disruptive rows: retire and wipe consume the enrollment and a wipe resets the OS.
+
 ## 2.1.4
 
 - Data Ingestion: Intune managed devices become FortiSOAR alerts, one per device. The wizard collection (Init Macros, Fetch, Ingest) fetches devices whose MDM sync re-entered the window (lastSyncDateTime since the watermark) through the connector's read-only execute_api_request; Create Record upserts on intune- plus the device id with state and status create-only, and severity maps the device complianceState (compliant Low, noncompliant High, unknown/error/conflict Medium, notApplicable Low). The exact $select projection is live-verified against the tenant (enrollmentType is NOT a managedDevice property; one stale member 400s the fetch).

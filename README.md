@@ -58,10 +58,15 @@ Check these before you install the connector. Most "empty list" and 404 results 
 8. Known limits. The lab's Windows Server is Defender-managed (no MDM), so it refuses Intune device
    actions; the device-present runs use the MDM-enrolled Windows client instead (details read, sync
    requested). The empty-inventory branch and the not-found paths ran live before the client enrolled
-   and remain covered by those runs. The destructive operations (retire, wipe, clean Windows device,
-   remote lock, activation-lock bypass, update Windows device account, delete user from a shared Apple
-   device) are tested offline with synthetic mocks only. Do not run them on a device you cannot
-   afford to wipe.
+   and remain covered by those runs. Every destructive operation was live-tested once on the lab's
+   disposable MDM-enrolled client (2.1.5, see the release notes): retire, wipe, clean Windows device
+   and activation-lock bypass were accepted (204), with retire and wipe removing the tenant record
+   and the wipe's in-guest reset observed processing; remote lock, delete user from a shared Apple
+   device and update Windows device account were refused by Graph's device service (expected platform
+   refusals on a BYOD-enrolled Windows client); the two parameter-requiring operations also proved
+   their input validation, failing before any request when called bare. They stay out of the
+   recurring live suite because retire and wipe consume the enrollment and a wipe resets the OS;
+   the offline synthetic-mock coverage remains.
 
 ## Data Ingestion
 

@@ -140,16 +140,19 @@ def test_plain_action_sends_no_body(cfg):
 
 
 @pytest.mark.parametrize("op", DESTRUCTIVE)
-def test_destructive_offline_only_success(cfg, op):
-    # Destructive actions are never run live: offline, against the synthetic device only.
+def test_destructive_synthetic_success(cfg, op):
+    # Offline against the synthetic device; the one-time live results are in the
+    # release notes. This is the automated regression coverage for these ops.
     add_device()
     out = operations.operations[op](cfg, action_params(op))
     assert out["accepted"] is True
     assert mock(f"synthetic/{op}_success.json")["result"]["http_status"] == 204
 
 
-def test_destructive_ops_are_offline_only():
-    """Names each destructive operation: never run live on the lab, only offline."""
+def test_destructive_ops_are_excluded_from_live_suite():
+    """Names each destructive operation and pins its synthetic mock: these stay out of
+    the recurring live suite (they consume or disturb the lab client); each ran once
+    on a disposable lab client (see the release notes)."""
     assert set(DESTRUCTIVE) == {"retire_device", "wipe_device", "clean_windows_device",
                                 "delete_user_from_shared_apple_device", "remote_lock_of_device",
                                 "bypass_activation_lock_of_device", "update_windows_device_account"}
@@ -158,7 +161,7 @@ def test_destructive_ops_are_offline_only():
 
 
 @pytest.mark.parametrize("op", DESTRUCTIVE)
-def test_destructive_offline_only_bogus_is_error(cfg, op):
+def test_destructive_bogus_is_error(cfg, op):
     with pytest.raises(ConnectorError):
         operations.operations[op](cfg, action_params(op, dev=BOGUS))
 

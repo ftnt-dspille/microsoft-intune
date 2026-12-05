@@ -81,7 +81,7 @@ def main(cap_dir):
         write(HERE / f"mocks/synthetic/{op}_error_404.json",
               {"provenance": "synthetic", "connector_version": VERSION, "operation": op,
                "params": {"managedDeviceId": BOGUS, **action_params.get(op, {})},
-               "basis": "Destructive action: not run live (offline-only). 404 shape copied from the live 404 captured for sibling device actions.",
+               "basis": "Destructive action: excluded from the recurring live suite (live-tested once; see release notes). 404 shape copied from the live 404 captured for sibling device actions.",
                "error": {"kind": "connector", "message": "Not found (ResourceNotFound): device not found"}})
     for status, body in ((401, "InvalidAuthenticationToken"), (403, "Forbidden"), (429, "TooManyRequests")):
         write(HERE / f"mocks/synthetic/graph_error_{status}.json",

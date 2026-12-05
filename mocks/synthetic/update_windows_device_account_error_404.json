@@ -8,7 +8,7 @@
       "targetAccountType": "local"
     }
   },
-  "basis": "Destructive action: not run live (offline-only). 404 shape copied from the live 404 captured for sibling device actions.",
+  "basis": "Destructive action: excluded from the recurring live suite (live-tested once; see release notes). 404 shape copied from the live 404 captured for sibling device actions.",
   "error": {
     "kind": "connector",
     "message": "Not found (ResourceNotFound): device not found"

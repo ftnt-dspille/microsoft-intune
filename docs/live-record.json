@@ -1,123 +1,123 @@
 {
   "connector": "microsoft-intune-v2",
-  "version": "2.1.4",
+  "version": "2.1.5",
   "ops_total": 19,
   "ops": [
     {
       "op": "list_managed_devices",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:1"
     },
     {
       "op": "get_managed_device_options",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:2"
     },
     {
       "op": "list_endpoint_security_policies",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:3"
     },
     {
       "op": "list_endpoint_security_templates",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:4"
     },
     {
       "op": "get_endpoint_security_policy_options",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:5"
     },
     {
       "op": "get_endpoint_security_template_options",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:6"
     },
     {
       "op": "list_scratch_groups",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:7"
     },
     {
       "op": "get_scratch_group_options",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:8"
     },
     {
       "op": "get_entra_device_options",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:9"
     },
     {
       "op": "resolve_entra_device",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": "not-found path: a name that is not an Entra device",
       "ref": "op:10"
     },
     {
       "op": "execute_api_request",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": "read-only route under /deviceManagement",
       "ref": "op:11"
     },
     {
       "op": "list_group_members",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": "group created by seed; Graph may lag a moment after the seed",
       "ref": "op:12"
     },
     {
       "op": "get_endpoint_security_policy",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:13"
     },
     {
       "op": "get_endpoint_security_policy_status",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": null,
       "ref": "op:14"
     },
     {
       "op": "assign_endpoint_security_policy",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": "scratch group only; nothing reaches a device",
       "ref": "op:15"
     },
     {
       "op": "unassign_endpoint_security_policy",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": "restores the seeded policy to unassigned",
       "ref": "op:16"
     },
     {
       "op": "get_managed_device_details",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "expected-error",
       "note": "404 for a device that does not exist is an expected refusal",
       "ref": "op:17",
@@ -126,7 +126,7 @@
     },
     {
       "op": "get_managed_device_details",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "ok",
       "note": "details of the lab's MDM-enrolled Windows client",
       "ref": "op:18",
@@ -134,7 +134,7 @@
     },
     {
       "op": "list_managed_devices",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "expected-error",
       "note": "non-default configuration with a wrong client secret: the token request is refused before any Graph call",
       "ref": "op:19",
@@ -146,7 +146,7 @@
   "branches": [
     {
       "branch": "inventory_devices_present",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "finished",
       "expected_outcome": "devices_present",
       "result": "live",
@@ -154,7 +154,7 @@
     },
     {
       "branch": "device_lookup_not_found",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "finished with error",
       "expected_outcome": "device_not_found",
       "result": "live",
@@ -162,7 +162,7 @@
     },
     {
       "branch": "device_lookup_sync_requested",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "finished",
       "expected_outcome": "sync_requested",
       "result": "live",
@@ -170,7 +170,7 @@
     },
     {
       "branch": "block_ip_rule_assigned",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "finished",
       "expected_outcome": "rule_assigned",
       "result": "live",
@@ -178,7 +178,7 @@
     },
     {
       "branch": "harden_device_not_found",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "finished",
       "expected_outcome": "device_not_found",
       "result": "live",
@@ -186,7 +186,7 @@
     },
     {
       "branch": "harden_device_found_policy_clean",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "status": "finished",
       "expected_outcome": "policy_clean",
       "result": "live",
@@ -196,7 +196,7 @@
   "not_live_testable": [
     {
       "item": "device operations: shutdown, reboot, retire, wipe, remote lock, clean Windows device, reset passcode, recover passcode, locate, request remote assistance, disable lost mode, bypass activation lock, delete user from shared Apple device, logout shared Apple device, Windows Defender scan and signature update, update Windows device account, add device to group, remove device from group",
-      "reason": "the lab's Windows Server is Defender-managed (managementAgent msSense) and refuses Intune device actions; the harmless ones run live on the lab's MDM-enrolled Windows client instead (get details as an op row, sync as the device_lookup_sync_requested branch). The rest (wipe, retire, clean, remote lock, bypass, update account and the other disruptive actions) are covered offline with synthetic mocks only (tests/) and are not run on any live device"
+      "reason": "kept out of the recurring suite because they disturb or consume the lab client, but every destructive one was live-tested once against the lab's disposable MDM-enrolled Windows client (2.1.5 campaign; see the release notes): retire_device, wipe_device and clean_windows_device were accepted 204, with the tenant record removal observed for retire and wipe and the wipe's in-guest reset processing verified; bypass_activation_lock_of_device was accepted 204 on the Windows device; remote_lock_of_device, delete_user_from_shared_apple_device and update_windows_device_account reach Graph with valid bodies and are refused by the device service (expected 400 platform refusals on a BYOD-enrolled Windows client), while a parameterless invocation of the two parameter-requiring operations fails input validation before any request; request_remote_assistance 403s with the same privileged role the accepted actions use; reboot_device delivered with the uptime reset verified, and the Defender scan/update-signature pair plus the add/remove group cycle ran with membership verified. Offline synthetic-mock coverage (tests/) remains for every row"
     },
     {
       "item": "Intune - Inventory check, No Enrolled Devices branch",

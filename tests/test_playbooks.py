@@ -25,7 +25,8 @@ def _pbs():
 def _connector_steps():
     for pb in _pbs():
         for st in pb["steps"]:
-            if st.get("type") == "connector":
+            # steps with a captured mock_result; the generated per-operation samples carry none (live-only)
+            if st.get("type") == "connector" and "mock_result" in st:
                 yield pb["name"], st
 
 

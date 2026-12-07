@@ -13,7 +13,7 @@
 #
 # connectors: microsoft-intune-v2 (config: default configuration)
 
-collection: SOC Use Cases - Microsoft Intune v2
+collection: Sample - Microsoft Intune (v2) - 2.1.6
 description: >-
   Use cases for the Microsoft Intune connector (2.0.0, Microsoft Graph,
   application permissions): an inventory check that reports when no devices are
@@ -309,3 +309,950 @@ playbooks:
     type: end
   - name: Policy Reported Problem
     type: end
+
+- name: "Microsoft Intune (v2): Retire Device"
+  description: >-
+    Runs the Retire Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Retire Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: retire_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Retire Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Wipe Device"
+  description: >-
+    Runs the Wipe Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Wipe Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: wipe_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Wipe Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Reset Passcode Device"
+  description: >-
+    Runs the Reset Passcode Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Reset Passcode Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: reset_passcode_of_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Reset Passcode Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Remote Lock Device"
+  description: >-
+    Runs the Remote Lock Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Remote Lock Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: remote_lock_of_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Remote Lock Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Request Remote Assistance for Device"
+  description: >-
+    Runs the Request Remote Assistance for Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Request Remote Assistance for Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: request_remote_assistance_of_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Request Remote Assistance for Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Disable Lost Mode for Device"
+  description: >-
+    Runs the Disable Lost Mode for Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Disable Lost Mode for Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: disable_lost_mode_of_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Disable Lost Mode for Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Locate a Device"
+  description: >-
+    Runs the Locate a Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Locate a Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: locate_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Locate a Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Bypass Activation Lock for Device"
+  description: >-
+    Runs the Bypass Activation Lock for Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Bypass Activation Lock for Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: bypass_activation_lock_of_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Bypass Activation Lock for Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Reboot Device"
+  description: >-
+    Runs the Reboot Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Reboot Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: reboot_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Reboot Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Shutdown Device"
+  description: >-
+    Runs the Shutdown Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Shutdown Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: shutdown_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Shutdown Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Recover Passcode for Device"
+  description: >-
+    Runs the Recover Passcode for Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Recover Passcode for Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: recover_passcode_of_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Recover Passcode for Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Clean Windows Device"
+  description: >-
+    Runs the Clean Windows Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Clean Windows Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: clean_windows_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Clean Windows Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Logout Apple Device for Active User"
+  description: >-
+    Runs the Logout Apple Device for Active User operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Logout Apple Device for Active User"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: logout_shared_apple_device_active_user
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Logout Apple Device for Active User result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Delete User from Apple Device"
+  description: >-
+    Runs the Delete User from Apple Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Delete User from Apple Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: delete_user_from_shared_apple_device
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Delete User from Apple Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Windows Defender Scan"
+  description: >-
+    Runs the Windows Defender Scan operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Windows Defender Scan"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: windows_defender_scan
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Windows Defender Scan result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Update Signature for Windows Defender"
+  description: >-
+    Runs the Update Signature for Windows Defender operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Update Signature for Windows Defender"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: windows_defender_update_signature
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Update Signature for Windows Defender result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Update Account for Windows Device"
+  description: >-
+    Runs the Update Account for Windows Device operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: managedDeviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [managedDeviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Update Account for Windows Device"
+      inputVariables:
+        - {name: managedDeviceId, type: string, label: "Managed Device ID"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: update_windows_device_account
+      params:
+        managedDeviceId: "{{ vars.input.params.managedDeviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Update Account for Windows Device result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Execute API Request"
+  description: >-
+    Runs the Execute API Request operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: endpoint, query. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [endpoint, query]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Execute API Request"
+      inputVariables:
+        - {name: endpoint, type: string, label: "Endpoint path"}
+        - {name: query, type: string, label: "Query parameters"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: execute_api_request
+      params:
+        endpoint: "{{ vars.input.params.endpoint }}"
+        query: "{{ vars.input.params.query }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): List Endpoint Security Policies"
+  description: >-
+    Runs the List Endpoint Security Policies operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: top. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [top]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): List Endpoint Security Policies"
+      inputVariables:
+        - {name: top, type: integer, label: "Maximum items"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: list_endpoint_security_policies
+      params:
+        top: "{{ vars.input.params.top }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "List Endpoint Security Policies result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Get Endpoint Security Policy"
+  description: >-
+    Runs the Get Endpoint Security Policy operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: policyId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [policyId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Get Endpoint Security Policy"
+      inputVariables:
+        - {name: policyId, type: string, label: "Policy"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: get_endpoint_security_policy
+      params:
+        policyId: "{{ vars.input.params.policyId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Endpoint Security Policy result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): List Endpoint Security Templates"
+  description: >-
+    Runs the List Endpoint Security Templates operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: none. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: []
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): List Endpoint Security Templates"
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: list_endpoint_security_templates
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "List Endpoint Security Templates result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Delete Endpoint Security Policy"
+  description: >-
+    Runs the Delete Endpoint Security Policy operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: policyId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [policyId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Delete Endpoint Security Policy"
+      inputVariables:
+        - {name: policyId, type: string, label: "Policy"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: delete_endpoint_security_policy
+      params:
+        policyId: "{{ vars.input.params.policyId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Delete Endpoint Security Policy result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Unassign Endpoint Security Policy From Group"
+  description: >-
+    Runs the Unassign Endpoint Security Policy From Group operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: policyId, groupId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [policyId, groupId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Unassign Endpoint Security Policy From Group"
+      inputVariables:
+        - {name: policyId, type: string, label: "Policy"}
+        - {name: groupId, type: string, label: "Group"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: unassign_endpoint_security_policy
+      params:
+        policyId: "{{ vars.input.params.policyId }}"
+        groupId: "{{ vars.input.params.groupId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Unassign Endpoint Security Policy From Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): List SOC Scratch Groups"
+  description: >-
+    Runs the List SOC Scratch Groups operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: top. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [top]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): List SOC Scratch Groups"
+      inputVariables:
+        - {name: top, type: integer, label: "Maximum items"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: list_scratch_groups
+      params:
+        top: "{{ vars.input.params.top }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "List SOC Scratch Groups result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Create SOC Scratch Group"
+  description: >-
+    Runs the Create SOC Scratch Group operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: displayName. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [displayName]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Create SOC Scratch Group"
+      inputVariables:
+        - {name: displayName, type: string, label: "Group name"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: create_scratch_group
+      params:
+        displayName: "{{ vars.input.params.displayName }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Create SOC Scratch Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): List Group Members"
+  description: >-
+    Runs the List Group Members operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: groupId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [groupId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): List Group Members"
+      inputVariables:
+        - {name: groupId, type: string, label: "Group"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: list_group_members
+      params:
+        groupId: "{{ vars.input.params.groupId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "List Group Members result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Intune (v2): Remove Device From SOC Scratch Group"
+  description: >-
+    Runs the Remove Device From SOC Scratch Group operation of the Microsoft Intune (v2) connector and returns a readable
+    summary. Inputs: groupId, deviceId. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [groupId, deviceId]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Intune (v2): Remove Device From SOC Scratch Group"
+      inputVariables:
+        - {name: groupId, type: string, label: "Group"}
+        - {name: deviceId, type: string, label: "Device"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-intune-v2
+      operation: remove_device_from_group
+      params:
+        groupId: "{{ vars.input.params.groupId }}"
+        deviceId: "{{ vars.input.params.deviceId }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Remove Device From SOC Scratch Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end

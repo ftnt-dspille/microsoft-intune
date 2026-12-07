@@ -1,3 +1,11 @@
+# Release notes
+
+## 2.1.6
+
+Sample playbooks now cover every operation: 27 per-operation playbooks were added beside the existing use-case playbooks. Each one takes its operation's parameters as typed inputs, makes one connector call and returns a summary. The sample collection is renamed to "Sample - Microsoft Intune (v2) - 2.1.6".
+
+No connector code changed. Verification: offline tests and compile/validate. The new per-operation playbooks carry no mock_result (the connector has no captured output for most operations), so the mock-validation test covers the steps that have one; the new playbooks have not been run against a live box.
+
 # Microsoft Intune v2 release notes
 
 ## 2.1.5

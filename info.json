@@ -3,7 +3,7 @@
   "category": "Communication",
   "name": "microsoft-intune-v2",
   "label": "Microsoft Intune (v2)",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "publisher": "Fortinet",
   "cs_approved": false,
   "cs_compatible": true,

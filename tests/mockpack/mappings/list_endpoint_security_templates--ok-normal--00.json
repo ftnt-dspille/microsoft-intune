@@ -1,0 +1,418 @@
+{
+  "name": "list_endpoint_security_templates ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "52fcae1f-4bbf-5e34-8467-4f0da52840de"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_endpoint_security_templates",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "value": [
+            {
+              "id": "056d6c08-d77b-5474-9ba6-f08204988e5b_1",
+              "displayName": "person-4c1d5326",
+              "templateFamily": "endpointSecurityAccountProtection",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "4bdf03cb-2d16-50b5-b68e-83a6addd59bd_1",
+              "displayName": "person-4416a4eb",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "dd878e9c-4aab-51f1-a117-a7ef6d21f401_1",
+              "displayName": "person-20358b7c",
+              "templateFamily": "endpointSecurityAttackSurfaceReduction",
+              "platforms": "windows10",
+              "technologies": "configManager"
+            },
+            {
+              "id": "dd421a13-fdb8-5d03-94b3-2ca5e3c4fc90_1",
+              "displayName": "person-a1c1e7ce",
+              "templateFamily": "endpointSecurityAttackSurfaceReduction",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "ce3eddd0-3fe4-5f04-9cdc-5eb201915750_1",
+              "displayName": "person-85fcf555",
+              "templateFamily": "endpointSecurityApplicationControl",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "e508899f-ff7f-5da9-a2a2-008bc9b1d1d0_1",
+              "displayName": "person-85fcf555",
+              "templateFamily": "endpointSecurityApplicationControl",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "49ea0661-6a70-5b59-989e-7e68dbd39b7b_1",
+              "displayName": "person-54b63e6b",
+              "templateFamily": "endpointSecurityAttackSurfaceReduction",
+              "platforms": "windows10",
+              "technologies": "configManager"
+            },
+            {
+              "id": "c2b02f1b-b3aa-5bfd-8d29-15933003a0ce_1",
+              "displayName": "person-ddc77a29",
+              "templateFamily": "endpointSecurityAttackSurfaceReduction",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "a521787a-325b-5e98-bc6f-356881445dc4_1",
+              "displayName": "person-677808d3",
+              "templateFamily": "endpointSecurityDiskEncryption",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "b3f2779f-2923-54f0-bd6f-aab92aa98311_1",
+              "displayName": "person-146a34ab",
+              "templateFamily": "endpointSecurityAntivirus",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "7bc40aec-3b38-5475-a14e-74f3ca05f5d4_1",
+              "displayName": "person-386dabbd",
+              "templateFamily": "endpointSecurityAntivirus",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "1e371d36-cb2c-5b6a-9330-f87578c7f88f_1",
+              "displayName": "person-a0824f31",
+              "templateFamily": "deviceConfigurationPolicies",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "15969bc5-cddf-5116-a19a-9a34f180870d_1",
+              "displayName": "person-6c7622ce",
+              "templateFamily": "endpointSecurityAttackSurfaceReduction",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "033e8661-d9fc-57bf-bde2-d4e61b351123_1",
+              "displayName": "person-668b24c8",
+              "templateFamily": "enrollmentConfiguration",
+              "platforms": "windows10",
+              "technologies": "enrollment"
+            },
+            {
+              "id": "1a51d325-0765-5b48-929f-fde50d4c6682_1",
+              "displayName": "person-668b24c8",
+              "templateFamily": "enrollmentConfiguration",
+              "platforms": "windows10",
+              "technologies": "enrollment"
+            },
+            {
+              "id": "a977f7bc-9318-50dd-81b0-518f4fe3f40a_1",
+              "displayName": "person-6615f373",
+              "templateFamily": "endpointSecurityEndpointPrivilegeManagement",
+              "platforms": "windows10",
+              "technologies": "endpointPrivilegeManagement"
+            },
+            {
+              "id": "17dae557-c87e-5a86-aa32-50d6e3c33873_1",
+              "displayName": "person-4a004e4d",
+              "templateFamily": "endpointSecurityEndpointPrivilegeManagement",
+              "platforms": "windows10",
+              "technologies": "mdm,endpointPrivilegeManagement"
+            },
+            {
+              "id": "3dd4d9c8-e2fd-54f9-9b99-806d413dbf1e_1",
+              "displayName": "person-07a6df3b",
+              "templateFamily": "endpointSecurityEndpointPrivilegeManagement",
+              "platforms": "windows10",
+              "technologies": "endpointPrivilegeManagement"
+            },
+            {
+              "id": "133a5950-cf23-5317-8bc2-a791ac27d3fe_1",
+              "displayName": "person-77f067d6",
+              "templateFamily": "endpointSecurityEndpointDetectionAndResponse",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "7fa109c7-a865-55b7-b5f7-3668d56ddd5c_1",
+              "displayName": "person-f361938f",
+              "templateFamily": "endpointSecurityAttackSurfaceReduction",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "97fd5f44-4fe6-578a-99df-152d7042cfbb_1",
+              "displayName": "person-01e6af03",
+              "templateFamily": "endpointSecurityAccountProtection",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "6a3c0b3c-4c6f-5c55-8119-f18b60f7ccf1_1",
+              "displayName": "person-3b8e3693",
+              "templateFamily": "endpointSecurityAccountProtection",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "4eb4c5e8-8744-5208-bffb-21fede3603bb_1",
+              "displayName": "person-bb9d8188",
+              "templateFamily": "maintenanceWindows",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "1b537cf7-7c98-51d1-b214-964061fcb455_1",
+              "displayName": "person-eb4a2032",
+              "templateFamily": "endpointSecurityAntivirus",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "a52424eb-b25e-543a-bd7e-4539f72dcaf5_1",
+              "displayName": "person-7a5747f0",
+              "templateFamily": "endpointSecurityAntivirus",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "53cf94f3-b5b1-53f7-8dcf-5e6f70e0120b_1",
+              "displayName": "person-90c8b282",
+              "templateFamily": "endpointSecurityAntivirus",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "4eb0ef0f-2fc2-559f-93a4-c92686324600_1",
+              "displayName": "person-233a9ef0",
+              "templateFamily": "endpointSecurityFirewall",
+              "platforms": "windows10",
+              "technologies": "configManager"
+            },
+            {
+              "id": "929856be-de2e-50ab-bdd5-82ff9751ee09_1",
+              "displayName": "person-12245760",
+              "templateFamily": "endpointSecurityFirewall",
+              "platforms": "windows10",
+              "technologies": "configManager"
+            },
+            {
+              "id": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+              "displayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "9f89ca86-6e8b-50b2-93f9-8cf4b06a90b0_1",
+              "displayName": "person-86d00de3",
+              "templateFamily": "endpointSecurityFirewall",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "e1fd348a-ff0d-5125-8780-6bef37ce6128_1",
+              "displayName": "person-25edaa38",
+              "templateFamily": "endpointSecurityFirewall",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "8a8d085f-dbd5-5a6a-af89-c360dd0e6cdd_1",
+              "displayName": "person-4d166405",
+              "templateFamily": "endpointSecurityDiskEncryption",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "25d48beb-0346-5f4b-9021-5ef92515b257_1",
+              "displayName": "person-6fe3a708",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "c4221e32-afc2-5a11-80d1-ec13a404663d_1",
+              "displayName": "person-895fd95f",
+              "templateFamily": "enrollmentConfiguration",
+              "platforms": "windows10",
+              "technologies": "enrollment"
+            },
+            {
+              "id": "74c4bb41-4084-5592-a489-f92c42743692_1",
+              "displayName": "person-facf08fc",
+              "templateFamily": "windowsOsRecoveryPolicies",
+              "platforms": "windows10",
+              "technologies": "windowsOsRecovery"
+            },
+            {
+              "id": "79d9f1ce-e3a1-5ada-b4eb-7fee32e73a91_1",
+              "displayName": "person-b2029792",
+              "templateFamily": "endpointSecurityAntivirus",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense"
+            },
+            {
+              "id": "f15a02fb-56ab-51df-95ee-28184eb5061e_1",
+              "displayName": "person-2fe504d7",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "extensibility"
+            },
+            {
+              "id": "df5d8154-d288-52a1-a93c-575f8c6f6d81_1",
+              "displayName": "person-2da8bf89",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "extensibility"
+            },
+            {
+              "id": "df5d8154-d288-52a1-a93c-575f8c6f6d81_3",
+              "displayName": "person-2da8bf89",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "extensibility"
+            },
+            {
+              "id": "eddebfe2-f8e5-5afa-badc-ef5d4bb0648a_1",
+              "displayName": "person-3265cd2a",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "eddebfe2-f8e5-5afa-badc-ef5d4bb0648a_2",
+              "displayName": "person-3265cd2a",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "eddebfe2-f8e5-5afa-badc-ef5d4bb0648a_3",
+              "displayName": "person-3265cd2a",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "19eeabae-d784-5c01-8dbe-55950e72d96e_1",
+              "displayName": "person-11bb7cf0",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "19eeabae-d784-5c01-8dbe-55950e72d96e_3",
+              "displayName": "person-11bb7cf0",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "2a118657-ee6e-5fe4-a784-7d06c8765f20_1",
+              "displayName": "person-7cc5712d",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "2a118657-ee6e-5fe4-a784-7d06c8765f20_2",
+              "displayName": "person-7cc5712d",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "2a118657-ee6e-5fe4-a784-7d06c8765f20_3",
+              "displayName": "person-7cc5712d",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "2a118657-ee6e-5fe4-a784-7d06c8765f20_4",
+              "displayName": "person-7cc5712d",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "6e1d87d3-a230-51fd-a89f-ffbaaf2fa785_1",
+              "displayName": "person-fe3c2605",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            },
+            {
+              "id": "6e1d87d3-a230-51fd-a89f-ffbaaf2fa785_3",
+              "displayName": "person-fe3c2605",
+              "templateFamily": "baseline",
+              "platforms": "windows10",
+              "technologies": "mdm"
+            }
+          ],
+          "count": 57
+        },
+        "error": null,
+        "result_truncated": [
+          {
+            "path": "$.value",
+            "kept": 50,
+            "total": 57
+          }
+        ]
+      }
+    }
+  },
+  "scenarioName": "list_endpoint_security_templates--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

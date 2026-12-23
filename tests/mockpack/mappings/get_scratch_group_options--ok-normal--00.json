@@ -1,0 +1,77 @@
+{
+  "name": "get_scratch_group_options ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "ff6c80d9-8537-5b27-b75e-21cd34d0c8f0"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_scratch_group_options",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "group-example-23 [faa7b913-618f-5924-b96f-2941e5d36e3b]",
+          "group-example-7 [7d3601fb-6a0b-5dc2-a2da-1c75bd89e46c]",
+          "team-example-4 [7e2eaeba-cc7d-5dbe-a5e6-3759c5641690]",
+          "group-example-8 [1ec373eb-83cf-5fb8-9e60-e77a77afd5ed]",
+          "group-example-10 [38b62b3c-48b2-5405-bcad-5b3700efbaab]",
+          "group-example-17 [12e37fc2-59e3-5c1d-bf7a-fff96cce2be6]",
+          "team-example-5 [9757ce4d-bd32-53c9-8fb9-3f3dce82afd7]",
+          "group-example-16 [707636e6-e1c5-538a-b49d-fc70505f194e]",
+          "group-example-12 [6773cca9-86b4-530f-b54f-9ac3c9b8ae19]",
+          "group-example-22 [194e8b6c-31d5-54fe-b7d8-ae1a137cd7fd]",
+          "SOC Scratch mockpack created group [4705e0be-38cb-528d-aa16-11aed5f14eb5]",
+          "SOC Scratch mockpack grp c83ade [ac05e7e6-ef35-5284-a058-7a78306b4e16]",
+          "group-example-4 [0f4f5397-75dd-53ed-98b3-8755423162d1]",
+          "group-example-5 [badab51f-334c-5c03-9e21-93cd9fbf1b6f]",
+          "group-example-3 [5f34fdd3-e7fa-55ed-9536-a8b1a3532ec5]",
+          "group-example-2 [e406425a-3ab7-566e-9ddb-8292c50be458]",
+          "group-example-6 [7d7c236f-f32f-55fa-968e-1cacc8675088]",
+          "team-example-6 [456b7b87-a8c9-5d38-a97f-305d4ec05d44]",
+          "team-example-8 [735b2e0b-2eb3-5088-97ee-0257ce57cae4]"
+        ],
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_scratch_group_options--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

@@ -12,7 +12,7 @@ import requests
 from connectors.core.connector import ConnectorError, get_logger
 
 from . import constant
-from .auth import check_resource, drop_token, get_token
+from .auth import check_resource, drop_token, get_token, graph_base
 
 logger = get_logger('microsoft-intune-v2')
 
@@ -46,7 +46,7 @@ def request(config, method, path, params=None, json_body=None, raise_for_status=
     """
     check_resource(config)
     version = constant.BETA_VERSION if beta else constant.API_VERSION
-    url = constant.GRAPH_BASE + '/' + version + path
+    url = graph_base(config) + '/' + version + path
     verify = bool(config.get('verify_ssl', True))
     refreshed = False
     attempts_429 = 0

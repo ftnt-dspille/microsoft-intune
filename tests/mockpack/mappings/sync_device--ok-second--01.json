@@ -1,0 +1,35 @@
+{
+  "name": "sync_device ok-second step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/ac8cff4e-d61b-5186-a418-97c7b12e5f69/syncDevice"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "6e25ded2-6309-5a57-9637-dec616d340c0",
+      "client-request-id": "6e25ded2-6309-5a57-9637-dec616d340c0"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "sync_device",
+      "case": "ok-second",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "sync_device--ok-second",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

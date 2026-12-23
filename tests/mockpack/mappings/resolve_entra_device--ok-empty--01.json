@@ -1,0 +1,52 @@
+{
+  "name": "resolve_entra_device ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/devices",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "displayName eq 'zzz-no-such-device-mockpack'"
+      },
+      "$select": {
+        "equalTo": "id,displayName,operatingSystem"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "a9b2d9b6-2f15-5ab9-8d0e-6cbbb8accb4c",
+      "client-request-id": "a9b2d9b6-2f15-5ab9-8d0e-6cbbb8accb4c",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#devices(id,displayName,operatingSystem)",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "resolve_entra_device",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "displayName eq 'zzz-no-such-device-mockpack'",
+          "$select": "id,displayName,operatingSystem"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "resolve_entra_device--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "get_endpoint_security_policy_status ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "1fd21ad5-0377-5e08-918b-dc94c8d18cae"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_endpoint_security_policy_status",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "policyId": "8d138a8a-41d2-5a53-9436-964b7fe022dd"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "policyId": "8d138a8a-41d2-5a53-9436-964b7fe022dd",
+          "deviceName": null,
+          "count": 0,
+          "rows": [],
+          "reported": true,
+          "note": "Intune reports a row per device with a non-succeeded policy state. A device with no row has no reported problem; check the device record for a succeeded state."
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_endpoint_security_policy_status--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

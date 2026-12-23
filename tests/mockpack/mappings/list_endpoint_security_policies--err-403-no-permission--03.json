@@ -1,0 +1,54 @@
+{
+  "name": "list_endpoint_security_policies err-403-no-permission step 3",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/beta/deviceManagement/configurationPolicies",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "10"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "98f874a0-ccdf-53e0-a54a-85463e43444e",
+      "client-request-id": "98f874a0-ccdf-53e0-a54a-85463e43444e"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"Application is not authorized to perform this operation. Application must have one of the following scopes: DeviceManagementConfiguration.Read.All, DeviceManagementConfiguration.ReadWrite.All, DeviceManagementEndpointSecurity.Read.All, DeviceManagementEndpointSecurity.ReadWrite.All - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 98f874a0-ccdf-53e0-a54a-85463e43444e - Url: https://proxy.msua08.manage.microsoft.com/DeviceConfigV2/DCV2GraphService/394ef403-2679-52d9-b4f0-82df988c7d80/deviceManagement/configurationPolicies?api-version=5026-09-11&$select=createdDateTime%2ccreationSource%2cdescription%2clastModifiedDateTime%2cname%2cplatforms%2cpriorityMetaData%2croleScopeTagIds%2csettingCount%2ctechnologies%2ctemplateReference%2cid&$top=10\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "98f874a0-ccdf-53e0-a54a-85463e43444e",
+          "client-request-id": "98f874a0-ccdf-53e0-a54a-85463e43444e"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_endpoint_security_policies",
+      "case": "err-403-no-permission",
+      "step": 3,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "10"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_endpoint_security_policies--err-403-no-permission",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

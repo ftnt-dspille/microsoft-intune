@@ -1,0 +1,62 @@
+{
+  "name": "reset_passcode_of_device err-400-unsupported step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "abc24abd-4cd8-5b93-a1a8-caa563b3eac1"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "reset_passcode_of_device",
+      "case": "err-400-unsupported",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "managedDeviceId": "68b71aa6-a84b-510e-927a-d496e8360dd2"
+        },
+        "variant": "400",
+        "data_class": "tenant",
+        "note": "The vendor refuses this action for the lab Windows VM.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Microsoft Graph returned 400 (BadRequest): An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 85cd022b-a213-56e9-8d65-d936235f6709 - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('24d6752c-733e-491b-8a11-c2574677ee"
+        }
+      }
+    }
+  },
+  "scenarioName": "reset_passcode_of_device--err-400-unsupported",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

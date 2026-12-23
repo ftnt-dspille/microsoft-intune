@@ -1,0 +1,491 @@
+{
+  "name": "get_endpoint_security_policy_options ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/beta/deviceManagement/configurationPolicies",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "c823b414-a62f-5110-bedf-bbeb8bf95401",
+      "client-request-id": "c823b414-a62f-5110-bedf-bbeb8bf95401",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/configurationPolicies",
+      "@odata.count": 21,
+      "value": [
+        {
+          "createdDateTime": "1970-01-01T21:21:32.9342083Z",
+          "creationSource": "MdeDeviceConfigurationPolicies",
+          "description": "Default policy sets settings for all endpoints that are not governed by any other policy, ensuring that all your clients are managed as soon as MDE is deployed. The default policy is based on a set of pre-configured recommended settings and can be adjusted by user with admin priviledges.",
+          "lastModifiedDateTime": "1970-01-01T21:21:32.9342083Z",
+          "name": "Firewall Windows default policy",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 3,
+          "technologies": "mdm,microsoftSense",
+          "id": "7cd8103a-d2d5-558f-9487-771c1b329bd2",
+          "templateReference": {
+            "templateId": "9f89ca86-6e8b-50b2-93f9-8cf4b06a90b0_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-86d00de3",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T21:21:33.0493575Z",
+          "creationSource": "MdeDeviceConfigurationPolicies",
+          "description": "Default policy sets settings for all endpoints that are not governed by any other policy, ensuring that all your clients are managed as soon as MDE is deployed. The default policy is based on a set of pre-configured recommended settings and can be adjusted by user with admin priviledges.",
+          "lastModifiedDateTime": "1970-01-01T21:21:33.0493575Z",
+          "name": "NGP Windows default policy",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 27,
+          "technologies": "mdm,microsoftSense",
+          "id": "8b796270-f841-5079-a7b4-d8c6fabcd9b2",
+          "templateReference": {
+            "templateId": "53cf94f3-b5b1-53f7-8dcf-5e6f70e0120b_1",
+            "templateFamily": "endpointSecurityAntivirus",
+            "templateDisplayName": "person-90c8b282",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T18:51:03.9981087Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T18:51:03.9981087Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "e8c1755e-6de7-53be-98fc-f15171378d89",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T19:22:42.7433662Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T19:22:42.7433662Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "07845853-30c2-5166-ab31-4b109eccd20e",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T05:08:44.8183382Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T05:08:44.8183382Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "ccde935f-469d-5d0a-a3d1-71744a582239",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T16:58:30.4805917Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T16:58:30.4805917Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "524eacbc-c7e5-51f0-99f2-b08257d69e34",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T05:12:54.1140089Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T05:12:54.1140089Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "5df6f78e-747a-5fb7-9386-0e280f0b72ff",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T18:49:05.9974998Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T18:49:05.9974998Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "a4ae5ddb-1c8e-5c19-9593-0bfb34f125a8",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T13:08:57.6886506Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T13:08:57.6886506Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "3ad3a589-c0bd-5d23-b25c-dec9d5839973",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T16:54:43.2372682Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T16:54:43.2372682Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "4f1cd387-2c6d-5dc1-a186-1c3f3ed203d4",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T19:21:17.1814055Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T19:21:17.1814055Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "8c08fa0b-4b08-5f21-bf49-54d5748ed822",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T13:04:05.1975124Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T13:04:05.1975124Z",
+          "name": "SOC Scratch Block 198.51.100.59",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "dfed4a30-9ebf-55a9-80f9-47c3084ae9a7",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T00:58:22.2516348Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T00:58:22.2516348Z",
+          "name": "SOC Scratch Block 198.51.100.20",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "828e31e5-4d8b-5a04-a0b8-b9ad18b30c71",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T17:36:27.1181569Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T17:36:27.1181569Z",
+          "name": "SOC Scratch Block 198.51.100.20",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "9aa1258d-3484-5ad3-b103-4fd654d09dd3",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T02:05:27.5203821Z",
+          "creationSource": null,
+          "description": "Scratch firewall rule (playbook)",
+          "lastModifiedDateTime": "1970-01-01T02:05:27.5203821Z",
+          "name": "SOC Scratch Block 198.51.100.200",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "ad86c331-0417-5e00-9eab-9e80c151c27a",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T17:24:51.2424433Z",
+          "creationSource": null,
+          "description": "Scratch test policy",
+          "lastModifiedDateTime": "1970-01-01T17:24:51.2424433Z",
+          "name": "group-example-23 firewall",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "7116c53b-f7ae-54e0-b7bc-c38530697997",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T17:19:55.8273782Z",
+          "creationSource": null,
+          "description": "Scratch test policy (SOC Scratch prefix)",
+          "lastModifiedDateTime": "1970-01-01T17:19:55.8273782Z",
+          "name": "SOC Scratch Defender AV hardened",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "5dfa5ccc-505e-5f3d-a2c5-34d1228f2446",
+          "templateReference": {
+            "templateId": "53cf94f3-b5b1-53f7-8dcf-5e6f70e0120b_1",
+            "templateFamily": "endpointSecurityAntivirus",
+            "templateDisplayName": "person-90c8b282",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T16:22:10.7407874Z",
+          "creationSource": null,
+          "description": "mockpack probe",
+          "lastModifiedDateTime": "1970-01-01T16:22:10.7407874Z",
+          "name": "SOC Scratch mockpack created policy",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "8d138a8a-41d2-5a53-9436-964b7fe022dd",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T16:11:20.0757341Z",
+          "creationSource": null,
+          "description": "mockpack probe",
+          "lastModifiedDateTime": "1970-01-01T16:11:20.0757341Z",
+          "name": "SOC Scratch mockpack created policy",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "7dcbe490-df7e-5efa-8d0c-4e0284d111b0",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T16:08:08.5329346Z",
+          "creationSource": null,
+          "description": "mockpack seed",
+          "lastModifiedDateTime": "1970-01-01T16:08:08.5329346Z",
+          "name": "SOC Scratch mockpack policy c83ade",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "8d138a8a-41d2-5a53-9436-964b7fe022dd",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        },
+        {
+          "createdDateTime": "1970-01-01T18:46:26.9504968Z",
+          "creationSource": null,
+          "description": "Seeded scratch policy for the live test",
+          "lastModifiedDateTime": "1970-01-01T18:46:26.9504968Z",
+          "name": "SOC Scratch Sweep Seed Firewall",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "bec9e3fc-1e27-5a53-b9c5-5d604c392939",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_endpoint_security_policy_options",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_endpoint_security_policy_options--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

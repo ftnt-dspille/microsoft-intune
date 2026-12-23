@@ -1,0 +1,42 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/__local/create_scratch_group/err-refused-not-scratch"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_scratch_group",
+      "case": "err-refused-not-scratch",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "local": {
+        "reason": "the case ends inside the connector"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "displayName": "person-0f0c53ef"
+        },
+        "variant": "refused-not-scratch",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Refused: group \"mockpack not scratch\" is not a \"SOC Scratch\" object. Writes are limited to scratch objects."
+        }
+      }
+    }
+  }
+}

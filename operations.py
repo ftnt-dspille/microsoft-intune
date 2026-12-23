@@ -75,8 +75,8 @@ def _action(name):
         p = _validate(model, params)
         body = {body_field: getattr(p, body_field)} if body_field else None
         status, _ = request(config, 'POST', _device_path(p.managedDeviceId) + '/' + segment, json_body=body)
-        return M.ActionResult(managedDeviceId=p.managedDeviceId, action=name, http_status=status,
-                              accepted=status in (200, 202, 204)).model_dump()
+        return M.OPERATION_MODELS[name][1](managedDeviceId=p.managedDeviceId, action=name, http_status=status,
+                                           accepted=status in (200, 202, 204)).model_dump()
     run.__name__ = name
     return run
 

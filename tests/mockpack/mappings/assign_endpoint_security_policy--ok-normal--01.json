@@ -1,0 +1,59 @@
+{
+  "name": "assign_endpoint_security_policy ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/beta/deviceManagement/configurationPolicies/8d138a8a-41d2-5a53-9436-964b7fe022dd"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "25eebf62-48db-52b1-a72a-84056fe823df",
+      "client-request-id": "25eebf62-48db-52b1-a72a-84056fe823df",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/configurationPolicies/$entity",
+      "createdDateTime": "1970-01-01T16:08:08.5329346Z",
+      "creationSource": null,
+      "description": "mockpack seed",
+      "lastModifiedDateTime": "1970-01-01T16:08:08.5329346Z",
+      "name": "SOC Scratch mockpack policy c83ade",
+      "platforms": "windows10",
+      "priorityMetaData": null,
+      "roleScopeTagIds": [
+        "0"
+      ],
+      "settingCount": 1,
+      "technologies": "mdm,microsoftSense",
+      "id": "8d138a8a-41d2-5a53-9436-964b7fe022dd",
+      "templateReference": {
+        "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+        "templateFamily": "endpointSecurityFirewall",
+        "templateDisplayName": "person-085b665d",
+        "templateDisplayVersion": "Version 1"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "assign_endpoint_security_policy",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "assign_endpoint_security_policy--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

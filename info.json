@@ -3,7 +3,7 @@
   "category": "Communication",
   "name": "microsoft-intune-v2",
   "label": "Microsoft Intune (v2)",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "publisher": "Fortinet",
   "cs_approved": false,
   "cs_compatible": true,
@@ -48,6 +48,28 @@
         "type": "password",
         "name": "client_secret",
         "description": "Client secret. Re-enter after rotation; the connector re-reads it on the next call."
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "API Base URL (override)",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Graph URL without the version path, for example https://graph.microsoft.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Graph URL without the version path, for example https://graph.microsoft.com. Leave empty for the real service; set to a mock server for demos and tests."
       },
       {
         "title": "Verify SSL",

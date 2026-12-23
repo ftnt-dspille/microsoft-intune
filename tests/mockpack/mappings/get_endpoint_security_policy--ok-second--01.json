@@ -1,0 +1,59 @@
+{
+  "name": "get_endpoint_security_policy ok-second step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/beta/deviceManagement/configurationPolicies/d7ff6303-7d0b-5438-9f93-88c9a344c7a3"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "c93ce04c-3388-5184-890c-c00a8b79b689",
+      "client-request-id": "c93ce04c-3388-5184-890c-c00a8b79b689",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/configurationPolicies/$entity",
+      "createdDateTime": "1970-01-01T21:21:33.0493575Z",
+      "creationSource": "MdeDeviceConfigurationPolicies",
+      "description": "Default policy sets settings for all endpoints that are not governed by any other policy, ensuring that all your clients are managed as soon as MDE is deployed. The default policy is based on a set of pre-configured recommended settings and can be adjusted by user with admin priviledges.",
+      "lastModifiedDateTime": "1970-01-01T21:21:33.0493575Z",
+      "name": "NGP Windows default policy",
+      "platforms": "windows10",
+      "priorityMetaData": null,
+      "roleScopeTagIds": [
+        "0"
+      ],
+      "settingCount": 27,
+      "technologies": "mdm,microsoftSense",
+      "id": "d7ff6303-7d0b-5438-9f93-88c9a344c7a3",
+      "templateReference": {
+        "templateId": "7f63f742-76b7-5865-8fea-456051bc4e62_1",
+        "templateFamily": "endpointSecurityAntivirus",
+        "templateDisplayName": "person-90c8b282",
+        "templateDisplayVersion": "Version 1"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_endpoint_security_policy",
+      "case": "ok-second",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_endpoint_security_policy--ok-second",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

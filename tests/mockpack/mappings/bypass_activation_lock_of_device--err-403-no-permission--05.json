@@ -1,0 +1,47 @@
+{
+  "name": "bypass_activation_lock_of_device err-403-no-permission step 5",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/507a05db-6466-5486-bcbe-5151ab900e1a/bypassActivationLock"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "767b922f-ecc5-5de9-8efc-b48c1aabdee1",
+      "client-request-id": "767b922f-ecc5-5de9-8efc-b48c1aabdee1"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"Application is not authorized to perform this operation. Application must have one of the following scopes: DeviceManagementManagedDevices.ReadWrite.All - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 767b922f-ecc5-5de9-8efc-b48c1aabdee1 - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('507a05db-6466-5486-bcbe-5151ab900e1a')/microsoft.management.services.api.bypassActivationLock?api-version=2025-07-09\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "767b922f-ecc5-5de9-8efc-b48c1aabdee1",
+          "client-request-id": "767b922f-ecc5-5de9-8efc-b48c1aabdee1"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "bypass_activation_lock_of_device",
+      "case": "err-403-no-permission",
+      "step": 5,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "bypass_activation_lock_of_device--err-403-no-permission",
+  "requiredScenarioState": "step-5",
+  "newScenarioState": "step-6"
+}

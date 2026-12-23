@@ -1,0 +1,133 @@
+{
+  "name": "get_scratch_group_options ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "startswith(displayName,'SOC Scratch')"
+      },
+      "$select": {
+        "equalTo": "id,displayName"
+      },
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "2c51ebd1-6a59-5b11-9c41-846d251b31c7",
+      "client-request-id": "2c51ebd1-6a59-5b11-9c41-846d251b31c7",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups(id,displayName)",
+      "value": [
+        {
+          "id": "faa7b913-618f-5924-b96f-2941e5d36e3b",
+          "displayName": "person-b08d1764"
+        },
+        {
+          "id": "7d3601fb-6a0b-5dc2-a2da-1c75bd89e46c",
+          "displayName": "person-631cfefd"
+        },
+        {
+          "id": "7e2eaeba-cc7d-5dbe-a5e6-3759c5641690",
+          "displayName": "person-c7c1e470"
+        },
+        {
+          "id": "1ec373eb-83cf-5fb8-9e60-e77a77afd5ed",
+          "displayName": "person-2b6d9cef"
+        },
+        {
+          "id": "38b62b3c-48b2-5405-bcad-5b3700efbaab",
+          "displayName": "person-a732729f"
+        },
+        {
+          "id": "12e37fc2-59e3-5c1d-bf7a-fff96cce2be6",
+          "displayName": "person-93b9dbeb"
+        },
+        {
+          "id": "9757ce4d-bd32-53c9-8fb9-3f3dce82afd7",
+          "displayName": "person-44e286af"
+        },
+        {
+          "id": "707636e6-e1c5-538a-b49d-fc70505f194e",
+          "displayName": "person-1cb19dd5"
+        },
+        {
+          "id": "6773cca9-86b4-530f-b54f-9ac3c9b8ae19",
+          "displayName": "person-bfe5e406"
+        },
+        {
+          "id": "194e8b6c-31d5-54fe-b7d8-ae1a137cd7fd",
+          "displayName": "person-436daf2a"
+        },
+        {
+          "id": "4705e0be-38cb-528d-aa16-11aed5f14eb5",
+          "displayName": "person-68633248"
+        },
+        {
+          "id": "ac05e7e6-ef35-5284-a058-7a78306b4e16",
+          "displayName": "SOC Scratch Block IP"
+        },
+        {
+          "id": "0f4f5397-75dd-53ed-98b3-8755423162d1",
+          "displayName": "person-d66364ad"
+        },
+        {
+          "id": "badab51f-334c-5c03-9e21-93cd9fbf1b6f",
+          "displayName": "person-eed8a924"
+        },
+        {
+          "id": "5f34fdd3-e7fa-55ed-9536-a8b1a3532ec5",
+          "displayName": "person-99b63faf"
+        },
+        {
+          "id": "e406425a-3ab7-566e-9ddb-8292c50be458",
+          "displayName": "person-eb5747bc"
+        },
+        {
+          "id": "7d7c236f-f32f-55fa-968e-1cacc8675088",
+          "displayName": "person-46210f93"
+        },
+        {
+          "id": "456b7b87-a8c9-5d38-a97f-305d4ec05d44",
+          "displayName": "person-922f504b"
+        },
+        {
+          "id": "735b2e0b-2eb3-5088-97ee-0257ce57cae4",
+          "displayName": "person-1ae6bc56"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_scratch_group_options",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "startswith(displayName,'SOC Scratch')",
+          "$select": "id,displayName",
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_scratch_group_options--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

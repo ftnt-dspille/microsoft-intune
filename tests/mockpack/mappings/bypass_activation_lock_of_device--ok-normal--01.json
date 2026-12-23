@@ -1,0 +1,35 @@
+{
+  "name": "bypass_activation_lock_of_device ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/507a05db-6466-5486-bcbe-5151ab900e1a/bypassActivationLock"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "eb014599-30bb-50c4-b2ab-d8657a6e7d94",
+      "client-request-id": "eb014599-30bb-50c4-b2ab-d8657a6e7d94"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "bypass_activation_lock_of_device",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "bypass_activation_lock_of_device--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

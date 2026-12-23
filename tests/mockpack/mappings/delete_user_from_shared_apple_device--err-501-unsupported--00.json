@@ -1,0 +1,42 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/__local/delete_user_from_shared_apple_device/err-501-unsupported"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_user_from_shared_apple_device",
+      "case": "err-501-unsupported",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "local": {
+        "reason": "the case ends inside the connector"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "managedDeviceId": "68b71aa6-a84b-510e-927a-d496e8360dd2"
+        },
+        "variant": "501",
+        "data_class": "tenant",
+        "note": "The vendor refuses this action for the lab Windows VM.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Invalid input: userPrincipalName: Field required"
+        }
+      }
+    }
+  }
+}

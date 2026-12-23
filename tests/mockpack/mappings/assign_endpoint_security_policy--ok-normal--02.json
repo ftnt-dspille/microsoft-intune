@@ -1,0 +1,50 @@
+{
+  "name": "assign_endpoint_security_policy ok-normal step 2",
+  "priority": 4,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups/ac05e7e6-ef35-5284-a058-7a78306b4e16",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName,securityEnabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "50d94b87-e5c8-5acf-b602-17616a10b923",
+      "client-request-id": "50d94b87-e5c8-5acf-b602-17616a10b923",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups(id,displayName,securityEnabled)/$entity",
+      "id": "ac05e7e6-ef35-5284-a058-7a78306b4e16",
+      "displayName": "SOC Scratch Block IP",
+      "securityEnabled": true
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "assign_endpoint_security_policy",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName,securityEnabled"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "assign_endpoint_security_policy--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

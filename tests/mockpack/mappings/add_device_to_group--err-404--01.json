@@ -1,0 +1,54 @@
+{
+  "name": "add_device_to_group err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups/507a05db-6466-5486-bcbe-5151ab900e1a",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName,securityEnabled"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "20209b2c-e0f1-58a5-b5dd-db55788f508f",
+      "client-request-id": "20209b2c-e0f1-58a5-b5dd-db55788f508f"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Request_ResourceNotFound",
+        "message": "Resource '507a05db-6466-5486-bcbe-5151ab900e1a' does not exist or one of its queried reference-property objects are not present.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "20209b2c-e0f1-58a5-b5dd-db55788f508f",
+          "client-request-id": "20209b2c-e0f1-58a5-b5dd-db55788f508f"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_device_to_group",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName,securityEnabled"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "add_device_to_group--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

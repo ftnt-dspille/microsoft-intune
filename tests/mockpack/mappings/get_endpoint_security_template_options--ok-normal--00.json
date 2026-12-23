@@ -1,0 +1,115 @@
+{
+  "name": "get_endpoint_security_template_options ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "67179389-4f44-5134-8aa4-03189ed82527"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_endpoint_security_template_options",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "Account Protection [056d6c08-d77b-5474-9ba6-f08204988e5b_1]",
+          "Advanced Security Baseline for HoloLens 2 [4bdf03cb-2d16-50b5-b68e-83a6addd59bd_1]",
+          "App and Browser Isolation(ConfigMgr) [dd878e9c-4aab-51f1-a117-a7ef6d21f401_1]",
+          "App and Browser Isolation [dd421a13-fdb8-5d03-94b3-2ca5e3c4fc90_1]",
+          "App Control for Business [ce3eddd0-3fe4-5f04-9cdc-5eb201915750_1]",
+          "App Control for Business [e508899f-ff7f-5da9-a2a2-008bc9b1d1d0_1]",
+          "Attack Surface Reduction Rules (ConfigMgr) [49ea0661-6a70-5b59-989e-7e68dbd39b7b_1]",
+          "Attack Surface Reduction Rules [c2b02f1b-b3aa-5bfd-8d29-15933003a0ce_1]",
+          "BitLocker [a521787a-325b-5e98-bc6f-356881445dc4_1]",
+          "Defender Safe Deployment (Preview) [b3f2779f-2923-54f0-bd6f-aab92aa98311_1]",
+          "Defender Update controls [7bc40aec-3b38-5475-a14e-74f3ca05f5d4_1]",
+          "Delivery Optimization [1e371d36-cb2c-5b6a-9330-f87578c7f88f_1]",
+          "Device Control [15969bc5-cddf-5116-a19a-9a34f180870d_1]",
+          "Device Preparation [033e8661-d9fc-57bf-bde2-d4e61b351123_1]",
+          "Device Preparation [1a51d325-0765-5b48-929f-fde50d4c6682_1]",
+          "Elevation rules policy [a977f7bc-9318-50dd-81b0-518f4fe3f40a_1]",
+          "Elevation settings policy [17dae557-c87e-5a86-aa32-50d6e3c33873_1]",
+          "Elevation system settings policy [3dd4d9c8-e2fd-54f9-9b99-806d413dbf1e_1]",
+          "Endpoint detection and response [133a5950-cf23-5317-8bc2-a791ac27d3fe_1]",
+          "Exploit Protection [7fa109c7-a865-55b7-b5f7-3668d56ddd5c_1]",
+          "Local admin password solution (Windows LAPS) [97fd5f44-4fe6-578a-99df-152d7042cfbb_1]",
+          "Local user group membership [6a3c0b3c-4c6f-5c55-8119-f18b60f7ccf1_1]",
+          "Maintenance windows [4eb4c5e8-8744-5208-bffb-21fede3603bb_1]",
+          "Microsoft Defender AI agent runtime protection [1b537cf7-7c98-51d1-b214-964061fcb455_1]",
+          "Microsoft Defender Antivirus exclusions [a52424eb-b25e-543a-bd7e-4539f72dcaf5_1]",
+          "Microsoft Defender Antivirus [53cf94f3-b5b1-53f7-8dcf-5e6f70e0120b_1]",
+          "Windows Firewall Profile (ConfigMgr) (preview) [4eb0ef0f-2fc2-559f-93a4-c92686324600_1]",
+          "Windows Firewall Rules (ConfigMgr) [929856be-de2e-50ab-bdd5-82ff9751ee09_1]",
+          "Windows Firewall Rules [81f9097f-2cef-5657-b59a-28152e79598b_1]",
+          "Windows Firewall [9f89ca86-6e8b-50b2-93f9-8cf4b06a90b0_1]",
+          "Windows Hyper-V Firewall Rules [e1fd348a-ff0d-5125-8780-6bef37ce6128_1]",
+          "Personal Data Encryption [8a8d085f-dbd5-5a6a-af89-c360dd0e6cdd_1]",
+          "Standard Security Baseline for HoloLens 2 [25d48beb-0346-5f4b-9021-5ef92515b257_1]",
+          "Win365 Device Preparation [c4221e32-afc2-5a11-80d1-ec13a404663d_1]",
+          "Windows operating system recovery [74c4bb41-4084-5592-a489-f92c42743692_1]",
+          "Windows Security Experience [79d9f1ce-e3a1-5ada-b4eb-7fee32e73a91_1]",
+          "CIS Microsoft Intune for Windows 11 Benchmark (Audit Only) (Preview) [f15a02fb-56ab-51df-95ee-28184eb5061e_1]",
+          "Microsoft Windows 11 Security Technical Implementation Guide (Audit Only) [df5d8154-d288-52a1-a93c-575f8c6f6d81_1]",
+          "Microsoft Windows 11 Security Technical Implementation Guide (Audit Only) [df5d8154-d288-52a1-a93c-575f8c6f6d81_3]",
+          "Microsoft 365 Apps for Enterprise Security Baseline [eddebfe2-f8e5-5afa-badc-ef5d4bb0648a_1]",
+          "Microsoft 365 Apps for Enterprise Security Baseline [eddebfe2-f8e5-5afa-badc-ef5d4bb0648a_2]",
+          "Microsoft 365 Apps for Enterprise Security Baseline [eddebfe2-f8e5-5afa-badc-ef5d4bb0648a_3]",
+          "Microsoft Defender for Endpoint Security Baseline [19eeabae-d784-5c01-8dbe-55950e72d96e_1]",
+          "Microsoft Defender for Endpoint Security Baseline [19eeabae-d784-5c01-8dbe-55950e72d96e_3]",
+          "Security Baseline for Microsoft Edge [2a118657-ee6e-5fe4-a784-7d06c8765f20_1]",
+          "Security Baseline for Microsoft Edge [2a118657-ee6e-5fe4-a784-7d06c8765f20_2]",
+          "Security Baseline for Microsoft Edge [2a118657-ee6e-5fe4-a784-7d06c8765f20_3]",
+          "Security Baseline for Microsoft Edge [2a118657-ee6e-5fe4-a784-7d06c8765f20_4]",
+          "Windows 365 Security Baseline [6e1d87d3-a230-51fd-a89f-ffbaaf2fa785_1]",
+          "Windows 365 Security Baseline [6e1d87d3-a230-51fd-a89f-ffbaaf2fa785_3]"
+        ],
+        "error": null,
+        "result_truncated": [
+          {
+            "path": "$",
+            "kept": 50,
+            "total": 57
+          }
+        ]
+      }
+    }
+  },
+  "scenarioName": "get_endpoint_security_template_options--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

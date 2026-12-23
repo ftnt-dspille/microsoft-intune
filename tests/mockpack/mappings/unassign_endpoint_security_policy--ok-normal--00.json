@@ -1,0 +1,66 @@
+{
+  "name": "unassign_endpoint_security_policy ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "b3080e19-ca95-56f2-9258-732d6e796749"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "unassign_endpoint_security_policy",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "policyId": "8d138a8a-41d2-5a53-9436-964b7fe022dd",
+          "groupId": "ac05e7e6-ef35-5284-a058-7a78306b4e16"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "policyId": "8d138a8a-41d2-5a53-9436-964b7fe022dd",
+          "name": "SOC Scratch mockpack policy c83ade",
+          "action": "unassign",
+          "accepted": true,
+          "assignedGroupIds": []
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "unassign_endpoint_security_policy--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

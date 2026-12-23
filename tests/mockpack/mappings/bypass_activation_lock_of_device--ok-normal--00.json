@@ -1,0 +1,64 @@
+{
+  "name": "bypass_activation_lock_of_device ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "b7a0a58b-8565-5f54-9c20-b3fc32e10220"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "bypass_activation_lock_of_device",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Graph accepts this action (204) even for an id that is not enrolled; the connector reports accepted.",
+        "result": {
+          "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a",
+          "action": "bypass_activation_lock_of_device",
+          "http_status": 204,
+          "accepted": true
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "bypass_activation_lock_of_device--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

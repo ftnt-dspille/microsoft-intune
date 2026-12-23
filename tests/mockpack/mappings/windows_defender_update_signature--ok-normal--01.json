@@ -1,0 +1,35 @@
+{
+  "name": "windows_defender_update_signature ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/68b71aa6-a84b-510e-927a-d496e8360dd2/windowsDefenderUpdateSignatures"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "b8e24e56-0eef-5b6a-ba00-b3fc4ac8739b",
+      "client-request-id": "b8e24e56-0eef-5b6a-ba00-b3fc4ac8739b"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "windows_defender_update_signature",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "windows_defender_update_signature--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

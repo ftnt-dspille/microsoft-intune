@@ -1,0 +1,163 @@
+{
+  "name": "list_endpoint_security_policies ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "a478e45c-7c17-5c1f-b1c1-c63f11720226"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_endpoint_security_policies",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "top": 10
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "value": [
+            {
+              "id": "7cd8103a-d2d5-558f-9487-771c1b329bd2",
+              "name": "Firewall Windows default policy",
+              "description": "Default policy sets settings for all endpoints that are not governed by any other policy, ensuring that all your clients are managed as soon as MDE is deployed. The default policy is based on a set of pre-configured recommended settings and can be adjusted by user with admin priviledges.",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 3,
+              "templateDisplayName": "person-86d00de3",
+              "templateFamily": "endpointSecurityFirewall"
+            },
+            {
+              "id": "8b796270-f841-5079-a7b4-d8c6fabcd9b2",
+              "name": "NGP Windows default policy",
+              "description": "Default policy sets settings for all endpoints that are not governed by any other policy, ensuring that all your clients are managed as soon as MDE is deployed. The default policy is based on a set of pre-configured recommended settings and can be adjusted by user with admin priviledges.",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 27,
+              "templateDisplayName": "person-90c8b282",
+              "templateFamily": "endpointSecurityAntivirus"
+            },
+            {
+              "id": "e8c1755e-6de7-53be-98fc-f15171378d89",
+              "name": "SOC Scratch Block 198.51.100.59",
+              "description": "Scratch firewall rule (playbook)",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 1,
+              "templateDisplayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall"
+            },
+            {
+              "id": "07845853-30c2-5166-ab31-4b109eccd20e",
+              "name": "SOC Scratch Block 198.51.100.59",
+              "description": "Scratch firewall rule (playbook)",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 1,
+              "templateDisplayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall"
+            },
+            {
+              "id": "ccde935f-469d-5d0a-a3d1-71744a582239",
+              "name": "SOC Scratch Block 198.51.100.59",
+              "description": "Scratch firewall rule (playbook)",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 1,
+              "templateDisplayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall"
+            },
+            {
+              "id": "524eacbc-c7e5-51f0-99f2-b08257d69e34",
+              "name": "SOC Scratch Block 198.51.100.59",
+              "description": "Scratch firewall rule (playbook)",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 1,
+              "templateDisplayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall"
+            },
+            {
+              "id": "5df6f78e-747a-5fb7-9386-0e280f0b72ff",
+              "name": "SOC Scratch Block 198.51.100.59",
+              "description": "Scratch firewall rule (playbook)",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 1,
+              "templateDisplayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall"
+            },
+            {
+              "id": "a4ae5ddb-1c8e-5c19-9593-0bfb34f125a8",
+              "name": "SOC Scratch Block 198.51.100.59",
+              "description": "Scratch firewall rule (playbook)",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 1,
+              "templateDisplayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall"
+            },
+            {
+              "id": "3ad3a589-c0bd-5d23-b25c-dec9d5839973",
+              "name": "SOC Scratch Block 198.51.100.59",
+              "description": "Scratch firewall rule (playbook)",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 1,
+              "templateDisplayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall"
+            },
+            {
+              "id": "4f1cd387-2c6d-5dc1-a186-1c3f3ed203d4",
+              "name": "SOC Scratch Block 198.51.100.59",
+              "description": "Scratch firewall rule (playbook)",
+              "platforms": "windows10",
+              "technologies": "mdm,microsoftSense",
+              "settingCount": 1,
+              "templateDisplayName": "person-085b665d",
+              "templateFamily": "endpointSecurityFirewall"
+            }
+          ],
+          "count": 10
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_endpoint_security_policies--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

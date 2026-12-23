@@ -1,0 +1,47 @@
+{
+  "name": "get_managed_device_details err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/507a05db-6466-5486-bcbe-5151ab900e1a"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "1d03e30d-8469-5eb5-8c65-504dd2acbc7b",
+      "client-request-id": "1d03e30d-8469-5eb5-8c65-504dd2acbc7b"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 1d03e30d-8469-5eb5-8c65-504dd2acbc7b - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('507a05db-6466-5486-bcbe-5151ab900e1a')?api-version=2025-07-09\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "1d03e30d-8469-5eb5-8c65-504dd2acbc7b",
+          "client-request-id": "1d03e30d-8469-5eb5-8c65-504dd2acbc7b"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_managed_device_details",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_managed_device_details--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

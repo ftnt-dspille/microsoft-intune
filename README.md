@@ -111,3 +111,5 @@ The wizard is installed with its schedule disabled; `make ingestion` never enabl
   watermark. Needs an MDM-enrolled device that accepts the sync action (the Server refuses it). C1 to C4
   must all pass; the evidence JSON is written under `scratch/` (gitignored).
 
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

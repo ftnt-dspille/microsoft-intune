@@ -1,0 +1,35 @@
+{
+  "name": "remote_lock_of_device ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/507a05db-6466-5486-bcbe-5151ab900e1a/remoteLock"
+  },
+  "response": {
+    "status": 204,
+    "headers": {}
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "remote_lock_of_device",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "step": 0,
+      "case": "ok-normal",
+      "kind": "success",
+      "provenance": "derived",
+      "case_meta": {
+        "variant": "normal",
+        "note": "DERIVED success mock. The request shape comes from a recorded refusal of the same operation; the success response is written from the vendor docs because the test tenant could not produce it (no licence, role or throwaway object).",
+        "result": null,
+        "error": null
+      }
+    }
+  }
+}

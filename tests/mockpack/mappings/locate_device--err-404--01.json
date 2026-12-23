@@ -1,0 +1,47 @@
+{
+  "name": "locate_device err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/507a05db-6466-5486-bcbe-5151ab900e1a/locateDevice"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "e11d1e40-06e8-5fc0-92b3-3a68517c778a",
+      "client-request-id": "e11d1e40-06e8-5fc0-92b3-3a68517c778a"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: e11d1e40-06e8-5fc0-92b3-3a68517c778a - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('507a05db-6466-5486-bcbe-5151ab900e1a')/microsoft.management.services.api.locateDevice?api-version=2025-07-09\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "e11d1e40-06e8-5fc0-92b3-3a68517c778a",
+          "client-request-id": "e11d1e40-06e8-5fc0-92b3-3a68517c778a"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "locate_device",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "locate_device--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

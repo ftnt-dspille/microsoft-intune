@@ -1,0 +1,35 @@
+{
+  "name": "remove_device_from_group ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/groups/ac05e7e6-ef35-5284-a058-7a78306b4e16/members/ID65f8b51413bda7/$ref"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "98994aa9-4d5c-5c04-ba3d-54fe2c8cd13e",
+      "client-request-id": "98994aa9-4d5c-5c04-ba3d-54fe2c8cd13e"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "remove_device_from_group",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "remove_device_from_group--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "get_endpoint_security_policy ok-second step 3",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/beta/deviceManagement/configurationPolicies/d7ff6303-7d0b-5438-9f93-88c9a344c7a3/assignments"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "d78148b0-8e13-5bc6-9993-dce368af05d3",
+      "client-request-id": "d78148b0-8e13-5bc6-9993-dce368af05d3",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/configurationPolicies('d7ff6303-7d0b-5438-9f93-88c9a344c7a3')/assignments",
+      "value": [
+        {
+          "id": "d7ff6303-7d0b-5438-9f93-88c9a344c7a3_dba5d531-48c9-5d02-bc2f-8e2ab8de9078",
+          "source": "direct",
+          "sourceId": "d7ff6303-7d0b-5438-9f93-88c9a344c7a3",
+          "target": {
+            "@odata.type": "#microsoft.graph.allDevicesAssignmentTarget",
+            "deviceAndAppManagementAssignmentFilterId": null,
+            "deviceAndAppManagementAssignmentFilterType": "none"
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_endpoint_security_policy",
+      "case": "ok-second",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_endpoint_security_policy--ok-second",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

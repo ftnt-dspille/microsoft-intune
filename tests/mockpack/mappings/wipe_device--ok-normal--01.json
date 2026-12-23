@@ -1,0 +1,35 @@
+{
+  "name": "wipe_device ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/68b71aa6-a84b-510e-927a-d496e8360dd2/wipe"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "d24d4351-6013-5433-860b-240acbc2d114",
+      "client-request-id": "d24d4351-6013-5433-860b-240acbc2d114"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "wipe_device",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "wipe_device--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

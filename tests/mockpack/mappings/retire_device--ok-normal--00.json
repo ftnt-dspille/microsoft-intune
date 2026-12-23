@@ -1,0 +1,64 @@
+{
+  "name": "retire_device ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "57b3e4b8-03ad-5cd6-ad41-326fa9c1b761"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "retire_device",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "managedDeviceId": "ac8cff4e-d61b-5186-a418-97c7b12e5f69"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "An enrolled lab Windows VM, acted on in the lab tenant.",
+        "result": {
+          "managedDeviceId": "ac8cff4e-d61b-5186-a418-97c7b12e5f69",
+          "action": "retire_device",
+          "http_status": 204,
+          "accepted": true
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "retire_device--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

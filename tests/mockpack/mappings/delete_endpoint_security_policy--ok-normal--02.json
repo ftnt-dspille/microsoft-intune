@@ -1,0 +1,35 @@
+{
+  "name": "delete_endpoint_security_policy ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/beta/deviceManagement/configurationPolicies/ID36273590ac312b"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "request-id": "6d73677d-ce38-5c80-85fd-e5601c96db8f",
+      "client-request-id": "6d73677d-ce38-5c80-85fd-e5601c96db8f"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_endpoint_security_policy",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "delete_endpoint_security_policy--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

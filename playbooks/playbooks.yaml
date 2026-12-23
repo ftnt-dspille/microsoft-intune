@@ -13,7 +13,7 @@
 #
 # connectors: microsoft-intune-v2 (config: default configuration)
 
-collection: Sample - Microsoft Intune (v2) - 2.1.6
+collection: Sample - Microsoft Intune (v2) - 2.1.7
 description: >-
   Use cases for the Microsoft Intune connector (2.0.0, Microsoft Graph,
   application permissions): an inventory check that reports when no devices are

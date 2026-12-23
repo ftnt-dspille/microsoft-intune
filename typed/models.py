@@ -7,7 +7,7 @@ field added later does not break playbooks.
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, RootModel, field_validator
 
@@ -98,10 +98,40 @@ class ActionResult(_Out):
     accepted: bool
 
 
+def _action_out(name: str):
+    """The output model of one device action: ActionResult with the action name fixed, so a result that names
+    another action fails validation. Graph answers these POSTs with 204 and no body; the connector reports the
+    status it saw."""
+    return type(_camel(name) + "Out", (ActionResult,), {"__annotations__": {"action": Literal[name]}, "action": name})
+
+
+def _camel(name: str) -> str:
+    return "".join(part.capitalize() for part in name.split("_"))
+
+
 class ExecuteApiRequestOut(_Out):
     status_code: int
     body: Any
 
+
+RetireDeviceOut = _action_out("retire_device")
+WipeDeviceOut = _action_out("wipe_device")
+ResetPasscodeOfDeviceOut = _action_out("reset_passcode_of_device")
+RemoteLockOfDeviceOut = _action_out("remote_lock_of_device")
+RequestRemoteAssistanceOfDeviceOut = _action_out("request_remote_assistance_of_device")
+DisableLostModeOfDeviceOut = _action_out("disable_lost_mode_of_device")
+LocateDeviceOut = _action_out("locate_device")
+BypassActivationLockOfDeviceOut = _action_out("bypass_activation_lock_of_device")
+RebootDeviceOut = _action_out("reboot_device")
+ShutdownDeviceOut = _action_out("shutdown_device")
+RecoverPasscodeOfDeviceOut = _action_out("recover_passcode_of_device")
+CleanWindowsDeviceOut = _action_out("clean_windows_device")
+LogoutSharedAppleDeviceActiveUserOut = _action_out("logout_shared_apple_device_active_user")
+DeleteUserFromSharedAppleDeviceOut = _action_out("delete_user_from_shared_apple_device")
+SyncDeviceOut = _action_out("sync_device")
+WindowsDefenderScanOut = _action_out("windows_defender_scan")
+WindowsDefenderUpdateSignatureOut = _action_out("windows_defender_update_signature")
+UpdateWindowsDeviceAccountOut = _action_out("update_windows_device_account")
 
 ACTION_INPUTS = {
     "retire_device": ManagedDeviceIn,
@@ -129,9 +159,25 @@ OPERATION_MODELS = {
     "list_managed_devices": (EmptyIn, ManagedDeviceList),
     "get_managed_device_details": (ManagedDeviceIn, ManagedDevice),
     "execute_api_request": (ExecuteApiRequestIn, ExecuteApiRequestOut),
+    "retire_device": (ACTION_INPUTS["retire_device"], RetireDeviceOut),
+    "wipe_device": (ACTION_INPUTS["wipe_device"], WipeDeviceOut),
+    "reset_passcode_of_device": (ACTION_INPUTS["reset_passcode_of_device"], ResetPasscodeOfDeviceOut),
+    "remote_lock_of_device": (ACTION_INPUTS["remote_lock_of_device"], RemoteLockOfDeviceOut),
+    "request_remote_assistance_of_device": (ACTION_INPUTS["request_remote_assistance_of_device"], RequestRemoteAssistanceOfDeviceOut),
+    "disable_lost_mode_of_device": (ACTION_INPUTS["disable_lost_mode_of_device"], DisableLostModeOfDeviceOut),
+    "locate_device": (ACTION_INPUTS["locate_device"], LocateDeviceOut),
+    "bypass_activation_lock_of_device": (ACTION_INPUTS["bypass_activation_lock_of_device"], BypassActivationLockOfDeviceOut),
+    "reboot_device": (ACTION_INPUTS["reboot_device"], RebootDeviceOut),
+    "shutdown_device": (ACTION_INPUTS["shutdown_device"], ShutdownDeviceOut),
+    "recover_passcode_of_device": (ACTION_INPUTS["recover_passcode_of_device"], RecoverPasscodeOfDeviceOut),
+    "clean_windows_device": (ACTION_INPUTS["clean_windows_device"], CleanWindowsDeviceOut),
+    "logout_shared_apple_device_active_user": (ACTION_INPUTS["logout_shared_apple_device_active_user"], LogoutSharedAppleDeviceActiveUserOut),
+    "delete_user_from_shared_apple_device": (ACTION_INPUTS["delete_user_from_shared_apple_device"], DeleteUserFromSharedAppleDeviceOut),
+    "sync_device": (ACTION_INPUTS["sync_device"], SyncDeviceOut),
+    "windows_defender_scan": (ACTION_INPUTS["windows_defender_scan"], WindowsDefenderScanOut),
+    "windows_defender_update_signature": (ACTION_INPUTS["windows_defender_update_signature"], WindowsDefenderUpdateSignatureOut),
+    "update_windows_device_account": (ACTION_INPUTS["update_windows_device_account"], UpdateWindowsDeviceAccountOut),
 }
-for _op, _in in ACTION_INPUTS.items():
-    OPERATION_MODELS[_op] = (_in, ActionResult)
 
 # Endpoint-security policies, scratch groups and membership (policy_models.py).
 from .policy_models import OPERATION_MODELS as _POLICY_OPERATION_MODELS  # noqa: E402

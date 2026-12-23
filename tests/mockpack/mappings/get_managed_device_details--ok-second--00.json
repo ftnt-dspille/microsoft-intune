@@ -1,0 +1,117 @@
+{
+  "name": "get_managed_device_details ok-second step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "b58282ca-7b89-5c12-8b63-f9c4aad9b783"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_managed_device_details",
+      "case": "ok-second",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "managedDeviceId": "ac8cff4e-d61b-5186-a418-97c7b12e5f69"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Second recorded device (WIN-EXAMPLE-01) so device detail shapes exist for more than one id.",
+        "result": {
+          "id": "ac8cff4e-d61b-5186-a418-97c7b12e5f69",
+          "deviceName": "WIN-EXAMPLE-01",
+          "userPrincipalName": null,
+          "operatingSystem": "Windows",
+          "osVersion": "10.0.20348.5622",
+          "complianceState": "unknown",
+          "managedDeviceOwnerType": "unknown",
+          "azureADDeviceId": "ac8cff4e-d61b-5186-a418-97c7b12e5f69",
+          "serialNumber": null,
+          "enrolledDateTime": "1970-01-01T20:11:21.6366492Z",
+          "lastSyncDateTime": "1970-01-01T22:45:07.2385559Z",
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#deviceManagement/managedDevices/$entity",
+          "userId": "00000000-0000-0000-0000-000000000000",
+          "managementState": "retirePending",
+          "jailBroken": "Unknown",
+          "managementAgent": "msSense",
+          "easActivated": false,
+          "easDeviceId": null,
+          "easActivationDateTime": "1970-01-01T00:00:00Z",
+          "azureADRegistered": null,
+          "deviceEnrollmentType": "unknown",
+          "activationLockBypassCode": null,
+          "emailAddress": null,
+          "deviceRegistrationState": "registered",
+          "deviceCategoryDisplayName": "",
+          "isSupervised": false,
+          "exchangeLastSuccessfulSyncDateTime": "1970-01-01T00:00:00Z",
+          "exchangeAccessState": "none",
+          "exchangeAccessStateReason": "none",
+          "remoteAssistanceSessionUrl": "",
+          "remoteAssistanceSessionErrorDetails": "",
+          "isEncrypted": false,
+          "model": "Standard PC (Q35 + ICH9, 2009)",
+          "manufacturer": "QEMU",
+          "imei": null,
+          "complianceGracePeriodExpirationDateTime": "1970-01-01T00:00:00Z",
+          "phoneNumber": null,
+          "androidSecurityPatchLevel": null,
+          "userDisplayName": null,
+          "configurationManagerClientEnabledFeatures": null,
+          "wiFiMacAddress": null,
+          "deviceHealthAttestationState": null,
+          "subscriberCarrier": null,
+          "meid": null,
+          "totalStorageSpaceInBytes": 0,
+          "freeStorageSpaceInBytes": 0,
+          "managedDeviceName": "WIN-EXAMPLE-01",
+          "partnerReportedThreatState": "unknown",
+          "requireUserEnrollmentApproval": null,
+          "managementCertificateExpirationDate": "1970-01-01T00:00:00Z",
+          "iccid": "",
+          "udid": "",
+          "notes": null,
+          "ethernetMacAddress": null,
+          "physicalMemoryInBytes": 0,
+          "enrollmentProfileName": "",
+          "deviceActionResults": []
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_managed_device_details--ok-second",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

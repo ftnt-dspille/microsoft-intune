@@ -1,0 +1,96 @@
+{
+  "name": "get_managed_device_details ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/25e526b2-324c-59e0-b14f-15e2e01884d6"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "06f8ceeb-d3e3-5dbd-ac27-638b75562cdf",
+      "client-request-id": "06f8ceeb-d3e3-5dbd-ac27-638b75562cdf",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#deviceManagement/managedDevices/$entity",
+      "id": "25e526b2-324c-59e0-b14f-15e2e01884d6",
+      "userId": "aa086e6c-38fa-5554-9b84-ad487a4deeb6",
+      "deviceName": "WIN11",
+      "managedDeviceOwnerType": "personal",
+      "managementState": "managed",
+      "enrolledDateTime": "1970-01-01T16:32:58.1515747Z",
+      "lastSyncDateTime": "1970-01-01T17:21:23.3684791Z",
+      "operatingSystem": "Windows",
+      "complianceState": "compliant",
+      "jailBroken": "Unknown",
+      "managementAgent": "mdm",
+      "osVersion": "10.0.26100.1742",
+      "easActivated": false,
+      "easDeviceId": null,
+      "easActivationDateTime": "1970-01-01T00:00:00Z",
+      "azureADRegistered": null,
+      "deviceEnrollmentType": "userEnrollment",
+      "activationLockBypassCode": null,
+      "emailAddress": "user-5c23d7ce@example.com",
+      "azureADDeviceId": "25e526b2-324c-59e0-b14f-15e2e01884d6",
+      "deviceRegistrationState": "registered",
+      "deviceCategoryDisplayName": "",
+      "isSupervised": false,
+      "exchangeLastSuccessfulSyncDateTime": "1970-01-01T00:00:00Z",
+      "exchangeAccessState": "none",
+      "exchangeAccessStateReason": "none",
+      "remoteAssistanceSessionUrl": "",
+      "remoteAssistanceSessionErrorDetails": "",
+      "isEncrypted": false,
+      "userPrincipalName": "user-5c23d7ce@example.com",
+      "model": "Standard PC (Q35 + ICH9, 2009)",
+      "manufacturer": "QEMU",
+      "imei": null,
+      "complianceGracePeriodExpirationDateTime": "1970-01-01T23:59:59.9999999Z",
+      "serialNumber": null,
+      "phoneNumber": null,
+      "androidSecurityPatchLevel": null,
+      "userDisplayName": "person-4f5d6e0a",
+      "configurationManagerClientEnabledFeatures": null,
+      "wiFiMacAddress": null,
+      "deviceHealthAttestationState": null,
+      "subscriberCarrier": "",
+      "meid": null,
+      "totalStorageSpaceInBytes": 68427972608,
+      "freeStorageSpaceInBytes": 50524585984,
+      "managedDeviceName": "example_Windows_12/5/2026_4:32 PM",
+      "partnerReportedThreatState": "unknown",
+      "requireUserEnrollmentApproval": null,
+      "managementCertificateExpirationDate": "1970-01-01T12:16:45Z",
+      "iccid": "",
+      "udid": "",
+      "notes": null,
+      "ethernetMacAddress": "02090F000C01",
+      "physicalMemoryInBytes": 0,
+      "enrollmentProfileName": "",
+      "deviceActionResults": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_managed_device_details",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_managed_device_details--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

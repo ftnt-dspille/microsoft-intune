@@ -1,0 +1,75 @@
+{
+  "name": "list_endpoint_security_policies ok-normal step 3",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/beta/deviceManagement/configurationPolicies",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "10"
+      },
+      "$skiptoken": {
+        "equalTo": "%5Bcosmosdb%5D%5B%7B%22compositeToken%22%3A%7B%22token%22%3Anull%2C%22range%22%3A%7B%22min%22%3A%222D6D2C63FA69D95FAED1363B583C343A%22%2C%22max%22%3A%2231624565E9BEE03043CF9F9A6AEFC242%22%7D%7D%2C%22resumeValues%22%3A%5B%22soc%20scratch%20mockpack%20policy3%22%5D%2C%22rid%22%3A%222U1kAOQh%2Bt71UkAAAACABw%3D%3D%22%2C%22skipCount%22%3A1%7D%5D"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "98db1344-74e3-598f-8a82-6d9e3fac4e48",
+      "client-request-id": "98db1344-74e3-598f-8a82-6d9e3fac4e48",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/configurationPolicies",
+      "@odata.count": 1,
+      "value": [
+        {
+          "createdDateTime": "1970-01-01T18:46:26.9504968Z",
+          "creationSource": null,
+          "description": "Seeded scratch policy for the live test",
+          "lastModifiedDateTime": "1970-01-01T18:46:26.9504968Z",
+          "name": "SOC Scratch Sweep Seed Firewall",
+          "platforms": "windows10",
+          "priorityMetaData": null,
+          "roleScopeTagIds": [
+            "0"
+          ],
+          "settingCount": 1,
+          "technologies": "mdm,microsoftSense",
+          "id": "bec9e3fc-1e27-5a53-b9c5-5d604c392939",
+          "templateReference": {
+            "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+            "templateFamily": "endpointSecurityFirewall",
+            "templateDisplayName": "person-085b665d",
+            "templateDisplayVersion": "Version 1"
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_endpoint_security_policies",
+      "case": "ok-normal",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "10",
+          "$skiptoken": "%5Bcosmosdb%5D%5B%7B%22compositeToken%22%3A%7B%22token%22%3Anull%2C%22range%22%3A%7B%22min%22%3A%222D6D2C63FA69D95FAED1363B583C343A%22%2C%22max%22%3A%2231624565E9BEE03043CF9F9A6AEFC242%22%7D%7D%2C%22resumeValues%22%3A%5B%22soc%20scratch%20mockpack%20policy3%22%5D%2C%22rid%22%3A%222U1kAOQh%2Bt71UkAAAACABw%3D%3D%22%2C%22skipCount%22%3A1%7D%5D"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_endpoint_security_policies--ok-normal",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

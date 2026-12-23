@@ -1,0 +1,47 @@
+{
+  "name": "request_remote_assistance_of_device err-403-unsupported step 5",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/68b71aa6-a84b-510e-927a-d496e8360dd2/requestRemoteAssistance"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "ab7d0687-b1c7-53c5-b7e2-6832b04f9dc2",
+      "client-request-id": "ab7d0687-b1c7-53c5-b7e2-6832b04f9dc2"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: ab7d0687-b1c7-53c5-b7e2-6832b04f9dc2 - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('68b71aa6-a84b-510e-927a-d496e8360dd2')/microsoft.management.services.api.requestRemoteAssistance?api-version=2025-07-09\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "ab7d0687-b1c7-53c5-b7e2-6832b04f9dc2",
+          "client-request-id": "ab7d0687-b1c7-53c5-b7e2-6832b04f9dc2"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "request_remote_assistance_of_device",
+      "case": "err-403-unsupported",
+      "step": 5,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "request_remote_assistance_of_device--err-403-unsupported",
+  "requiredScenarioState": "step-5",
+  "newScenarioState": "step-6"
+}

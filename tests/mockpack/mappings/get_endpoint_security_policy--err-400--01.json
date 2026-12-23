@@ -1,0 +1,47 @@
+{
+  "name": "get_endpoint_security_policy err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/beta/deviceManagement/configurationPolicies/507a05db-6466-5486-bcbe-5151ab900e1a"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "595e8b6d-8e3a-5441-8fec-564ffc703cd4",
+      "client-request-id": "595e8b6d-8e3a-5441-8fec-564ffc703cd4"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 595e8b6d-8e3a-5441-8fec-564ffc703cd4 - Url: https://proxy.msua08.manage.microsoft.com/DeviceConfigV2/DCV2GraphService/b170f088-9785-52bc-b8f6-41e605e5fba1/deviceManagement/configurationPolicies('507a05db-6466-5486-bcbe-5151ab900e1a')?api-version=5026-09-11&$select=createdDateTime%2ccreationSource%2cdescription%2clastModifiedDateTime%2cname%2cplatforms%2cpriorityMetaData%2croleScopeTagIds%2csettingCount%2ctechnologies%2ctemplateReference%2cid\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "595e8b6d-8e3a-5441-8fec-564ffc703cd4",
+          "client-request-id": "595e8b6d-8e3a-5441-8fec-564ffc703cd4"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_endpoint_security_policy",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_endpoint_security_policy--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

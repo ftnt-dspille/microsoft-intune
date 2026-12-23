@@ -1,0 +1,58 @@
+{
+  "name": "get_managed_device_options err-403-no-permission step 7",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/deviceManagement/managedDevices",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,deviceName"
+      },
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "0856d90b-a157-599a-a062-0bab64b04223",
+      "client-request-id": "0856d90b-a157-599a-a062-0bab64b04223"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"Application is not authorized to perform this operation. Application must have one of the following scopes: DeviceManagementManagedDevices.Read.All, DeviceManagementManagedDevices.ReadWrite.All - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 0856d90b-a157-599a-a062-0bab64b04223 - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices?api-version=2025-07-09&$select=id%2cdeviceName&$top=100\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "0856d90b-a157-599a-a062-0bab64b04223",
+          "client-request-id": "0856d90b-a157-599a-a062-0bab64b04223"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_managed_device_options",
+      "case": "err-403-no-permission",
+      "step": 7,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,deviceName",
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_managed_device_options--err-403-no-permission",
+  "requiredScenarioState": "step-7",
+  "newScenarioState": "step-8"
+}

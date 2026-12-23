@@ -1,0 +1,35 @@
+{
+  "name": "reboot_device ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/68b71aa6-a84b-510e-927a-d496e8360dd2/rebootNow"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "48845fe3-cc78-5ffc-b4fe-aa698cd121bd",
+      "client-request-id": "48845fe3-cc78-5ffc-b4fe-aa698cd121bd"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "reboot_device",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "reboot_device--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

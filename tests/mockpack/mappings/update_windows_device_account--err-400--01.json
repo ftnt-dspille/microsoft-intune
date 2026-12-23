@@ -1,0 +1,49 @@
+{
+  "name": "update_windows_device_account err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/507a05db-6466-5486-bcbe-5151ab900e1a/updateWindowsDeviceAccount"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "5a200b30-1965-53d4-99d7-9bf811ac16f1",
+      "client-request-id": "5a200b30-1965-53d4-99d7-9bf811ac16f1"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ModelValidationFailure",
+        "message": "The property 'passwordRotationEnabled' does not exist on type 'microsoft.management.services.api.windowsDeviceAccount'. Make sure to only use property names that are defined by the type.",
+        "innerError": {
+          "message": "The property 'passwordRotationEnabled' does not exist on type 'microsoft.management.services.api.windowsDeviceAccount'. Make sure to only use property names that are defined by the type.",
+          "date": "1970-01-01T00:00:00",
+          "request-id": "5a200b30-1965-53d4-99d7-9bf811ac16f1",
+          "client-request-id": "5a200b30-1965-53d4-99d7-9bf811ac16f1"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_windows_device_account",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"updateWindowsDeviceAccountActionParameter\":{\"deviceAccount\":{\"@odata.type\":\"microsoft.graph.windowsDeviceAccount\",\"password\":\"REDACTED\",\"passwordRotationEnabled\":\"REDACTED\"}}}"
+      }
+    }
+  },
+  "scenarioName": "update_windows_device_account--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

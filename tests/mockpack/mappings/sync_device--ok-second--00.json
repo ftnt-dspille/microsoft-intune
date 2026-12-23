@@ -1,0 +1,64 @@
+{
+  "name": "sync_device ok-second step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "111da7ce-f0ef-5abe-943d-872c22b9222a"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "sync_device",
+      "case": "ok-second",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true
+        },
+        "params": {
+          "managedDeviceId": "ac8cff4e-d61b-5186-a418-97c7b12e5f69"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Sync remote action on the second recorded device (harmless check-in trigger).",
+        "result": {
+          "managedDeviceId": "ac8cff4e-d61b-5186-a418-97c7b12e5f69",
+          "action": "sync_device",
+          "http_status": 204,
+          "accepted": true
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "sync_device--ok-second",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

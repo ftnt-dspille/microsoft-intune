@@ -13,6 +13,7 @@ from pydantic import ValidationError
 
 from connectors.core.connector import ConnectorError, get_logger
 
+from .auth import graph_base
 from .graph import request
 from .typed import policy_models as P
 
@@ -251,7 +252,7 @@ def _member_check(config, params):
 
 def add_device_to_group(config, params, **kwargs):
     gid, did = _member_check(config, params)
-    body = {'@odata.id': 'https://graph.microsoft.com/v1.0/directoryObjects/' + did}
+    body = {'@odata.id': graph_base(config) + '/v1.0/directoryObjects/' + did}
     try:
         status, _ = request(config, 'POST', '/groups/%s/members/$ref' % gid, json_body=body)
     except ConnectorError as err:

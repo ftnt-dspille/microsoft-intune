@@ -1,0 +1,54 @@
+{
+  "name": "execute_api_request err-403 step 5",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/deviceManagement/auditEvents",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "1"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "2c607ad0-05e8-5302-afaa-3a35c01409a2",
+      "client-request-id": "2c607ad0-05e8-5302-afaa-3a35c01409a2"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"Application is not authorized to perform this operation. Application must have one of the following scopes: DeviceManagementApps.Read.All, DeviceManagementApps.ReadWrite.All - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 2c607ad0-05e8-5302-afaa-3a35c01409a2 - Url: https://proxy.msua08.manage.microsoft.com/StatelessAuditingFEService/9dc7bdd1-006e-5dc0-b55c-55e77b4ee3e5/deviceManagement/auditEvents?api-version=2022-06-14&$top=1\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "2c607ad0-05e8-5302-afaa-3a35c01409a2",
+          "client-request-id": "2c607ad0-05e8-5302-afaa-3a35c01409a2"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "step": 5,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "1"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-403",
+  "requiredScenarioState": "step-5",
+  "newScenarioState": "step-6"
+}

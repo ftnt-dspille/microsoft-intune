@@ -1,0 +1,62 @@
+{
+  "name": "get_managed_device_options ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/deviceManagement/managedDevices",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,deviceName"
+      },
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "5289d150-c91f-57e5-9b85-3313671251af",
+      "client-request-id": "5289d150-c91f-57e5-9b85-3313671251af",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#deviceManagement/managedDevices(id,deviceName)",
+      "@odata.count": 2,
+      "value": [
+        {
+          "id": "25e526b2-324c-59e0-b14f-15e2e01884d6",
+          "deviceName": "WIN-EXAMPLE-01"
+        },
+        {
+          "id": "ID7cf84f0b8b9e1f",
+          "deviceName": "WIN11"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_managed_device_options",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,deviceName",
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_managed_device_options--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

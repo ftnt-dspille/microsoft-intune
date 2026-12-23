@@ -1,0 +1,1895 @@
+{
+ "_about": "Recording plan for mockpack record. Values written as $env:NAME come from a local env file at run time and are never stored. Every case is read-only unless it says writes.",
+ "connector_config": {
+  "resource": "https://graph.microsoft.com",
+  "tenant_id": "$env:M365_TENANT_ID",
+  "client_id": "$env:M365_CLIENT_ID",
+  "client_secret": "$env:M365_CLIENT_SECRET",
+  "verify_ssl": true
+ },
+ "data_class": "tenant",
+ "source": {
+  "vendor": "Microsoft Graph (Intune device management, endpoint security)",
+  "api_version": "v1.0 and beta"
+ },
+ "cases": [
+  {
+   "operation": "list_managed_devices",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "list_managed_devices",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {},
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_managed_device_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "get_managed_device_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {},
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_managed_device_details",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   }
+  },
+  {
+   "operation": "get_managed_device_details",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_managed_device_details",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "retire_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "retire_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "57d3ef86-3eab-54a9-ab0a-8e3a866a8efd"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "wipe_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "wipe_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "e0e4223f-a10c-58b1-95a3-5851af68146a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "reset_passcode_of_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "reset_passcode_of_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "3bb7943a-0205-5ea4-8f01-c6b63eeaf354"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "remote_lock_of_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "remote_lock_of_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "d067a6ba-acb5-5c64-9829-79d30607ac1e"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "request_remote_assistance_of_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "request_remote_assistance_of_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "b5aa19ea-1642-568a-97bc-e53c4a334cbd"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "disable_lost_mode_of_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "disable_lost_mode_of_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "80f505f1-21bf-56dc-98aa-a3493ca0c9c8"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "locate_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "locate_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "2e9f4863-c1e8-56b8-b182-deacefc272e5"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "bypass_activation_lock_of_device",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "Graph accepts this action (204) even for an id that is not enrolled; the connector reports accepted."
+  },
+  {
+   "operation": "bypass_activation_lock_of_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "d5352b8f-3e07-56fc-b9f1-7af4c743b982"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "reboot_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "reboot_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "26c3580d-b64e-5463-96c1-ce51acce3119"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "shutdown_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "shutdown_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "e0f88533-7cdb-57d5-882e-89bbc3f18a63"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "recover_passcode_of_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "recover_passcode_of_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "3a97de88-99d8-5296-8111-2b48ee256334"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "clean_windows_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "clean_windows_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "5bc115d0-5aa3-50b9-bcaa-8d127914ca56"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "logout_shared_apple_device_active_user",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "logout_shared_apple_device_active_user",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "c4520274-aef8-564c-ab35-61f1bd702124"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "delete_user_from_shared_apple_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "userPrincipalName": "$env:M365_TEST_USER_UPN"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "delete_user_from_shared_apple_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "5ee0eb88-16c3-5b49-b46d-2e12b91af0c2",
+    "userPrincipalName": "$env:M365_TEST_USER_UPN"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "sync_device",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "sync_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "dd48b4df-6ba5-59f7-8161-f1ed9bc8a1b4"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "windows_defender_scan",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "windows_defender_scan",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "9d359c64-1601-5576-b0ec-ce9d144268ed"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "windows_defender_update_signature",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "windows_defender_update_signature",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "d0d579b9-507e-5aa3-9e98-822efa8e1459"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "update_windows_device_account",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "updateWindowsDeviceAccountActionParameter": {
+     "deviceAccount": {
+      "@odata.type": "microsoft.graph.windowsDeviceAccount",
+      "password": "REDACTED",
+      "passwordRotationEnabled": false
+     }
+    }
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ],
+   "note": "A device id that is not enrolled. The success shape is derived: no throwaway enrolled device exists, and these actions act on real devices."
+  },
+  {
+   "operation": "update_windows_device_account",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "managedDeviceId": "e9ff8a05-e67c-522c-a614-d0e7ae67962f",
+    "updateWindowsDeviceAccountActionParameter": {
+     "deviceAccount": {
+      "@odata.type": "microsoft.graph.windowsDeviceAccount",
+      "password": "REDACTED",
+      "passwordRotationEnabled": false
+     }
+    }
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "endpoint": "/deviceManagement/managedDevices",
+    "query": {
+     "$top": "1"
+    }
+   }
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "endpoint": "/deviceManagement/managedDevices",
+    "query": {
+     "$top": "1"
+    }
+   },
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "ok-empty",
+   "kind": "success",
+   "variant": "empty",
+   "params": {
+    "endpoint": "/deviceManagement/deviceCompliancePolicies",
+    "query": {
+     "$top": "1"
+    }
+   }
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "err-403",
+   "kind": "error",
+   "variant": "403",
+   "params": {
+    "endpoint": "/deviceManagement/auditEvents",
+    "query": {
+     "$top": "1"
+    }
+   },
+   "note": "Needs DeviceManagementApps.Read.All, which the test app does not have."
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "endpoint": "/deviceManagement/managedDevices/507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "endpoint": "/deviceManagement/managedDevices",
+    "query": {
+     "$filter": "notAProperty eq 'x'"
+    }
+   }
+  },
+  {
+   "operation": "list_endpoint_security_policies",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "top": 10
+   }
+  },
+  {
+   "operation": "list_endpoint_security_policies",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "top": 10
+   },
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "list_endpoint_security_templates",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "list_endpoint_security_templates",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {},
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_endpoint_security_policy",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "policyId": "$env:IN_POLICY_ID"
+   }
+  },
+  {
+   "operation": "get_endpoint_security_policy",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "policyId": "$env:IN_POLICY_ID"
+   },
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_endpoint_security_policy",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "policyId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "get_endpoint_security_policy_status",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "policyId": "$env:IN_POLICY_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/reports/"
+   ]
+  },
+  {
+   "operation": "get_endpoint_security_policy_status",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "policyId": "$env:IN_POLICY_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_endpoint_security_policy_status",
+   "case": "ok-unknown-policy",
+   "kind": "success",
+   "variant": "unknown-policy",
+   "params": {
+    "policyId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/reports/"
+   ]
+  },
+  {
+   "operation": "create_endpoint_security_policy",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "name": "SOC Scratch mockpack created policy",
+    "description": "mockpack probe",
+    "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+    "platforms": "windows10",
+    "technologies": "mdm,microsoftSense",
+    "settingsJson": "[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSetting\",\"settingInstance\":{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationGroupSettingCollectionInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"36b35990-0807-5ad6-8b59-0abc8d8c939c\"},\"groupSettingCollectionValue\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationGroupSettingValue\",\"children\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSimpleSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_name\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"26500f50-cb47-590e-9e55-cc1e3f1f613c\"},\"simpleSettingValue\":{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationStringSettingValue\",\"value\":\"SOC Scratch block 198.51.100.7\"}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_direction\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"37fbbcb6-abde-56d3-94fe-5e6627f460ae\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_direction_out\",\"children\":[]}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_action_type\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"bb73230b-f888-5738-bc96-c0a76ce19f10\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_action_type_0\",\"children\":[]}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSimpleSettingCollectionInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_remoteaddressranges\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"4dca5c11-16b9-586c-90a2-a60aead41fec\"},\"simpleSettingCollectionValue\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationStringSettingValue\",\"value\":\"198.51.100.7\"}]},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_enabled\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"5b21b531-7842-53e5-a07f-88271a573e25\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_enabled_1\",\"children\":[]}}]}]}}]"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/configurationPolicies"
+   ]
+  },
+  {
+   "operation": "create_endpoint_security_policy",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "name": "SOC Scratch mockpack created policy",
+    "description": "mockpack probe",
+    "templateId": "7b4fb7fe-fad9-5275-ba98-e648b77cb6ff_1",
+    "platforms": "windows10",
+    "technologies": "mdm,microsoftSense",
+    "settingsJson": "[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSetting\",\"settingInstance\":{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationGroupSettingCollectionInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"f5568129-b7de-56ca-9ab9-14c8709574e2\"},\"groupSettingCollectionValue\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationGroupSettingValue\",\"children\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSimpleSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_name\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"81f9097f-2cef-5657-b59a-28152e79598b\"},\"simpleSettingValue\":{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationStringSettingValue\",\"value\":\"SOC Scratch block 198.51.100.7\"}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_direction\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"36b35990-0807-5ad6-8b59-0abc8d8c939c\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_direction_out\",\"children\":[]}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_action_type\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"26500f50-cb47-590e-9e55-cc1e3f1f613c\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_action_type_0\",\"children\":[]}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSimpleSettingCollectionInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_remoteaddressranges\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"37fbbcb6-abde-56d3-94fe-5e6627f460ae\"},\"simpleSettingCollectionValue\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationStringSettingValue\",\"value\":\"198.51.100.7\"}]},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_enabled\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"bb73230b-f888-5738-bc96-c0a76ce19f10\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_enabled_1\",\"children\":[]}}]}]}}]"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "create_endpoint_security_policy",
+   "case": "err-refused-not-scratch",
+   "kind": "error",
+   "variant": "refused-not-scratch",
+   "params": {
+    "name": "mockpack not scratch",
+    "description": "mockpack probe",
+    "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+    "platforms": "windows10",
+    "technologies": "mdm,microsoftSense",
+    "settingsJson": "[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSetting\",\"settingInstance\":{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationGroupSettingCollectionInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"36b35990-0807-5ad6-8b59-0abc8d8c939c\"},\"groupSettingCollectionValue\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationGroupSettingValue\",\"children\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSimpleSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_name\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"26500f50-cb47-590e-9e55-cc1e3f1f613c\"},\"simpleSettingValue\":{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationStringSettingValue\",\"value\":\"SOC Scratch block 198.51.100.7\"}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_direction\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"37fbbcb6-abde-56d3-94fe-5e6627f460ae\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_direction_out\",\"children\":[]}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_action_type\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"bb73230b-f888-5738-bc96-c0a76ce19f10\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_action_type_0\",\"children\":[]}},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationSimpleSettingCollectionInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_remoteaddressranges\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"4dca5c11-16b9-586c-90a2-a60aead41fec\"},\"simpleSettingCollectionValue\":[{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationStringSettingValue\",\"value\":\"198.51.100.7\"}]},{\"@odata.type\":\"#microsoft.graph.deviceManagementConfigurationChoiceSettingInstance\",\"settingDefinitionId\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_enabled\",\"settingInstanceTemplateReference\":{\"settingInstanceTemplateId\":\"5b21b531-7842-53e5-a07f-88271a573e25\"},\"choiceSettingValue\":{\"value\":\"vendor_msft_firewall_mdmstore_firewallrules_{firewallrulename}_enabled_1\",\"children\":[]}}]}]}}]"
+   },
+   "note": "The connector refuses writes on objects that are not named SOC Scratch; no request is sent."
+  },
+  {
+   "operation": "create_endpoint_security_policy",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "name": "SOC Scratch mockpack created policy",
+    "description": "mockpack probe",
+    "templateId": "81f9097f-2cef-5657-b59a-28152e79598b_1",
+    "platforms": "windows10",
+    "technologies": "mdm,microsoftSense",
+    "settingsJson": "[{\"bad\":true}]"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/configurationPolicies"
+   ]
+  },
+  {
+   "operation": "assign_endpoint_security_policy",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "policyId": "$env:IN_POLICY_ID",
+    "groupId": "$env:IN_GROUP_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID"
+   ]
+  },
+  {
+   "operation": "assign_endpoint_security_policy",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "policyId": "$env:IN_POLICY_ID",
+    "groupId": "$env:IN_GROUP_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "assign_endpoint_security_policy",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "policyId": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "groupId": "$env:IN_GROUP_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "unassign_endpoint_security_policy",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "policyId": "$env:IN_POLICY_ID",
+    "groupId": "$env:IN_GROUP_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID"
+   ]
+  },
+  {
+   "operation": "unassign_endpoint_security_policy",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "policyId": "$env:IN_POLICY_ID",
+    "groupId": "$env:IN_GROUP_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "unassign_endpoint_security_policy",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "policyId": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "groupId": "$env:IN_GROUP_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "delete_endpoint_security_policy",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "policyId": "$env:IN_POLICY2_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY2_ID"
+   ]
+  },
+  {
+   "operation": "delete_endpoint_security_policy",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "policyId": "$env:IN_POLICY2_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "delete_endpoint_security_policy",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "policyId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "list_scratch_groups",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "top": 10
+   }
+  },
+  {
+   "operation": "list_scratch_groups",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "top": 10
+   },
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_scratch_group_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "get_scratch_group_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {},
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "create_scratch_group",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "displayName": "SOC Scratch mockpack created group"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/groups"
+   ]
+  },
+  {
+   "operation": "create_scratch_group",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "displayName": "SOC Scratch mockpack created group"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "create_scratch_group",
+   "case": "err-refused-not-scratch",
+   "kind": "error",
+   "variant": "refused-not-scratch",
+   "params": {
+    "displayName": "mockpack not scratch"
+   }
+  },
+  {
+   "operation": "list_group_members",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "groupId": "$env:IN_GROUP_ID"
+   }
+  },
+  {
+   "operation": "list_group_members",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "groupId": "$env:IN_GROUP_ID"
+   },
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "list_group_members",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "groupId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "add_device_to_group",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "groupId": "$env:IN_GROUP_ID",
+    "deviceId": "$env:IN_ENTRA_DEV"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_GROUP_ID"
+   ]
+  },
+  {
+   "operation": "add_device_to_group",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "groupId": "$env:IN_GROUP_ID",
+    "deviceId": "$env:IN_ENTRA_DEV"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "add_device_to_group",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "groupId": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "deviceId": "$env:IN_ENTRA_DEV"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "remove_device_from_group",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "groupId": "$env:IN_GROUP_ID",
+    "deviceId": "$env:IN_ENTRA_DEV"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_GROUP_ID"
+   ]
+  },
+  {
+   "operation": "remove_device_from_group",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "groupId": "$env:IN_GROUP_ID",
+    "deviceId": "$env:IN_ENTRA_DEV"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_POLICY_ID",
+    "$env:IN_GROUP_ID",
+    "$env:IN_ENTRA_DEV",
+    "/groups",
+    "/configurationPolicies",
+    "/managedDevices",
+    "/devices"
+   ],
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "remove_device_from_group",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "groupId": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "deviceId": "$env:IN_ENTRA_DEV"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "resolve_entra_device",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "deviceName": "$env:IN_ENTRA_NAME"
+   }
+  },
+  {
+   "operation": "resolve_entra_device",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "deviceName": "$env:IN_ENTRA_NAME"
+   },
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "resolve_entra_device",
+   "case": "ok-empty",
+   "kind": "success",
+   "variant": "empty",
+   "params": {
+    "deviceName": "zzz-no-such-device-mockpack"
+   }
+  },
+  {
+   "operation": "get_endpoint_security_policy_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "get_endpoint_security_policy_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {},
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_endpoint_security_template_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "get_endpoint_security_template_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {},
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "get_entra_device_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "top": 5
+   }
+  },
+  {
+   "operation": "get_entra_device_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "client_secret": "REDACTED"
+   },
+   "params": {
+    "top": 5
+   },
+   "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+  },
+  {
+   "operation": "sync_device",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "note": "An enrolled lab Windows VM, acted on with the action approved for recording."
+  },
+  {
+   "operation": "windows_defender_scan",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "note": "An enrolled lab Windows VM, acted on with the action approved for recording."
+  },
+  {
+   "operation": "windows_defender_update_signature",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "note": "An enrolled lab Windows VM, acted on with the action approved for recording."
+  },
+  {
+   "operation": "reboot_device",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "note": "An enrolled lab Windows VM, acted on with the action approved for recording."
+  },
+  {
+   "operation": "remote_lock_of_device",
+   "case": "err-400-unsupported",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "note": "Remote lock requested on a Windows lab VM; the vendor refuses it."
+  },
+  {
+   "operation": "reset_passcode_of_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-400-unsupported",
+   "kind": "error",
+   "variant": "400",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "request_remote_assistance_of_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-403-unsupported",
+   "kind": "error",
+   "variant": "403",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "disable_lost_mode_of_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-400-unsupported",
+   "kind": "error",
+   "variant": "400",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "locate_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-400-unsupported",
+   "kind": "error",
+   "variant": "400",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "recover_passcode_of_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-400-unsupported",
+   "kind": "error",
+   "variant": "400",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "update_windows_device_account",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-501-unsupported",
+   "kind": "error",
+   "variant": "501",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "clean_windows_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "note": "An enrolled lab Windows VM, acted on in the lab tenant."
+  },
+  {
+   "operation": "shutdown_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-400-unsupported",
+   "kind": "error",
+   "variant": "400",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "logout_shared_apple_device_active_user",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-400-unsupported",
+   "kind": "error",
+   "variant": "400",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "delete_user_from_shared_apple_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "err-501-unsupported",
+   "kind": "error",
+   "variant": "501",
+   "note": "The vendor refuses this action for the lab Windows VM."
+  },
+  {
+   "operation": "wipe_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE_ID"
+   ],
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "note": "An enrolled lab Windows VM, acted on in the lab tenant."
+  },
+  {
+   "operation": "retire_device",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE2"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:IN_DEVICE2"
+   ],
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "note": "An enrolled lab Windows VM, acted on in the lab tenant."
+  },
+  {
+   "operation": "list_managed_devices",
+   "case": "err-403-no-permission",
+   "kind": "error",
+   "variant": "403",
+   "config": {
+    "client_id": "$env:RH_CLIENT_ID",
+    "client_secret": "$env:RH_CLIENT_SECRET"
+   },
+   "params": {},
+   "note": "A second app registration without this permission: the API refuses it."
+  },
+  {
+   "operation": "list_endpoint_security_policies",
+   "case": "err-403-no-permission",
+   "kind": "error",
+   "variant": "403",
+   "config": {
+    "client_id": "$env:RH_CLIENT_ID",
+    "client_secret": "$env:RH_CLIENT_SECRET"
+   },
+   "params": {
+    "top": 10
+   },
+   "note": "A second app registration without this permission: the API refuses it."
+  },
+  {
+   "operation": "bypass_activation_lock_of_device",
+   "case": "err-403-no-permission",
+   "kind": "error",
+   "variant": "403",
+   "config": {
+    "client_id": "$env:RH_CLIENT_ID",
+    "client_secret": "$env:RH_CLIENT_SECRET"
+   },
+   "params": {
+    "managedDeviceId": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "note": "A second app registration without this permission: the API refuses it.",
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "get_managed_device_options",
+   "case": "err-403-no-permission",
+   "kind": "error",
+   "variant": "403",
+   "config": {
+    "client_id": "$env:RH_CLIENT_ID",
+    "client_secret": "$env:RH_CLIENT_SECRET"
+   },
+   "params": {},
+   "note": "A second app registration without this permission: the API refuses it."
+  },
+  {
+   "operation": "list_endpoint_security_templates",
+   "case": "err-403-no-permission",
+   "kind": "error",
+   "variant": "403",
+   "config": {
+    "client_id": "$env:RH_CLIENT_ID",
+    "client_secret": "$env:RH_CLIENT_SECRET"
+   },
+   "params": {},
+   "note": "A second app registration without this permission: the API refuses it."
+  },
+  {
+   "operation": "get_endpoint_security_policy_options",
+   "case": "err-403-no-permission",
+   "kind": "error",
+   "variant": "403",
+   "config": {
+    "client_id": "$env:RH_CLIENT_ID",
+    "client_secret": "$env:RH_CLIENT_SECRET"
+   },
+   "params": {},
+   "note": "A second app registration without this permission: the API refuses it."
+  },
+  {
+   "operation": "get_endpoint_security_template_options",
+   "case": "err-403-no-permission",
+   "kind": "error",
+   "variant": "403",
+   "config": {
+    "client_id": "$env:RH_CLIENT_ID",
+    "client_secret": "$env:RH_CLIENT_SECRET"
+   },
+   "params": {},
+   "note": "A second app registration without this permission: the API refuses it."
+  },
+  {
+   "operation": "get_managed_device_details",
+   "case": "ok-playbook",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "$env:MP_DEVICE_ID"
+   }
+  },
+  {
+   "operation": "list_managed_devices",
+   "case": "ok-playbook",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "get_managed_device_details",
+   "case": "ok-second",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE2"
+   },
+   "note": "Second recorded device (WIN-EXAMPLE-01) so device detail shapes exist for more than one id."
+  },
+  {
+   "operation": "get_endpoint_security_policy",
+   "case": "ok-second",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "policyId": "$env:IN_POLICY2"
+   },
+   "note": "Second recorded policy (NGP Windows default) so policy shapes exist for more than one id."
+  },
+  {
+   "operation": "get_endpoint_security_policy_status",
+   "case": "ok-second",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "policyId": "$env:IN_POLICY2"
+   },
+   "note": "Status report for the second recorded policy.",
+   "writes": true,
+   "throwaway_ids": [
+    "/reports/"
+   ]
+  },
+  {
+   "operation": "sync_device",
+   "case": "ok-second",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "managedDeviceId": "$env:IN_DEVICE2"
+   },
+   "writes": true,
+   "note": "Sync remote action on the second recorded device (harmless check-in trigger).",
+   "throwaway_ids": [
+    "$env:IN_DEVICE2"
+   ]
+  }
+ ]
+}

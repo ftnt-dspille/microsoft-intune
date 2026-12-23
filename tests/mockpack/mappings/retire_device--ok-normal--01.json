@@ -1,0 +1,35 @@
+{
+  "name": "retire_device ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/ac8cff4e-d61b-5186-a418-97c7b12e5f69/retire"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "6dcb09e2-3afc-5d45-9179-3cb3f879b825",
+      "client-request-id": "6dcb09e2-3afc-5d45-9179-3cb3f879b825"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "retire_device",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "retire_device--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

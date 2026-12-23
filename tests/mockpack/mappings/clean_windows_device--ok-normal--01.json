@@ -1,0 +1,36 @@
+{
+  "name": "clean_windows_device ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/68b71aa6-a84b-510e-927a-d496e8360dd2/cleanWindowsDevice"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "c7526f0a-c610-5fc1-afe6-88f8e6bb0de2",
+      "client-request-id": "c7526f0a-c610-5fc1-afe6-88f8e6bb0de2"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "clean_windows_device",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"keepUserData\":false}"
+      }
+    }
+  },
+  "scenarioName": "clean_windows_device--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

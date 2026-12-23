@@ -1,0 +1,69 @@
+{
+  "name": "get_entra_device_options ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/devices",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName"
+      },
+      "$top": {
+        "equalTo": "5"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "4ab2efe6-3430-5a44-adeb-7b6631148b72",
+      "client-request-id": "4ab2efe6-3430-5a44-adeb-7b6631148b72",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#devices(id,displayName)",
+      "value": [
+        {
+          "id": "ID65f8b51413bda7",
+          "displayName": "person-29b88d7c"
+        },
+        {
+          "id": "8fb49d8e-8a6a-53a6-8c38-4de95000b064",
+          "displayName": "person-29b88d7c"
+        },
+        {
+          "id": "4c5223b8-4d1e-5208-8076-1d7a3f3e9069",
+          "displayName": "person-29b88d7c"
+        },
+        {
+          "id": "61de02e7-9d68-5135-a979-b21822621188",
+          "displayName": "person-d2d3648e"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_entra_device_options",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName",
+          "$top": "5"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_entra_device_options--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

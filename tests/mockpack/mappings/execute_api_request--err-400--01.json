@@ -1,0 +1,54 @@
+{
+  "name": "execute_api_request err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/deviceManagement/managedDevices",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "notAProperty eq 'x'"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "d6dd7b0d-b681-5e87-8f9c-90971d371afd",
+      "client-request-id": "d6dd7b0d-b681-5e87-8f9c-90971d371afd"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid filter clause: Could not find a property named 'notAProperty' on type 'microsoft.graph.managedDevice'.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "d6dd7b0d-b681-5e87-8f9c-90971d371afd",
+          "client-request-id": "d6dd7b0d-b681-5e87-8f9c-90971d371afd"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "notAProperty eq 'x'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

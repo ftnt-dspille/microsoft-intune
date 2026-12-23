@@ -1,0 +1,47 @@
+{
+  "name": "windows_defender_update_signature err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/507a05db-6466-5486-bcbe-5151ab900e1a/windowsDefenderUpdateSignatures"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "6d3d355e-aa51-573d-9d10-1c68623aa2d0",
+      "client-request-id": "6d3d355e-aa51-573d-9d10-1c68623aa2d0"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 6d3d355e-aa51-573d-9d10-1c68623aa2d0 - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('507a05db-6466-5486-bcbe-5151ab900e1a')/microsoft.management.services.api.windowsDefenderUpdateSignatures?api-version=2025-07-09\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "6d3d355e-aa51-573d-9d10-1c68623aa2d0",
+          "client-request-id": "6d3d355e-aa51-573d-9d10-1c68623aa2d0"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "windows_defender_update_signature",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "windows_defender_update_signature--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "windows_defender_scan ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/68b71aa6-a84b-510e-927a-d496e8360dd2/windowsDefenderScan"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "d6f0f76c-3a97-52d5-a697-c19e0d0e27ad",
+      "client-request-id": "d6f0f76c-3a97-52d5-a697-c19e0d0e27ad"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "windows_defender_scan",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"quickScan\":true}"
+      }
+    }
+  },
+  "scenarioName": "windows_defender_scan--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

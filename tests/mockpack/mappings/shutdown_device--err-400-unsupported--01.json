@@ -1,0 +1,47 @@
+{
+  "name": "shutdown_device err-400-unsupported step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/deviceManagement/managedDevices/68b71aa6-a84b-510e-927a-d496e8360dd2/shutDown"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "226ea130-703e-5fae-8f85-c3e6c0c01ad5",
+      "client-request-id": "226ea130-703e-5fae-8f85-c3e6c0c01ad5"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"An error has occurred - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 226ea130-703e-5fae-8f85-c3e6c0c01ad5 - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices('68b71aa6-a84b-510e-927a-d496e8360dd2')/microsoft.management.services.api.shutDown?api-version=2025-07-09\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "226ea130-703e-5fae-8f85-c3e6c0c01ad5",
+          "client-request-id": "226ea130-703e-5fae-8f85-c3e6c0c01ad5"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "shutdown_device",
+      "case": "err-400-unsupported",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "shutdown_device--err-400-unsupported",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

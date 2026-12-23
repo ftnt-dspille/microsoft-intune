@@ -1,0 +1,53 @@
+{
+  "name": "get_endpoint_security_policy_status ok-unknown-policy step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/beta/deviceManagement/reports/getConfigurationPolicyNonComplianceReport"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "request-id": "a58233f1-bae9-5ead-8ddf-176d21248cee",
+      "client-request-id": "a58233f1-bae9-5ead-8ddf-176d21248cee"
+    },
+    "jsonBody": {
+      "SessionId": "9aa402ef-7347-5538-98fc-e6dee40c512c",
+      "TotalRowCount": 0,
+      "Schema": [
+        {
+          "Column": "DeviceName",
+          "PropertyType": "String"
+        },
+        {
+          "Column": "PolicyStatus",
+          "PropertyType": "Int32"
+        }
+      ],
+      "Values": [],
+      "LastUpdatedTime": null
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_endpoint_security_policy_status",
+      "case": "ok-unknown-policy",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"select\":[\"DeviceName\",\"PolicyStatus\"],\"filter\":\"(PolicyId eq '507a05db-6466-5486-bcbe-5151ab900e1a')\",\"skip\":0,\"top\":200}"
+      }
+    }
+  },
+  "scenarioName": "get_endpoint_security_policy_status--ok-unknown-policy",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

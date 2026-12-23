@@ -1,0 +1,36 @@
+{
+  "name": "assign_endpoint_security_policy ok-normal step 4",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/beta/deviceManagement/configurationPolicies/8d138a8a-41d2-5a53-9436-964b7fe022dd/assign"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "request-id": "20d5e762-da2f-5f97-965a-00772de03c1e",
+      "client-request-id": "20d5e762-da2f-5f97-965a-00772de03c1e"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "assign_endpoint_security_policy",
+      "case": "ok-normal",
+      "step": 4,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"assignments\":[{\"target\":{\"@odata.type\":\"#microsoft.graph.groupAssignmentTarget\",\"groupId\":\"ac05e7e6-ef35-5284-a058-7a78306b4e16\"}}]}"
+      }
+    }
+  },
+  "scenarioName": "assign_endpoint_security_policy--ok-normal",
+  "requiredScenarioState": "step-4",
+  "newScenarioState": "step-5"
+}

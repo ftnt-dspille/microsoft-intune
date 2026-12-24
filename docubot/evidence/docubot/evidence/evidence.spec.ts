@@ -7,7 +7,6 @@ import * as h from './helpers';
 
 const C = {
   label: 'Microsoft Intune (v2)',
-  version: '2.1.5',
   config: 'M365 Intune Lab v2',
   alertUuid: 'e1f535b4-2d8b-481c-bfd2-bf40a36e46b0',
   alertProof: 'intune-d54513c1',

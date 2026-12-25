@@ -4,7 +4,8 @@ weight: 1
 ---
 
 The Intune connector ingests enrolled-device compliance alerts. The inventory
-check playbook lists the devices.
+check playbook lists the devices. The playbook run on this page used a mock
+Microsoft service, not a real tenant.
 
 The connector's Configurations tab with the M365 Intune Lab v2 configuration
 selected.
@@ -15,13 +16,13 @@ selected.
 The enrolled-device compliance alert in the Alerts module, with its mapped
 type and status and its `intune-` source identifier.
 
-The Intune - Inventory check run, FINISHED, from the executed logs.
+The Intune - Inventory check run, FINISHED, against a mock Microsoft service.
 
 <!-- step: ev01-04-usecase-run -->
 ![intune-04-usecase-run](intune-04-usecase-run.png?height=600px)
 
-The OUTPUT pane of the List Devices step, the enrolled-device inventory the
-connector read from the tenant.
+The OUTPUT pane of the List Devices step, the device inventory from the mock
+service.
 
 <!-- step: ev01-05-step-output -->
 ![intune-05-step-output](intune-05-step-output.png?height=600px)

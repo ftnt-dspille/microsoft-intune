@@ -11,7 +11,7 @@ const C = {
   alertUuid: 'e1f535b4-2d8b-481c-bfd2-bf40a36e46b0',
   alertProof: 'intune-d54513c1',
   runName: 'Intune - Inventory check',
-  runPk: '581534',
+  runPk: '720330',
   runExpect: 'Inventory check',
   outputSteps: ['List Devices'],
 };
